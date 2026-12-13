@@ -1,0 +1,174 @@
+/* components.css: reusable pieces (tiles, buttons, cards, notices, form fields). */
+
+/* ---------- Home tiles ---------- */
+.home-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap);
+}
+.home-head h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+/* Very narrow phones: one tile per row */
+@media (max-width: 330px) {
+  .tiles { grid-template-columns: 1fr; }
+  .tiles .tile { min-height: 112px; }
+}
+
+.tile {
+  --tile: var(--accent);            /* each tile overrides this with its mode colour */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 168px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  touch-action: manipulation;       /* no double-tap zoom delay */
+  transition: border-color 0.15s, transform 0.1s;
+}
+.tile:hover { border-color: var(--tile); }
+.tile:active { transform: scale(0.98); }
+.tile:focus-visible { outline-color: var(--tile); }
+
+.tile[data-mode="maths"]    { --tile: var(--maths); }
+.tile[data-mode="vocab"]    { --tile: var(--vocab); }
+.tile[data-mode="calculus"] { --tile: var(--calculus); }
+.tile[data-mode="sudoku"]   { --tile: var(--sudoku); }
+
+/* The big symbol at the top of a tile */
+.tile-glyph {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tile);
+}
+.tile-title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 650; }
+.tile-note { color: var(--muted); font-size: 0.875rem; line-height: 1.35; }
+
+/* Sudoku's symbol is a tiny 3x3 grid drawn with nine squares */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 9px);
+  gap: 3px;
+}
+.mini-grid span {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--tile);
+  opacity: 0.25;
+}
+.mini-grid span.on { opacity: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s, border-color 0.15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.btn-danger {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: var(--on-accent);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-block { width: 100%; }
+
+/* ---------- Cards and notices ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.card h2 { font-size: 1.0625rem; font-weight: 650; }
+/* Empty placeholders (filled in later by code) should not take up a gap */
+.card > div:empty { display: none; }
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+.notice-good { border-left-color: var(--good); }
+.notice-bad { border-left-color: var(--bad); }
+.notice:empty { display: none; }
+
+/* ---------- Form fields ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.9375rem; }
+
+textarea, input[type="text"], input[type="number"], select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  /* 16px or more stops iOS zooming the page when a field gets focus */
+  font-size: 1rem;
+}
+textarea { min-height: 96px; resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 0.8125rem; }
+
+details > summary {
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Hidden from view but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
