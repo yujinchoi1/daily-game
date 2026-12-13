@@ -1,0 +1,11 @@
+{
+  "name": "daily-game",
+  "version": "1.0.0",
+  "description": "Personal brain-training web app: mental maths, vocabulary, calculus and sudoku.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

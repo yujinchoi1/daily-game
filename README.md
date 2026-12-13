@@ -1,0 +1,58 @@
+# Daily Game
+
+A personal brain-training web app with four modes: mental maths, vocabulary, calculus and sudoku.
+Plain HTML, CSS and JavaScript (ES modules). There is no build step: the files in this folder are the app.
+
+Live site: https://yujinchoi1.github.io/daily-game/
+
+## Run it on your computer
+
+ES modules only load over `http://`, not by double-clicking `index.html`, so start a small local server:
+
+```
+npm run serve
+```
+
+Then open http://localhost:8000. Stop the server with Ctrl+C.
+
+## Run the tests
+
+```
+npm test
+```
+
+This runs every file in `tests/` with Node's built-in test runner. Nothing needs installing besides Node itself.
+
+## How the code is organised
+
+| Path | What it does |
+|---|---|
+| `index.html` | The single page. Loads the styles and `js/main.js`. |
+| `css/base.css` | Colours (light and dark), type and page layout. |
+| `css/components.css` | Shared pieces: tiles, buttons, cards, form fields. |
+| `js/main.js` | Starting point. Lists every screen. |
+| `js/router.js` | Shows the right screen for the address after `#`. |
+| `js/store.js` | The only file that reads or writes saved progress. Also export and import. |
+| `js/ui/dom.js` | Helper for creating page elements. |
+| `js/ui/tex.js` | Draws maths with KaTeX, loaded on first use. |
+| `js/home/home.js` | Home screen with the four tiles. |
+| `js/settings/backup.js` | Backup screen: export and import. |
+| `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
+| `icons/` | App icon. |
+| `tests/` | Automated checks for the logic. |
+
+A screen is a function that fills the page and can return a clean-up function. Files that hold logic
+(for example `store.js`) never touch the page, which is what lets the tests run them in Node.
+
+## Your progress
+
+Progress is saved in the browser (localStorage) on each device. It is never uploaded.
+Use **Backup** on the home screen to export it to a file, and to import it on another device.
+
+## Publishing
+
+The site is served by GitHub Pages from the `main` branch. Pushing a commit updates it within a minute or two:
+
+```
+git push
+```
