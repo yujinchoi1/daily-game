@@ -408,3 +408,25 @@ details > summary {
 .page.has-action-bar { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 /* When something is scrolled into view, stop short of the bar */
 .has-action-bar .notice { scroll-margin-bottom: 96px; }
+
+/* ---------- "A new version is ready" bar (see js/pwa.js) ---------- */
+.update-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  font-size: 0.9375rem;
+}

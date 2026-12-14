@@ -1,6 +1,7 @@
 // main.js: the starting point. Lists every screen and hands control to the router.
 
 import { startRouter } from './router.js';
+import { startPwa } from './pwa.js';
 import { homeScreen } from './home/home.js';
 import { backupScreen } from './settings/backup.js';
 import { mathsSetupScreen } from './maths/setup.js';
@@ -37,3 +38,4 @@ const routes = {
 };
 
 startRouter(routes, document.getElementById('app'));
+startPwa();   // offline use and updates; see js/pwa.js

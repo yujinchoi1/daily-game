@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- "Maskable" app icon: the background fills the whole square and the four tiles stay
+       inside the middle, because phones cut the icon into their own shape (circle, squircle). -->
+  <rect width="512" height="512" fill="#14161a"/>
+  <rect x="146" y="146" width="100" height="100" rx="22" fill="#f0914d"/>
+  <rect x="266" y="146" width="100" height="100" rx="22" fill="#4fc594"/>
+  <rect x="146" y="266" width="100" height="100" rx="22" fill="#86a2ff"/>
+  <rect x="266" y="266" width="100" height="100" rx="22" fill="#c891f2"/>
+</svg>

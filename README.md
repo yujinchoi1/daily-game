@@ -15,6 +15,20 @@ npm run serve
 
 Then open http://localhost:8000. Stop the server with Ctrl+C.
 
+The offline support (the service worker) is switched off on your own computer, so you always see
+your latest edits. To try offline behaviour locally, open http://localhost:8000/?sw instead.
+
+## Install it on your phone or Mac
+
+The app can be installed from the live site and then works without an internet connection.
+
+- **iPhone or iPad:** open the site in Safari, tap the Share button, then **Add to Home Screen**.
+- **Mac (Safari):** File menu, then **Add to Dock**. In Chrome: the install icon at the right of the address bar.
+- **Android:** open the site in Chrome, menu, then **Install app**.
+
+On an iPhone the installed app keeps its progress separately from Safari. If you have already
+played in Safari, use **Backup → Export** there and **Backup → Import** in the installed app.
+
 ## Run the tests
 
 ```
@@ -28,6 +42,11 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | Path | What it does |
 |---|---|
 | `index.html` | The single page. Loads the styles and `js/main.js`. |
+| `manifest.webmanifest` | Name, colours and icons for "Add to Home Screen". |
+| `sw.js` | The service worker: saves the app's files on the device so it works offline. |
+| `precache-list.js` | The list of files to save and a version code. Written by `npm run precache`. |
+| `js/pwa.js` | Starts the service worker and shows "a new version is ready" after an update. |
+| `tools/update-precache.js` | Rewrites `precache-list.js`. Not part of the app. |
 | `css/base.css` | Colours (light and dark), type and page layout. |
 | `css/components.css` | Shared pieces: tiles, buttons, cards, form fields. |
 | `js/main.js` | Starting point. Lists every screen. |
@@ -80,7 +99,7 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `data/sudoku-bank.json` | 200 ready-made puzzles per grade. |
 | `tools/build-sudoku-bank.js` | Regenerates the bank (takes a few minutes). Not part of the app. |
 | `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
-| `icons/` | App icon. |
+| `icons/` | App icons: the two SVG drawings and the PNG sizes phones ask for. |
 | `tests/` | Automated checks for the logic. |
 
 A screen is a function that fills the page and can return a clean-up function. Files that hold logic
@@ -108,8 +127,15 @@ Use **Backup** on the home screen to export it to a file, and to import it on an
 
 ## Publishing
 
-The site is served by GitHub Pages from the `main` branch. Pushing a commit updates it within a minute or two:
+The site is served by GitHub Pages from the `main` branch. After changing anything:
 
 ```
-git push
+npm run precache     # update the offline file list and version code
+npm test             # everything should pass (it fails if the step above was forgotten)
+git add -A
+git commit -m "Describe the change"
+git push             # the site updates within a minute or two
 ```
+
+Devices that have the app installed download the new version in the background the next time
+the app is opened, then show a "new version is ready" bar with a Reload button.
