@@ -1,13 +1,13 @@
 // stats.js: the mental maths stats screen.
-// For one combination of settings it shows the personal best, the recent average,
+// For one exact combination of modes, difficulty and round length it shows the personal best, the recent average,
 // a chart of every round, and a table of the same numbers.
 
 import { el, page } from '../ui/dom.js';
 import { chipGroup } from '../ui/chips.js';
 import { lineChart } from '../ui/linechart.js';
-import { modeName, levelName } from './questions.js';
 import {
-  loadMaths, summarise, roundsFor, sameSettings, rollingAverage, recentTrend, bestScore, WINDOW,
+  loadMaths, summarise, roundsFor, groupOf, groupKey, groupText,
+  rollingAverage, recentTrend, bestScore, WINDOW,
 } from './scores.js';
 
 const oneDecimal = (n) => (Math.round(n * 10) / 10).toFixed(1);
@@ -15,8 +15,6 @@ const dayText = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numer
 const dayTimeText = (iso) => new Date(iso).toLocaleString('en-GB', {
   day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
 });
-// \u00a0 is a space that never wraps, so "120 s" stays on one line.
-const settingsText = (s) => `${modeName(s.mode)} · ${levelName(s.level)} · ${s.seconds}\u00a0s`;
 
 /** A small box with a label, one big number and an optional line underneath. */
 function statTile(label, value, detail = null) {
@@ -51,9 +49,10 @@ export function mathsStatsScreen({ outlet }) {
     return;
   }
 
-  const groups = summarise(rounds);   // one per combination of settings, most recent first
+  const groups = summarise(rounds);   // one per exact combination of settings, most recent first
   // Start on the settings currently chosen on the setup screen, if they have been played.
-  let current = groups.find((group) => sameSettings(group, settings)) ?? groups[0];
+  const chosenKey = groupKey(groupOf(settings));
+  let current = groups.find((group) => group.key === chosenKey) ?? groups[0];
   let show = '30';                    // how many rounds the chart covers: '30', '100' or 'all'
 
   const results = el('div', { class: 'content' });
@@ -66,7 +65,7 @@ export function mathsStatsScreen({ outlet }) {
       current = groups[Number(picker.value)];
       renderResults();
     },
-  }, groups.map((group, i) => el('option', { value: String(i) }, `${settingsText(group)} (${group.count})`)));
+  }, groups.map((group, i) => el('option', { value: String(i) }, `${groupText(group)} (${group.count})`)));
   picker.value = String(groups.indexOf(current));
 
   const rangeChips = chipGroup({
@@ -122,7 +121,7 @@ export function mathsStatsScreen({ outlet }) {
           endLabel: dayText(played.at(-1).t),
           wholeNumbers: true,
           format: (n) => (Number.isInteger(n) ? String(n) : oneDecimal(n)),
-          summary: `Scores for ${settingsText(current)}: ${played.length} rounds, best ${best}, `
+          summary: `Scores for ${groupText(current)}: ${played.length} rounds, best ${best}, `
             + `average of the last ${Math.min(WINDOW, scores.length)} is ${oneDecimal(recent)}.`,
         }),
         el('p', { class: 'muted small' },
@@ -160,7 +159,7 @@ export function mathsStatsScreen({ outlet }) {
                 renderResults();
                 window.scrollTo(0, 0);
               },
-            }, settingsText(group))),
+            }, groupText(group))),
             el('td', { class: 'right num' }, String(group.best)),
             el('td', { class: 'right num' }, oneDecimal(group.recent)),
             el('td', { class: 'right num' }, String(group.count)),

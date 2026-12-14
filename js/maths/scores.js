@@ -3,30 +3,54 @@
 //
 // What is saved under "maths":
 //   {
-//     settings: { mode, level, seconds, customSeconds, custom },   the last settings used
-//     rounds:   [{ t, mode, level, seconds, score }]  every finished round, oldest first
+//     settings: { modes, level, seconds, customSeconds, custom },   the last settings used
+//     rounds:   [{ t, modes, level, seconds, ranges, score }]       every finished round, oldest first
 //   }
 // "t" is the date and time as text, e.g. "2026-12-14T09:30:00.000Z".
+// "ranges" holds the custom number ranges that were used (null for Easy, Medium, Hard).
 
 import { load, save } from '../store.js';
-import { PRESETS } from './questions.js';
+import {
+  PRESETS, FOUR_OPERATIONS, cleanModes, cleanRanges, relevantRanges, modesText, levelName, rangesText,
+} from './questions.js';
 
 /** The rolling average looks at this many rounds. */
 export const WINDOW = 5;
 
 export const DEFAULT_SETTINGS = {
-  mode: 'add',
+  modes: ['add'],
   level: 'medium',
   seconds: 60,
   customSeconds: 180,   // remembered for the "Custom" round length
-  custom: PRESETS.medium,
+  custom: { ...PRESETS.medium, preset: 'medium' },
 };
+
+// ---------- reading and writing ----------
+
+// The first version of the app saved a single "mode" (including a "mixed" mode) instead of
+// a list of modes. These two helpers bring anything saved back then into today's shape.
+const modesFromOld = (item) =>
+  (item.mode === 'mixed' ? FOUR_OPERATIONS : cleanModes(item.modes ?? [item.mode]));
+
+function upgradeSettings(saved = {}) {
+  const { mode, ...rest } = saved;
+  const settings = { ...DEFAULT_SETTINGS, ...rest };
+  // An empty list is allowed (nothing ticked yet); only fill in when there is no list at all.
+  settings.modes = (saved.modes || mode) ? modesFromOld(saved) : DEFAULT_SETTINGS.modes;
+  settings.custom = cleanRanges(settings.custom);
+  return settings;
+}
+
+function upgradeRound(round) {
+  const { mode, ...rest } = round;
+  return { ...rest, modes: modesFromOld(round), ranges: round.ranges ?? null };
+}
 
 export function loadMaths() {
   const saved = load('maths', {}) ?? {};
   return {
-    settings: { ...DEFAULT_SETTINGS, ...saved.settings },
-    rounds: Array.isArray(saved.rounds) ? saved.rounds : [],
+    settings: upgradeSettings(saved.settings),
+    rounds: Array.isArray(saved.rounds) ? saved.rounds.map(upgradeRound) : [],
   };
 }
 
@@ -34,22 +58,55 @@ export function saveSettings(settings) {
   save('maths', { ...loadMaths(), settings });
 }
 
+/**
+ * The part of the settings that decides which rounds can be compared:
+ * the exact set of modes, the difficulty, the round length and, for Custom, the ranges in use.
+ */
+export function groupOf(settings) {
+  const modes = cleanModes(settings.modes);
+  return {
+    modes,
+    level: settings.level,
+    seconds: settings.seconds,
+    ranges: relevantRanges(modes, settings.level, settings.custom),
+  };
+}
+
 /** Add a finished round and save it. Returns the round as stored. */
-export function addRound({ mode, level, seconds, score }, now = new Date()) {
+export function addRound(settings, score, now = new Date()) {
   const data = loadMaths();
-  const round = { t: now.toISOString(), mode, level, seconds, score };
+  const round = { t: now.toISOString(), ...groupOf(settings), score };
   data.rounds.push(round);
   save('maths', data);
   return round;
 }
 
+// ---------- grouping ----------
+
+/**
+ * A piece of text that is identical for rounds that can be compared and different otherwise.
+ * Works on rounds and on the result of groupOf().
+ */
+export function groupKey({ modes, level, seconds, ranges }) {
+  const custom = PRESETS[level] ? '' : JSON.stringify(ranges);
+  return [cleanModes(modes).join('+'), level, seconds, custom].join('|');
+}
+
+export const roundsFor = (rounds, group) => {
+  const key = groupKey(group);
+  return rounds.filter((round) => groupKey(round) === key);
+};
+
+/** A group in words, e.g. "Addition + Subtraction · Medium · 60 s". */
+export function groupText(group) {
+  const level = PRESETS[group.level]
+    ? levelName(group.level)
+    : `Custom (${rangesText(group.ranges)})`;
+  //   is a space that never wraps, so "120 s" stays on one line.
+  return `${modesText(group.modes)} · ${level} · ${group.seconds} s`;
+}
+
 // ---------- working things out ----------
-
-/** Rounds are only comparable when mode, difficulty and length all match. */
-export const sameSettings = (a, b) =>
-  a.mode === b.mode && a.level === b.level && a.seconds === b.seconds;
-
-export const roundsFor = (rounds, settings) => rounds.filter((round) => sameSettings(round, settings));
 
 const mean = (numbers) => numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
 
@@ -78,7 +135,7 @@ export function recentTrend(scores, size = WINDOW) {
 }
 
 /**
- * How a new score compares with earlier rounds at the same settings.
+ * How a new score compares with earlier rounds in the same group.
  *   kind: 'first'  no earlier rounds
  *         'best'   beats the previous best
  *         'equal'  matches the previous best
@@ -94,21 +151,22 @@ export function judgeScore(earlierRounds, score) {
 }
 
 /**
- * One summary line per combination of settings that has been played, most recent first.
- * Each line: { mode, level, seconds, count, best, recent, lastPlayed }
+ * One summary line per group that has been played, most recent first.
+ * Each line: { key, modes, level, seconds, ranges, count, best, recent, lastPlayed }
  */
 export function summarise(rounds) {
-  const groups = [];
+  const groups = new Map();
   for (const round of rounds) {
-    let group = groups.find((g) => sameSettings(g, round));
-    if (!group) {
-      group = { mode: round.mode, level: round.level, seconds: round.seconds, scores: [] };
-      groups.push(group);
+    const key = groupKey(round);
+    if (!groups.has(key)) {
+      const { modes, level, seconds, ranges } = round;
+      groups.set(key, { key, modes, level, seconds, ranges, scores: [] });
     }
+    const group = groups.get(key);
     group.scores.push(round.score);
     group.lastPlayed = round.t;
   }
-  return groups
+  return [...groups.values()]
     .map(({ scores, ...group }) => ({
       ...group,
       count: scores.length,

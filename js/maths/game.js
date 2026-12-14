@@ -3,8 +3,9 @@
 
 import { el } from '../ui/dom.js';
 import { keypad } from '../ui/keypad.js';
-import { makeQuestion, isCorrect, modeName, levelName } from './questions.js';
-import { loadMaths, addRound, roundsFor, judgeScore } from './scores.js';
+import { go } from '../router.js';
+import { makeQuestion, isCorrect, modesText, levelName } from './questions.js';
+import { loadMaths, addRound, roundsFor, judgeScore, groupOf } from './scores.js';
 
 const COUNTDOWN_FROM = 3;       // "3, 2, 1" before the clock starts
 const COUNTDOWN_STEP_MS = 700;
@@ -28,6 +29,10 @@ function questionNode(question) {
 
 export function mathsGameScreen({ outlet }) {
   const { settings } = loadMaths();
+  if (!settings.modes.length) {   // nothing selected: go back and choose
+    go('/maths');
+    return undefined;
+  }
 
   // ----- state: everything that changes during a round -----
   let phase = 'countdown';   // 'countdown' -> 'playing' -> 'done'
@@ -125,10 +130,10 @@ export function mathsGameScreen({ outlet }) {
     clearInterval(tickTimer);
     pad.hidden = true;
 
-    // Compare with earlier rounds at the same settings, then save this one.
-    const earlier = roundsFor(loadMaths().rounds, settings);
+    // Compare with earlier rounds at exactly the same settings, then save this one.
+    const earlier = roundsFor(loadMaths().rounds, groupOf(settings));
     const { kind, previousBest } = judgeScore(earlier, score);
-    addRound({ ...settings, score });
+    addRound(settings, score);
 
     const messages = {
       first: el('p', { class: 'notice' }, 'First round at these settings. This is the score to beat.'),
@@ -144,7 +149,7 @@ export function mathsGameScreen({ outlet }) {
         el('h2', { class: 'muted' }, 'Time is up'),
         el('p', { class: 'result-score' }, String(score)),
         el('p', { class: 'muted small' },
-          `correct in ${settings.seconds} s · ${modeName(settings.mode)} · ${levelName(settings.level)}`),
+          `correct in ${settings.seconds} s · ${modesText(settings.modes)} · ${levelName(settings.level)}`),
         messages[kind],
         el('div', { class: 'btn-row result-actions' },
           againButton,

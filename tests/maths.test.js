@@ -4,13 +4,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  MODES, PRESETS, makeQuestion, isCorrect, cleanRanges, supportsCustom, describeLevel,
+  MODES, PRESETS, FOUR_OPERATIONS, makeQuestion, makeQuestionOf, isCorrect,
+  cleanRanges, cleanModes, modesText, relevantRanges, rangesText,
 } from '../js/maths/questions.js';
 import {
   rollingAverage, recentTrend, bestScore, judgeScore, summarise, roundsFor,
-  loadMaths, addRound, saveSettings, DEFAULT_SETTINGS,
+  loadMaths, addRound, saveSettings, groupOf, groupKey, groupText, DEFAULT_SETTINGS,
 } from '../js/maths/scores.js';
-import { setBackend, memoryBackend } from '../js/store.js';
+import { setBackend, memoryBackend, save } from '../js/store.js';
 
 /** A repeatable source of "random" numbers, so a failing test fails the same way every time. */
 function seededRng(seed) {
@@ -21,30 +22,34 @@ function seededRng(seed) {
   };
 }
 
-/** Work out the answer again from the question text, independently of the generator. */
-function solveFromText(question) {
+/** Which mode a question belongs to, and its answer worked out again from the text alone. */
+function readQuestion(question) {
   const t = question.text;
   let m;
-  if ((m = t.match(/^(\d+) \+ (\d+)$/))) return Number(m[1]) + Number(m[2]);
-  if ((m = t.match(/^(\d+) − (\d+)$/))) return Number(m[1]) - Number(m[2]);
-  if ((m = t.match(/^(\d+) × (\d+)$/))) return Number(m[1]) * Number(m[2]);
-  if ((m = t.match(/^(\d+) ÷ (\d+)$/))) return Number(m[1]) / Number(m[2]);
-  if ((m = t.match(/^(\d+)²$/))) return Number(m[1]) ** 2;
-  if ((m = t.match(/^([\d.]+)% of (\d+)$/))) return (Number(m[1]) * Number(m[2])) / 100;
-  if ((m = t.match(/^(\d+)\/(\d+)$/))) return Number(m[1]) / Number(m[2]);
+  if ((m = t.match(/^(\d+) \+ (\d+)$/))) return { mode: 'add', expected: Number(m[1]) + Number(m[2]) };
+  if ((m = t.match(/^(\d+) − (\d+)$/))) return { mode: 'sub', expected: Number(m[1]) - Number(m[2]) };
+  if ((m = t.match(/^(\d+) × (\d+)$/))) return { mode: 'mul', expected: Number(m[1]) * Number(m[2]) };
+  if ((m = t.match(/^(\d+) ÷ (\d+)$/))) return { mode: 'div', expected: Number(m[1]) / Number(m[2]) };
+  if ((m = t.match(/^(\d+)²$/))) return { mode: 'square', expected: Number(m[1]) ** 2 };
+  if ((m = t.match(/^([\d.]+)% of (\d+)$/))) return { mode: 'percent', expected: (Number(m[1]) * Number(m[2])) / 100 };
+  if ((m = t.match(/^(\d+)\/(\d+)$/))) return { mode: 'fraction', expected: Number(m[1]) / Number(m[2]) };
   throw new Error(`Unrecognised question: ${t}`);
 }
 
 const decimalPlaces = (n) => (String(n).split('.')[1] ?? '').length;
+const PRESET_LEVELS = ['easy', 'medium', 'hard'];
+
+// ---------- questions ----------
 
 test('every mode and difficulty gives correct, typeable answers', () => {
   const rng = seededRng(1);
   for (const mode of MODES) {
-    for (const level of ['easy', 'medium', 'hard']) {
+    for (const level of PRESET_LEVELS) {
       for (let i = 0; i < 500; i++) {
-        const q = makeQuestion({ mode: mode.id, level }, rng);
+        const q = makeQuestionOf(mode.id, { level }, rng);
         const where = `${mode.id}/${level}: ${q.text}`;
-        const expected = solveFromText(q);
+        const { mode: seen, expected } = readQuestion(q);
+        assert.equal(seen, mode.id, where);
 
         // Recurring fractions are rounded to 3 places; everything else is exact.
         const tolerance = q.note?.includes('3 d.p.') ? 0.0005 + 1e-9 : 1e-9;
@@ -61,10 +66,10 @@ test('every mode and difficulty gives correct, typeable answers', () => {
 
 test('whole-number modes never need a decimal point', () => {
   const rng = seededRng(2);
-  for (const mode of ['add', 'sub', 'mul', 'div', 'mixed', 'square']) {
-    for (const level of ['easy', 'medium', 'hard']) {
+  for (const mode of ['add', 'sub', 'mul', 'div', 'square']) {
+    for (const level of PRESET_LEVELS) {
       for (let i = 0; i < 300; i++) {
-        const q = makeQuestion({ mode, level }, rng);
+        const q = makeQuestionOf(mode, { level }, rng);
         assert.ok(Number.isInteger(q.answer), `${mode}/${level}: ${q.text} = ${q.answer}`);
       }
     }
@@ -73,9 +78,9 @@ test('whole-number modes never need a decimal point', () => {
 
 test('percentage answers have at most one decimal place; easy and medium are whole', () => {
   const rng = seededRng(3);
-  for (const level of ['easy', 'medium', 'hard']) {
+  for (const level of PRESET_LEVELS) {
     for (let i = 0; i < 500; i++) {
-      const q = makeQuestion({ mode: 'percent', level }, rng);
+      const q = makeQuestionOf('percent', { level }, rng);
       assert.ok(decimalPlaces(q.answer) <= (level === 'hard' ? 1 : 0), `${level}: ${q.text} = ${q.answer}`);
     }
   }
@@ -84,25 +89,46 @@ test('percentage answers have at most one decimal place; easy and medium are who
 test('fractions are in lowest terms and below 1', () => {
   const rng = seededRng(4);
   const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
-  for (const level of ['easy', 'medium', 'hard']) {
+  for (const level of PRESET_LEVELS) {
     for (let i = 0; i < 300; i++) {
-      const { fraction, answer } = makeQuestion({ mode: 'fraction', level }, rng);
+      const { fraction, answer } = makeQuestionOf('fraction', { level }, rng);
       assert.equal(gcd(fraction.top, fraction.bottom), 1);
       assert.ok(answer > 0 && answer < 1);
     }
   }
 });
 
-test('numbers stay inside the chosen ranges, including custom ones', () => {
+test('a round mixes exactly the selected modes, and all of them come up', () => {
+  const rng = seededRng(7);
+  const selections = [['add'], ['add', 'sub'], ['mul', 'percent'], FOUR_OPERATIONS, MODES.map((m) => m.id)];
+  for (const modes of selections) {
+    const seen = new Set();
+    for (let i = 0; i < 400; i++) {
+      seen.add(readQuestion(makeQuestion({ modes, level: 'medium' }, rng)).mode);
+    }
+    assert.deepEqual([...seen].sort(), [...modes].sort(), `selection ${modes}`);
+  }
+});
+
+test('numbers stay inside custom ranges; percentages and fractions follow the chosen preset', () => {
   const rng = seededRng(5);
-  const custom = { add: { min: 50, max: 60 }, mulA: { min: 3, max: 4 }, mulB: { min: 7, max: 8 }, square: { min: 20, max: 22 } };
+  const custom = {
+    add: { min: 50, max: 60 }, mulA: { min: 3, max: 4 }, mulB: { min: 7, max: 8 },
+    square: { min: 20, max: 22 }, preset: 'easy',
+  };
+  const settings = { level: 'custom', custom };
   for (let i = 0; i < 200; i++) {
-    const add = makeQuestion({ mode: 'add', level: 'custom', custom }, rng).text.match(/\d+/g).map(Number);
+    const add = makeQuestionOf('add', settings, rng).text.match(/\d+/g).map(Number);
     assert.ok(add.every((n) => n >= 50 && n <= 60), `add ${add}`);
-    const div = makeQuestion({ mode: 'div', level: 'custom', custom }, rng);
+    const div = makeQuestionOf('div', settings, rng);
     assert.ok(div.answer >= 7 && div.answer <= 8, div.text);
-    const sq = makeQuestion({ mode: 'square', level: 'custom', custom }, rng);
+    const sq = makeQuestionOf('square', settings, rng);
     assert.ok(sq.answer >= 400 && sq.answer <= 484, sq.text);
+    // Easy fractions only use halves, quarters, fifths and tenths.
+    const { fraction } = makeQuestionOf('fraction', settings, rng);
+    assert.ok([2, 4, 5, 10].includes(fraction.bottom), `fraction /${fraction.bottom}`);
+    // Easy percentages always give whole numbers.
+    assert.ok(Number.isInteger(makeQuestionOf('percent', settings, rng).answer));
   }
 });
 
@@ -110,7 +136,7 @@ test('the same question is not asked twice in a row', () => {
   const rng = seededRng(6);
   let previous = null;
   for (let i = 0; i < 300; i++) {
-    const q = makeQuestion({ mode: 'square', level: 'easy' }, rng, previous);
+    const q = makeQuestion({ modes: ['square'], level: 'easy' }, rng, previous);
     assert.notEqual(q.text, previous);
     previous = q.text;
   }
@@ -128,22 +154,36 @@ test('isCorrect compares typed text as a number', () => {
 });
 
 test('cleanRanges repairs bad custom input', () => {
-  const clean = cleanRanges({ add: { min: 90, max: 10 }, mulA: { min: 0, max: 'abc' }, mulB: { min: -5, max: 99999 } });
+  const clean = cleanRanges({
+    add: { min: 90, max: 10 }, mulA: { min: 0, max: 'abc' }, mulB: { min: -5, max: 99999 }, preset: 'silly',
+  });
   assert.deepEqual(clean.add, { min: 10, max: 90 }, 'min and max are swapped into order');
   assert.equal(clean.mulA.min, 1, 'never 0, so division by zero cannot happen');
   assert.equal(clean.mulA.max, PRESETS.medium.mulA.max, 'text falls back to the default');
   assert.deepEqual(clean.mulB, { min: 1, max: 9999 });
   assert.deepEqual(clean.square, PRESETS.medium.square, 'missing ranges get defaults');
+  assert.equal(clean.preset, 'medium', 'unknown preset falls back to medium');
 });
 
-test('custom difficulty is offered only where it makes sense, and every level has a description', () => {
-  assert.ok(supportsCustom('add') && supportsCustom('mixed') && supportsCustom('square'));
-  assert.ok(!supportsCustom('percent') && !supportsCustom('fraction'));
-  for (const mode of MODES) {
-    for (const level of ['easy', 'medium', 'hard', 'custom']) {
-      assert.ok(describeLevel(mode.id, level, PRESETS.medium).length > 5);
-    }
-  }
+test('modes are tidied into a standard order and named', () => {
+  assert.deepEqual(cleanModes(['sub', 'nonsense', 'add', 'add']), ['add', 'sub']);
+  assert.deepEqual(cleanModes(undefined), []);
+  assert.equal(modesText(['sub', 'add']), 'Addition + Subtraction');
+  assert.equal(modesText(['div', 'mul', 'sub', 'add']), 'All four operations');
+  assert.equal(modesText(MODES.map((m) => m.id)), 'All modes');
+});
+
+test('relevantRanges keeps only what the chosen modes use', () => {
+  const custom = cleanRanges({});
+  assert.equal(relevantRanges(['add'], 'hard', custom), null, 'presets have no custom ranges');
+  assert.deepEqual(Object.keys(relevantRanges(['add', 'sub'], 'custom', custom)), ['add']);
+  assert.deepEqual(Object.keys(relevantRanges(['div'], 'custom', custom)), ['mulA', 'mulB']);
+  assert.deepEqual(Object.keys(relevantRanges(['add', 'percent'], 'custom', custom)), ['add', 'preset']);
+  assert.deepEqual(Object.keys(relevantRanges(['fraction'], 'custom', custom)), ['preset']);
+  assert.equal(
+    rangesText(relevantRanges(['add', 'mul', 'percent'], 'custom', custom)),
+    'adding 2–100, multiplying 2–12 × 2–100, medium percentages and fractions',
+  );
 });
 
 // ---------- scores ----------
@@ -175,29 +215,91 @@ test('judgeScore recognises a first round, a new best, an equal best and a lower
   assert.equal(bestScore(earlier), 38);
 });
 
-test('rounds are saved, grouped by settings and summarised', () => {
+test('rounds are grouped by the exact mix of modes, difficulty and length', () => {
   setBackend(memoryBackend());
   assert.deepEqual(loadMaths(), { settings: DEFAULT_SETTINGS, rounds: [] });
 
-  const a = { mode: 'add', level: 'medium', seconds: 60 };
-  const b = { mode: 'mul', level: 'hard', seconds: 120 };
-  addRound({ ...a, score: 30 }, new Date('2026-12-01T10:00:00Z'));
-  addRound({ ...b, score: 11 }, new Date('2026-12-02T10:00:00Z'));
-  addRound({ ...a, score: 34 }, new Date('2026-12-03T10:00:00Z'));
-  saveSettings({ ...DEFAULT_SETTINGS, mode: 'mul' });
+  const base = { ...DEFAULT_SETTINGS, level: 'medium', seconds: 60 };
+  const addOnly = { ...base, modes: ['add'] };
+  const addSub = { ...base, modes: ['add', 'sub'] };
+  addRound(addOnly, 30, new Date('2026-12-01T10:00:00Z'));
+  addRound(addSub, 25, new Date('2026-12-02T10:00:00Z'));
+  addRound({ ...addSub, modes: ['sub', 'add'] }, 27, new Date('2026-12-03T10:00:00Z'));   // same mix, other order
+  addRound({ ...addOnly, seconds: 120 }, 55, new Date('2026-12-04T10:00:00Z'));
+  addRound({ ...addOnly, level: 'hard' }, 12, new Date('2026-12-05T10:00:00Z'));
+  addRound(addOnly, 34, new Date('2026-12-06T10:00:00Z'));
+  saveSettings({ ...base, modes: ['mul'] });
 
   const { rounds, settings } = loadMaths();
-  assert.equal(settings.mode, 'mul');
-  assert.equal(rounds.length, 3, 'saving settings keeps the rounds');
-  assert.deepEqual(roundsFor(rounds, a).map((r) => r.score), [30, 34]);
-  // Same mode and difficulty but a different length is a different group.
-  assert.deepEqual(roundsFor(rounds, { ...a, seconds: 120 }), []);
+  assert.deepEqual(settings.modes, ['mul']);
+  assert.equal(rounds.length, 6, 'saving settings keeps the rounds');
+
+  assert.deepEqual(roundsFor(rounds, groupOf(addOnly)).map((r) => r.score), [30, 34]);
+  assert.deepEqual(roundsFor(rounds, groupOf(addSub)).map((r) => r.score), [25, 27]);
+  assert.deepEqual(roundsFor(rounds, groupOf({ ...base, modes: ['sub'] })), [], 'a different mix is a different group');
 
   const summary = summarise(rounds);
-  assert.equal(summary.length, 2);
+  assert.equal(summary.length, 4);
   assert.deepEqual(
-    { ...summary[0] },
-    { ...a, count: 2, best: 34, recent: 32, lastPlayed: '2026-12-03T10:00:00.000Z' },
+    summary.map((g) => [groupText(g).replace(' ', ' '), g.count, g.best]),
+    [
+      ['Addition · Medium · 60 s', 2, 34],
+      ['Addition · Hard · 60 s', 1, 12],
+      ['Addition · Medium · 120 s', 1, 55],
+      ['Addition + Subtraction · Medium · 60 s', 2, 27],
+    ],
     'most recently played group comes first',
   );
+});
+
+test('custom rounds are grouped by the ranges actually in use', () => {
+  setBackend(memoryBackend());
+  const custom = cleanRanges({ add: { min: 10, max: 50 } });
+  const settings = { ...DEFAULT_SETTINGS, modes: ['add'], level: 'custom', seconds: 60, custom };
+
+  addRound(settings, 20);
+  // Changing a range that addition does not use must not start a new group ...
+  addRound({ ...settings, custom: { ...custom, mulA: { min: 5, max: 9 }, preset: 'hard' } }, 22);
+  // ... but changing the addition range must.
+  addRound({ ...settings, custom: { ...custom, add: { min: 10, max: 500 } } }, 9);
+
+  const { rounds } = loadMaths();
+  assert.deepEqual(roundsFor(rounds, groupOf(settings)).map((r) => r.score), [20, 22]);
+  assert.equal(summarise(rounds).length, 2);
+  assert.deepEqual(rounds[0].ranges, { add: { min: 10, max: 50 } }, 'only the ranges in use are stored');
+  assert.equal(groupText(rounds[0]).replace(' ', ' '), 'Addition · Custom (adding 10–50) · 60 s');
+
+  // Presets ignore the custom ranges completely.
+  assert.equal(groupKey(groupOf({ ...settings, level: 'hard' })), 'add|hard|60|');
+});
+
+test('rounds and settings saved by the first version of the app still load', () => {
+  setBackend(memoryBackend());
+  save('maths', {
+    settings: { mode: 'mixed', level: 'hard', seconds: 120, customSeconds: 180, custom: PRESETS.medium },
+    rounds: [
+      { t: '2026-12-14T10:00:00.000Z', mode: 'add', level: 'medium', seconds: 60, score: 31 },
+      { t: '2026-12-14T10:05:00.000Z', mode: 'mixed', level: 'medium', seconds: 60, score: 18 },
+      { t: '2026-12-14T10:10:00.000Z', mode: 'mul', level: 'custom', seconds: 60, score: 14 },
+    ],
+  });
+
+  const { settings, rounds } = loadMaths();
+  assert.deepEqual(settings.modes, FOUR_OPERATIONS, 'the old Mixed mode becomes the four operations');
+  assert.equal(settings.mode, undefined);
+  assert.equal(settings.custom.preset, 'medium');
+  assert.deepEqual(rounds.map((r) => r.modes), [['add'], FOUR_OPERATIONS, ['mul']]);
+  assert.deepEqual(rounds.map((r) => r.score), [31, 18, 14]);
+
+  // Old rounds join the matching new group ...
+  addRound({ ...DEFAULT_SETTINGS, modes: ['add'] }, 33);
+  assert.deepEqual(roundsFor(loadMaths().rounds, groupOf({ ...DEFAULT_SETTINGS, modes: ['add'] })).map((r) => r.score), [31, 33]);
+  // ... except old custom rounds, whose ranges were never recorded.
+  assert.match(groupText(rounds[2]), /Custom \(ranges not recorded\)/);
+});
+
+test('an empty mode selection is remembered rather than replaced', () => {
+  setBackend(memoryBackend());
+  saveSettings({ ...DEFAULT_SETTINGS, modes: [] });
+  assert.deepEqual(loadMaths().settings.modes, []);
 });

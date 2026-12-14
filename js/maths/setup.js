@@ -1,47 +1,60 @@
-// setup.js: the first mental maths screen. Choose mode, difficulty and round length, then start.
+// setup.js: the first mental maths screen. Choose modes, difficulty and round length, then start.
 
 import { el, page } from '../ui/dom.js';
 import { chipGroup } from '../ui/chips.js';
 import { go } from '../router.js';
 import {
-  MODES, LEVELS, makeQuestion, describeLevel, supportsCustom, cleanRanges,
+  MODES, LEVELS, FOUR_OPERATIONS, makeQuestionOf, cleanRanges, relevantRanges,
 } from './questions.js';
-import { loadMaths, saveSettings, roundsFor, bestScore } from './scores.js';
+import { loadMaths, saveSettings, roundsFor, bestScore, groupOf } from './scores.js';
 
 const MIN_SECONDS = 10;
 const MAX_SECONDS = 3600;
 
+// Labels for the custom number boxes, by the key they edit in settings.custom.
+const RANGE_LABELS = {
+  add: 'Adding',
+  mulA: 'Multiplying, first',
+  mulB: 'Multiplying, second',
+  square: 'Number to square',
+};
+
 export function mathsSetupScreen({ outlet }) {
-  const { settings: saved, rounds } = loadMaths();
-  // A working copy that changes as the user taps; it is saved when they press Start.
-  const settings = { ...saved, custom: cleanRanges(saved.custom) };
+  const { settings, rounds } = loadMaths();
   let lengthChoice = [60, 120].includes(settings.seconds) ? String(settings.seconds) : 'custom';
+  let boxesShown = null;   // which set of custom controls is on screen
 
   // Parts of the screen that change as choices are made.
-  const levelDetail = el('p', { class: 'muted small' });
+  const examples = el('p', { class: 'muted small' });
   const customBox = el('div', { class: 'range-list' });
-  let boxesShown = null;   // which set of custom number boxes is on screen
   const bestLine = el('p', { class: 'muted small', role: 'status' });
+  const startButton = el('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: start }, 'Start');
 
-  // ----- the three groups of chips -----
+  // ----- modes: any number can be selected -----
   const modeChips = chipGroup({
-    legend: 'Mode',
+    legend: 'Modes (choose one or more)',
     name: 'maths-mode',
     columns: 2,
+    multiple: true,
     options: MODES.map((mode) => ({ value: mode.id, label: mode.name })),
-    value: settings.mode,
-    onChange(mode) {
-      settings.mode = mode;
-      // Percentages and fractions have no custom difficulty.
-      if (!supportsCustom(mode) && settings.level === 'custom') {
-        settings.level = 'medium';
-        levelChips.set('medium');
-      }
-      levelChips.setDisabled('custom', !supportsCustom(mode));
+    value: settings.modes,
+    onChange(modes) {
+      settings.modes = modes;
       refresh();
     },
   });
 
+  const fourButton = el('button', {
+    class: 'link-button',
+    type: 'button',
+    onclick: () => {
+      settings.modes = [...FOUR_OPERATIONS];
+      modeChips.set(settings.modes);
+      refresh();
+    },
+  }, 'Select all four operations');
+
+  // ----- difficulty -----
   const levelChips = chipGroup({
     legend: 'Difficulty',
     name: 'maths-level',
@@ -52,8 +65,8 @@ export function mathsSetupScreen({ outlet }) {
       refresh();
     },
   });
-  levelChips.setDisabled('custom', !supportsCustom(settings.mode));
 
+  // ----- round length -----
   const lengthChips = chipGroup({
     legend: 'Round length',
     name: 'maths-length',
@@ -70,9 +83,27 @@ export function mathsSetupScreen({ outlet }) {
     },
   });
 
-  // ----- custom number ranges -----
+  const secondsInput = el('input', {
+    type: 'number',
+    inputMode: 'numeric',
+    id: 'maths-seconds',
+    min: MIN_SECONDS,
+    max: MAX_SECONDS,
+    value: settings.customSeconds,
+    onchange: (event) => {
+      const typed = Math.round(Number(event.target.value)) || settings.customSeconds;
+      settings.customSeconds = Math.min(MAX_SECONDS, Math.max(MIN_SECONDS, typed));
+      settings.seconds = settings.customSeconds;
+      refresh();
+    },
+  });
+  const secondsRow = el('div', { class: 'range-field' },
+    el('label', { class: 'range-label', for: 'maths-seconds' }, 'Seconds'), secondsInput);
+
+  // ----- custom difficulty: number boxes for the ranges the chosen modes use -----
   /** Two number boxes, "from" and "to", for one entry of settings.custom. */
-  function rangeField(label, key) {
+  function rangeField(key) {
+    const label = RANGE_LABELS[key];
     const box = (end) => el('input', {
       type: 'number',
       inputMode: 'numeric',
@@ -91,51 +122,43 @@ export function mathsSetupScreen({ outlet }) {
     );
   }
 
-  function customFields() {
-    const mode = settings.mode;
-    const fields = [];
-    if (['add', 'sub', 'mixed'].includes(mode)) fields.push(rangeField('Adding', 'add'));
-    if (['mul', 'div', 'mixed'].includes(mode)) {
-      fields.push(rangeField('Multiplying, first', 'mulA'));
-      fields.push(rangeField('Multiplying, second', 'mulB'));
-    }
-    if (mode === 'square') fields.push(rangeField('Number to square', 'square'));
-    return fields;
+  /** Percentages and fractions have no ranges of their own; under Custom they use a preset. */
+  function presetChooser() {
+    return chipGroup({
+      legend: 'Percentages and fractions use',
+      name: 'maths-preset',
+      options: LEVELS.filter((level) => level.id !== 'custom').map((level) => ({ value: level.id, label: level.name })),
+      value: settings.custom.preset,
+      onChange(preset) {
+        settings.custom.preset = preset;
+        refresh();
+      },
+    }).element;
   }
 
-  const secondsInput = el('input', {
-    type: 'number',
-    inputMode: 'numeric',
-    id: 'maths-seconds',
-    min: MIN_SECONDS,
-    max: MAX_SECONDS,
-    value: settings.customSeconds,
-    onchange: (event) => {
-      const typed = Math.round(Number(event.target.value)) || settings.customSeconds;
-      settings.customSeconds = Math.min(MAX_SECONDS, Math.max(MIN_SECONDS, typed));
-      settings.seconds = settings.customSeconds;
-      refresh();
-    },
-  });
+  function customControls(keys) {
+    return keys.map((key) => (key === 'preset' ? presetChooser() : rangeField(key)));
+  }
 
-  const secondsRow = el('div', { class: 'range-field' },
-    el('label', { class: 'range-label', for: 'maths-seconds' }, 'Seconds'), secondsInput);
-
-  /** Bring the changing parts of the screen up to date with `settings`. */
+  /** Bring the changing parts of the screen up to date with `settings`, and remember them. */
   function refresh() {
-    const example = makeQuestion(settings).text;
-    levelDetail.textContent =
-      `${describeLevel(settings.mode, settings.level, settings.custom)}. Example: ${example}`;
+    saveSettings(settings);   // so the selection is remembered even without starting a round
+    const hasModes = settings.modes.length > 0;
 
-    // Rebuild the number boxes only when a different set is needed. Rebuilding on
+    // One example question per selected mode shows what the difficulty means.
+    examples.textContent = hasModes
+      ? `For example: ${settings.modes.map((mode) => makeQuestionOf(mode, settings).text).join('   ·   ')}`
+      : '';
+
+    // Rebuild the custom controls only when a different set is needed. Rebuilding on
     // every change would throw away the box the user has just moved into.
-    const boxesNeeded = settings.level === 'custom' ? settings.mode : 'none';
-    if (boxesNeeded !== boxesShown) {
-      customBox.replaceChildren(...(settings.level === 'custom' ? customFields() : []));
-      boxesShown = boxesNeeded;
+    const keys = Object.keys(relevantRanges(settings.modes, settings.level, settings.custom) ?? {});
+    if (keys.join() !== boxesShown) {
+      customBox.replaceChildren(...customControls(keys));
+      boxesShown = keys.join();
     }
     // Show the tidied-up numbers in the boxes that are on screen.
-    for (const input of customBox.querySelectorAll('input')) {
+    for (const input of customBox.querySelectorAll('input[type="number"]')) {
       const [, key, end] = input.id.split('-');
       input.value = settings.custom[key][end];
     }
@@ -143,13 +166,19 @@ export function mathsSetupScreen({ outlet }) {
     secondsInput.value = settings.customSeconds;
     secondsRow.hidden = lengthChoice !== 'custom';
 
-    const played = roundsFor(rounds, settings);
-    bestLine.textContent = played.length
-      ? `Your best at these settings: ${bestScore(played)} (${played.length} ${played.length === 1 ? 'round' : 'rounds'} played).`
-      : 'No rounds played at these settings yet.';
+    startButton.disabled = !hasModes;
+    if (!hasModes) {
+      bestLine.textContent = 'Choose at least one mode to start.';
+    } else {
+      const played = roundsFor(rounds, groupOf(settings));
+      bestLine.textContent = played.length
+        ? `Your best at these settings: ${bestScore(played)} (${played.length} ${played.length === 1 ? 'round' : 'rounds'} played).`
+        : 'No rounds played at these exact settings yet.';
+    }
   }
 
   function start() {
+    if (!settings.modes.length) return;
     saveSettings(settings);
     go('/maths/play');
   }
@@ -162,13 +191,10 @@ export function mathsSetupScreen({ outlet }) {
       back: { href: '#/', label: 'Home' },
       action: { href: '#/maths/stats', label: 'Stats' },
     },
-      modeChips.element,
-      el('div', { class: 'stack' }, levelChips.element, levelDetail, customBox),
+      el('div', { class: 'stack' }, modeChips.element, fourButton),
+      el('div', { class: 'stack' }, levelChips.element, examples, customBox),
       el('div', { class: 'stack' }, lengthChips.element, secondsRow),
-      el('div', { class: 'stack' },
-        el('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: start }, 'Start'),
-        bestLine,
-      ),
+      el('div', { class: 'stack' }, startButton, bestLine),
     ),
   );
 }

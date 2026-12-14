@@ -10,11 +10,13 @@ export const MODES = [
   { id: 'sub',      name: 'Subtraction' },
   { id: 'mul',      name: 'Multiplication' },
   { id: 'div',      name: 'Division' },
-  { id: 'mixed',    name: 'Mixed' },
   { id: 'percent',  name: 'Percentages' },
   { id: 'fraction', name: 'Fractions' },
   { id: 'square',   name: 'Squares' },
 ];
+
+/** The shortcut on the setup screen selects these. */
+export const FOUR_OPERATIONS = ['add', 'sub', 'mul', 'div'];
 
 export const LEVELS = [
   { id: 'easy',   name: 'Easy' },
@@ -25,6 +27,20 @@ export const LEVELS = [
 
 export const modeName = (id) => MODES.find((mode) => mode.id === id)?.name ?? id;
 export const levelName = (id) => LEVELS.find((level) => level.id === id)?.name ?? id;
+
+/** Remove unknown or repeated modes and put the rest in the standard order. */
+export function cleanModes(modes) {
+  const chosen = Array.isArray(modes) ? modes : [];
+  return MODES.map((mode) => mode.id).filter((id) => chosen.includes(id));
+}
+
+/** "Addition + Subtraction", or a short name for the two common full sets. */
+export function modesText(modes) {
+  const clean = cleanModes(modes);
+  if (clean.length === MODES.length) return 'All modes';
+  if (clean.join() === FOUR_OPERATIONS.join()) return 'All four operations';
+  return clean.map(modeName).join(' + ');
+}
 
 // Number sizes for each difficulty.
 //   add:    both numbers in an addition (subtraction is the same sum run backwards)
@@ -67,10 +83,20 @@ const DENOMINATORS = {
   hard: [3, 6, 7, 9, 11, 12, 16, 40],
 };
 
-/** Percentages and fractions only come in the three presets. */
-export const supportsCustom = (mode) => mode !== 'percent' && mode !== 'fraction';
+// Which part of the custom settings each mode uses.
+// Percentages and fractions have no custom ranges: under Custom they use one of the
+// three presets, chosen with "preset".
+const USES = {
+  add: ['add'], sub: ['add'],
+  mul: ['mulA', 'mulB'], div: ['mulA', 'mulB'],
+  square: ['square'],
+  percent: ['preset'], fraction: ['preset'],
+};
 
-/** Tidy up custom ranges typed by the user: whole numbers, sensible limits, min <= max. */
+/**
+ * Tidy up custom settings typed by the user: whole numbers, sensible limits, min <= max.
+ * Shape: { add: {min, max}, mulA: {min, max}, mulB: {min, max}, square: {min, max}, preset }
+ */
 export function cleanRanges(custom = {}) {
   const clean = {};
   for (const key of ['add', 'mulA', 'mulB', 'square']) {
@@ -80,38 +106,40 @@ export function cleanRanges(custom = {}) {
       const number = Math.round(Number(value));
       return Number.isFinite(number) ? Math.min(Math.max(number, lowest), 9999) : otherwise;
     };
-    const min = toInt(custom[key]?.min, fallback.min);
-    const max = toInt(custom[key]?.max, fallback.max);
+    const min = toInt(custom?.[key]?.min, fallback.min);
+    const max = toInt(custom?.[key]?.max, fallback.max);
     clean[key] = { min: Math.min(min, max), max: Math.max(min, max) };
   }
+  clean.preset = PRESETS[custom?.preset] ? custom.preset : 'medium';
   return clean;
 }
 
-/** The number ranges in force for a difficulty. */
-export function rangesFor(level, custom) {
-  return PRESETS[level] ?? cleanRanges(custom);
+/**
+ * The parts of the custom settings that the chosen modes actually use, in a fixed order.
+ * Rounds are grouped by this in the stats, so changing a range that the chosen modes
+ * do not use does not start a new group. Returns null for Easy, Medium and Hard.
+ */
+export function relevantRanges(modes, level, custom) {
+  if (PRESETS[level]) return null;
+  const clean = cleanRanges(custom);
+  const keys = new Set(cleanModes(modes).flatMap((mode) => USES[mode]));
+  const relevant = {};
+  for (const key of ['add', 'mulA', 'mulB', 'square', 'preset']) {
+    if (keys.has(key)) relevant[key] = clean[key];
+  }
+  return relevant;
 }
 
-/** A short description of a difficulty, shown on the setup screen. */
-export function describeLevel(mode, level, custom) {
-  const presetLevel = PRESETS[level] ? level : 'medium';
-  if (mode === 'percent') {
-    const { percents, baseMax } = PERCENTS[presetLevel];
-    const sample = percents.slice(0, 4).map((p) => `${p}%`).join(', ');
-    return `${sample} and similar, of numbers up to ${baseMax}`;
-  }
-  if (mode === 'fraction') {
-    const text = `Denominators ${DENOMINATORS[presetLevel].join(', ')}`;
-    return presetLevel === 'hard' ? `${text}; recurring answers to 3 decimal places` : text;
-  }
-  const r = rangesFor(level, custom);
-  const span = (range) => `${range.min} to ${range.max}`;
-  const addText = `numbers ${span(r.add)}`;
-  const mulText = `${span(r.mulA)} times ${span(r.mulB)}`;
-  if (mode === 'add' || mode === 'sub') return `Both ${addText}`;
-  if (mode === 'mul' || mode === 'div') return `Tables: ${mulText}`;
-  if (mode === 'square') return `Squares of ${span(r.square)}`;
-  return `Adding: ${addText}. Multiplying: ${mulText}`;   // mixed
+/** Custom ranges in words, e.g. "adding 2–100, multiplying 2–12 × 2–100". */
+export function rangesText(ranges) {
+  if (!ranges) return 'ranges not recorded';
+  const span = (range) => `${range.min}–${range.max}`;
+  const parts = [];
+  if (ranges.add) parts.push(`adding ${span(ranges.add)}`);
+  if (ranges.mulA && ranges.mulB) parts.push(`multiplying ${span(ranges.mulA)} × ${span(ranges.mulB)}`);
+  if (ranges.square) parts.push(`squares of ${span(ranges.square)}`);
+  if (ranges.preset) parts.push(`${levelName(ranges.preset).toLowerCase()} percentages and fractions`);
+  return parts.join(', ');
 }
 
 // ---------- helpers ----------
@@ -131,7 +159,8 @@ function terminates(bottom) {
   return n === 1;
 }
 
-// ---------- one maker per kind of question ----------
+// ---------- one maker per mode ----------
+// Each takes: rng, the number ranges, and the preset used for percentages and fractions.
 
 const makers = {
   add(rng, r) {
@@ -161,24 +190,20 @@ const makers = {
     return { text: `${a * b} ÷ ${a}`, answer: b };
   },
 
-  mixed(rng, r) {
-    return makers[pick(rng, ['add', 'sub', 'mul', 'div'])](rng, r);
-  },
-
   square(rng, r) {
     const n = randInt(rng, r.square.min, r.square.max);
     return { text: `${n}²`, answer: n * n };
   },
 
-  percent(rng, r, level) {
-    const { percents, baseMax } = PERCENTS[level];
+  percent(rng, r, preset) {
+    const { percents, baseMax } = PERCENTS[preset];
     const percent = pick(rng, percents);
     const base = 20 * randInt(rng, 1, baseMax / 20);
     return { text: `${percent}% of ${base}`, answer: tidy((percent * base) / 100) };
   },
 
-  fraction(rng, r, level) {
-    const bottom = pick(rng, DENOMINATORS[level]);
+  fraction(rng, r, preset) {
+    const bottom = pick(rng, DENOMINATORS[preset]);
     let top;
     do { top = randInt(rng, 1, bottom - 1); } while (gcd(top, bottom) !== 1);   // lowest terms only
     const exact = terminates(bottom);
@@ -192,20 +217,29 @@ const makers = {
 };
 
 /**
- * Make one question.
- * settings: { mode, level, custom }    rng: source of random numbers (swapped in tests)
+ * Make one question of a given mode.
+ * settings: { level, custom }
+ */
+export function makeQuestionOf(mode, settings, rng = Math.random) {
+  const { level, custom } = settings;
+  const isPreset = Boolean(PRESETS[level]);
+  const ranges = isPreset ? PRESETS[level] : cleanRanges(custom);
+  const preset = isPreset ? level : ranges.preset;
+  return makers[mode](rng, ranges, preset);
+}
+
+/**
+ * Make the next question of a round: one of the selected modes, chosen at random.
+ * settings: { modes, level, custom }    rng: source of random numbers (swapped in tests)
  * previousText: the last question shown, so the same one is not asked twice in a row.
  */
 export function makeQuestion(settings, rng = Math.random, previousText = null) {
-  const { mode, level, custom } = settings;
-  const maker = makers[mode] ?? makers.add;
-  // Percentages and fractions have no custom version; fall back to medium.
-  const presetLevel = PRESETS[level] ? level : 'medium';
-  const ranges = rangesFor(level, custom);
+  const modes = cleanModes(settings.modes);
+  if (!modes.length) modes.push('add');
 
   let question;
   for (let attempt = 0; attempt < 10; attempt++) {
-    question = maker(rng, ranges, presetLevel);
+    question = makeQuestionOf(pick(rng, modes), settings, rng);
     if (question.text !== previousText) break;
   }
   return question;
