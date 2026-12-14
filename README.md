@@ -46,12 +46,29 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/maths/game.js` | The timed round. |
 | `js/maths/stats.js` | Stats screen: best, recent average, chart, tables. |
 | `css/maths.css` | Styles used only by mental maths. |
+| `data/vocab-general.json`, `data/vocab-business.json` | The word bank: 200 words each. |
+| `js/vocab/srs.js` | Generic spaced-repetition scheduler (SM-2). Not tied to vocabulary. |
+| `js/vocab/decks.js` | The list of decks, loading them, and checking words you add yourself. |
+| `js/vocab/questions.js` | Builds the three question types and picks fair wrong options. |
+| `js/vocab/progress.js` | Saved cards, daily new-word limit, the session queue, stats numbers. |
+| `js/vocab/start.js` | Vocabulary start screen: what is due, which lists, how many new words. |
+| `js/vocab/session.js` | A study session: new words, learn cards, review questions. |
+| `js/vocab/add-word.js` | Add and remove your own words. |
+| `js/vocab/stats.js` | Stats screen: learned, due, accuracy over time, hardest words. |
+| `css/vocab.css` | Styles used only by vocabulary. |
 | `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
 | `icons/` | App icon. |
 | `tests/` | Automated checks for the logic. |
 
 A screen is a function that fills the page and can return a clean-up function. Files that hold logic
 (for example `store.js`) never touch the page, which is what lets the tests run them in Node.
+
+## Adding another deck
+
+1. Put a JSON file in `data/` with entries shaped like the existing ones
+   (`id`, `word`, `pos`, `category`, `definition`, `examples`, `synonyms`). In each example,
+   wrap the word in braces: `"She gave a {laconic} reply."`
+2. Add one line for it to `DECKS` in `js/vocab/decks.js`. The `category` in the file must match the deck's `id`.
 
 ## Your progress
 

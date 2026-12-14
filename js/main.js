@@ -7,6 +7,10 @@ import { backupScreen } from './settings/backup.js';
 import { mathsSetupScreen } from './maths/setup.js';
 import { mathsGameScreen } from './maths/game.js';
 import { mathsStatsScreen } from './maths/stats.js';
+import { vocabStartScreen } from './vocab/start.js';
+import { vocabSessionScreen } from './vocab/session.js';
+import { vocabAddScreen } from './vocab/add-word.js';
+import { vocabStatsScreen } from './vocab/stats.js';
 
 // Temporary screen for modes that are not built yet.
 function comingSoon(title) {
@@ -26,7 +30,10 @@ const routes = {
   '/maths': mathsSetupScreen,
   '/maths/play': mathsGameScreen,
   '/maths/stats': mathsStatsScreen,
-  '/vocab': comingSoon('Vocabulary'),
+  '/vocab': vocabStartScreen,
+  '/vocab/study': vocabSessionScreen,
+  '/vocab/add': vocabAddScreen,
+  '/vocab/stats': vocabStatsScreen,
   '/calculus': comingSoon('Calculus'),
   '/sudoku': comingSoon('Sudoku'),
 };

@@ -353,3 +353,39 @@ details > summary {
    Show the focus ring for keyboard use only, not after a tap. */
 .chart-svg:focus { outline: none; }
 .chart-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Small shared helpers ---------- */
+.center { text-align: center; }
+.stack-tight { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.section-title { font-size: 1.0625rem; font-weight: 650; }
+.btn-small { min-height: 36px; padding: 6px 12px; font-size: 0.875rem; flex: none; }
+/* Buttons that share the row equally */
+.btn-row-even { flex-wrap: nowrap; }
+.btn-row-even > * { flex: 1; }
+/* A card with content on the left and a button on the right */
+.card-row { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+
+/* ---------- Multiple-choice options (vocabulary and calculus) ---------- */
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  line-height: 1.35;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s;
+}
+.option:hover:enabled { border-color: var(--accent); }
+.option:disabled { cursor: default; color: var(--muted); }
+/* After answering: the right option is marked, and the chosen one if it was wrong.
+   The thick left edge and the symbol carry the meaning as well as the colour. */
+.option-right, .option-wrong { color: var(--text) !important; border-left-width: 5px; font-weight: 600; }
+.option-right { border-color: var(--good); }
+.option-wrong { border-color: var(--bad); }
+.option-right::after { content: "  ✓"; color: var(--good); }
+.option-wrong::after { content: "  ✗"; color: var(--bad); }
