@@ -17,7 +17,7 @@
 //   }
 
 import { load, save } from '../store.js';
-import { PEERS, bit, parseGrid } from './grid.js';
+import { PEERS, ALL_DIGITS, bit, parseGrid } from './grid.js';
 
 export const DEFAULT_SETTINGS = { grade: 'easy', check: true };
 const UNDO_LIMIT = 300;
@@ -95,6 +95,27 @@ export function toggleNote(game, cell, digit) {
   if (isGiven(game, cell) || game.values[cell]) return false;
   remember(game, [cell]);
   game.notes[cell] ^= bit(digit);
+  return true;
+}
+
+/**
+ * Fill in the pencil marks of every empty cell with all the digits that do not already
+ * appear in its row, column or box. Existing marks are replaced. One undo takes it all back.
+ * Returns true if anything changed.
+ */
+export function autoNotes(game) {
+  const empty = [];
+  const marks = [];
+  for (let cell = 0; cell < 81; cell++) {
+    if (game.values[cell]) continue;
+    let mask = ALL_DIGITS;
+    for (const peer of PEERS[cell]) if (game.values[peer]) mask &= ~bit(game.values[peer]);
+    empty.push(cell);
+    marks.push(mask);
+  }
+  if (empty.every((cell, i) => game.notes[cell] === marks[i])) return false;
+  remember(game, empty);
+  empty.forEach((cell, i) => { game.notes[cell] = marks[i]; });
   return true;
 }
 

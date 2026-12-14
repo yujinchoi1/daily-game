@@ -7,7 +7,6 @@
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   width: 100%;
-  max-width: 468px;
   margin: 0 auto;
   aspect-ratio: 1;
   border: 2px solid var(--text);
@@ -72,23 +71,65 @@
   line-height: 1;
 }
 
-/* ---------- Hint box ---------- */
+/* ---------- Layout: grid, then controls ---------- */
+/* One above the other on a phone. The grid shrinks on a short screen so that the
+   grid and the number pad fit together without scrolling. */
+.sudoku-layout { display: flex; flex-direction: column; gap: 12px; }
+.sudoku-grid { max-width: min(468px, calc(100dvh - 270px)); min-width: 252px; }
+.sudoku-side { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 468px; margin: 0 auto; }
+
+/* ---------- Hint panel ---------- */
+/* On a narrow screen the hint is fixed to the bottom of the screen, over the number pad.
+   Nothing moves when it opens, and the grid above stays fully visible. Tapping a cell
+   puts it away; the Hint button brings it back. */
+.hint-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  overflow-y: auto;
+  padding: 10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 16px rgb(0 0 0 / 0.12);
+}
+.hint-panel:empty { display: none; }
+.hint-panel > * { max-width: 528px; margin: 0 auto; }
 .notice.hint { border-left-color: var(--hint); }
 
-/* ---------- Number pad ---------- */
-.sudoku-page .keypad { max-width: 468px; width: 100%; margin: 0 auto; }
+/* ---------- Tools and number pad ---------- */
 .sudoku-page .key { min-height: 50px; }
 /* A digit already placed nine times */
 .key.key-done { opacity: 0.3; }
-.sudoku-page .btn-row-even { max-width: 468px; width: 100%; margin: 0 auto; }
-
-/* The three tool buttons share one row; keep each label on one line */
-.sudoku-page .btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+/* Four tool buttons share one row; keep each label on one line */
+.sudoku-tools { gap: 6px; }
+.sudoku-tools .btn { padding-left: 4px; padding-right: 4px; white-space: nowrap; font-size: 0.875rem; }
 
 /* Short screens (small phones): tighten the spacing so grid and pad fit without scrolling */
 @media (max-height: 620px) {
   .sudoku-page { gap: 8px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .sudoku-layout { gap: 8px; }
+  .sudoku-side { gap: 6px; }
   .sudoku-page .key { min-height: 40px; font-size: 1.25rem; }
   .sudoku-page .btn { min-height: 40px; }
   .sudoku-page .stack { gap: 6px; }
+}
+
+/* ---------- Wide screens (laptop): grid on the left, controls and hint on the right ---------- */
+@media (min-width: 860px) {
+  .sudoku-page { max-width: 880px; }
+  .sudoku-layout { flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; }
+  .sudoku-grid { flex: none; width: min(468px, calc(100dvh - 130px)); max-width: none; margin: 0; }
+  .sudoku-side { flex: none; width: 320px; margin: 0; }
+  /* Here the hint has its own place under the number pad, so it is not an overlay
+     and the pad never moves. */
+  .hint-panel {
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
 }

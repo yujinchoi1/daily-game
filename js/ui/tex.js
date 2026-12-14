@@ -7,25 +7,48 @@
 const KATEX_JS = new URL('../../vendor/katex/katex.min.js', import.meta.url).href;
 const KATEX_CSS = new URL('../../vendor/katex/katex.min.css', import.meta.url).href;
 
-let loading = null;   // the promise is kept so KaTeX is only ever loaded once
+/** How long to wait for the download before giving up, in milliseconds. */
+export const KATEX_TIMEOUT = 8000;
 
-/** Load KaTeX (once) and return the katex object. */
-export function loadKatex() {
+let loading = null;       // the promise is kept so KaTeX is only ever loaded once
+let styleAdded = false;
+
+/**
+ * Load KaTeX (once) and return the katex object.
+ * If the download fails, or takes longer than `timeout`, the promise is rejected
+ * and the next call starts a fresh attempt. It can therefore never wait for ever.
+ */
+export function loadKatex({ timeout = KATEX_TIMEOUT } = {}) {
+  if (window.katex) return Promise.resolve(window.katex);
   if (loading) return loading;
 
   loading = new Promise((resolve, reject) => {
-    const css = document.createElement('link');
-    css.rel = 'stylesheet';
-    css.href = KATEX_CSS;
-    document.head.append(css);
+    if (!styleAdded) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = KATEX_CSS;
+      document.head.append(css);
+      styleAdded = true;
+    }
 
     const script = document.createElement('script');
     script.src = KATEX_JS;
-    script.onload = () => resolve(window.katex);
-    script.onerror = () => {
-      loading = null;   // allow another try later
-      reject(new Error('KaTeX could not be loaded.'));
+
+    const giveUp = (reason) => {
+      clearTimeout(timer);
+      loading = null;       // allow another try later
+      script.remove();
+      reject(new Error(`KaTeX could not be loaded (${reason}).`));
     };
+    // A download can stall without ever failing, for example on a connection that
+    // has silently dropped. The timer turns "no answer" into a clear failure.
+    const timer = setTimeout(() => giveUp('timed out'), timeout);
+
+    script.onload = () => {
+      clearTimeout(timer);
+      resolve(window.katex);
+    };
+    script.onerror = () => giveUp('download failed');
     document.head.append(script);
   });
   return loading;

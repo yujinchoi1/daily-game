@@ -16,6 +16,20 @@ export function parseHash(hash) {
   };
 }
 
+/** Shown if a screen fails to draw: a way out, instead of a blank or frozen page. */
+function errorScreen() {
+  const box = document.createElement('div');
+  box.className = 'page';
+  box.innerHTML = `
+    <p class="notice notice-bad">Something went wrong while opening this screen. Your saved progress is not affected.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#/">Home</a>
+      <button class="btn" type="button">Reload the app</button>
+    </div>`;
+  box.querySelector('button').addEventListener('click', () => location.reload());
+  return box;
+}
+
 /**
  * Start the router.
  * routes: an object like { '/': homeScreen, '/maths': mathsScreen }
@@ -32,13 +46,25 @@ export function startRouter(routes, outlet) {
     const { path, params } = parseHash(location.hash);
     const screen = routes[path] ?? routes['/'];   // unknown address: show home
 
-    if (typeof cleanUp === 'function') cleanUp();
+    // A problem inside one screen must never leave the whole app stuck, so both the
+    // clean-up of the old screen and the drawing of the new one are guarded.
+    try {
+      if (typeof cleanUp === 'function') cleanUp();
+    } catch (error) {
+      console.error(error);
+    }
+    cleanUp = null;
     outlet.replaceChildren();
 
     // "/maths/stats" -> "maths". css/base.css uses this to pick the accent colour.
     document.documentElement.dataset.mode = path.split('/')[1] || 'home';
 
-    cleanUp = screen({ outlet, params, path });
+    try {
+      cleanUp = screen({ outlet, params, path });
+    } catch (error) {
+      console.error(error);
+      outlet.replaceChildren(errorScreen());
+    }
     window.scrollTo(0, 0);
   }
 

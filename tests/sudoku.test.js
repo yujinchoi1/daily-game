@@ -12,7 +12,7 @@ import { tryGenerate, generate, makeRandom, randomSolution } from '../js/sudoku/
 import { findHint } from '../js/sudoku/hints.js';
 import { puzzleId, pickPuzzle, unplayed, remaining } from '../js/sudoku/bank.js';
 import {
-  newGame, setValue, toggleNote, erase, undo, isGiven, isFull, isSolved, wrongCells, digitCounts,
+  newGame, setValue, toggleNote, autoNotes, erase, undo, isGiven, isFull, isSolved, wrongCells, digitCounts,
   recordResult, bestTime, rollingTimes, gradeStats, judgeResult, formatTime,
   loadSudoku, saveSudoku, clearResults, DEFAULT_SETTINGS,
 } from '../js/sudoku/game.js';
@@ -268,6 +268,40 @@ test('entering numbers, pencil marks, erasing and undo', () => {
   assert.deepEqual(game.values, parseGrid(KNOWN));
   assert.ok(game.notes.every((n) => n === 0));
   assert.equal(undo(game), null, 'nothing left to undo');
+});
+
+test('auto notes pencils in every candidate, can be edited, and is undone in one step', () => {
+  const solution = parseGrid(KNOWN_SOLUTION);
+  const game = newGame(KNOWN, 'easy', 'x');
+  toggleNote(game, 2, 9);   // a mark of the player's own, which auto notes replaces
+  assert.equal(autoNotes(game), true);
+
+  for (let cell = 0; cell < 81; cell++) {
+    if (game.values[cell]) {
+      assert.equal(game.notes[cell], 0, 'filled cells get no marks');
+      continue;
+    }
+    // Exactly the digits not already in the cell's row, column or box.
+    let expected = 0;
+    for (let digit = 1; digit <= 9; digit++) {
+      if (!PEERS[cell].some((peer) => game.values[peer] === digit)) expected |= bit(digit);
+    }
+    assert.equal(game.notes[cell], expected, `cell ${cell}`);
+    assert.ok(game.notes[cell] & bit(solution[cell]), 'the right answer is always among the marks');
+  }
+  assert.equal(game.notes[2], bit(1) | bit(2) | bit(4), 'the third cell of the known puzzle can be 1, 2 or 4');
+  assert.equal(autoNotes(game), false, 'nothing to do the second time');
+
+  // The marks can then be edited by hand, and a placed number tidies its neighbours as usual.
+  toggleNote(game, 2, 1);
+  assert.equal(game.notes[2], bit(2) | bit(4));
+  setValue(game, 2, 4, solution);
+  assert.ok(PEERS[2].every((peer) => !(game.notes[peer] & bit(4))), 'placing 4 removes it from the marks it can see');
+
+  undo(game); undo(game);   // the 4, then the hand edit
+  undo(game);               // the whole auto-fill, in one step
+  assert.equal(game.notes[2], bit(9), "back to the player's own mark");
+  assert.ok(game.notes.every((marks, cell) => cell === 2 || marks === 0));
 });
 
 test('a game is solved when every cell matches the solution', () => {

@@ -9,7 +9,7 @@ import { solve } from './solver.js';
 import { gradeName } from './techniques.js';
 import { findHint } from './hints.js';
 import {
-  loadSudoku, saveSudoku, isGiven, setValue, toggleNote, erase, undo, isFull, isSolved,
+  loadSudoku, saveSudoku, isGiven, setValue, toggleNote, autoNotes, erase, undo, isFull, isSolved,
   wrongCells, digitCounts, recordResult, judgeResult, formatTime,
 } from './game.js';
 
@@ -35,15 +35,22 @@ export function sudokuPlayScreen({ outlet }) {
     class: 'cell',
     type: 'button',
     'aria-label': `Row ${rowOf(cell) + 1}, column ${colOf(cell) + 1}`,
-    onclick: () => { selected = cell; draw(); },
+    onclick: () => {
+      selected = cell;
+      // On a phone the hint covers the number pad; tapping a cell puts the hint away
+      // (its highlights stay) so the pad can be used. Hint brings it back.
+      if (hint && hintIsOverlay()) hintBox.hidden = true;
+      draw();
+    },
   }));
   const grid = el('div', { class: 'sudoku-grid', role: 'grid' }, cells);
-  const hintBox = el('div', { class: 'stack', role: 'status' });
+  const hintBox = el('div', { class: 'hint-panel', role: 'status' });
 
   const undoButton = el('button', { class: 'btn', type: 'button', onclick: doUndo }, 'Undo');
   const notesButton = el('button', { class: 'btn', type: 'button', 'aria-pressed': 'false', onclick: toggleNotesMode }, 'Notes: off');
-  const hintButton = el('button', { class: 'btn', type: 'button', onclick: nextHint }, 'Hint');
-  const tools = el('div', { class: 'btn-row btn-row-even' }, undoButton, notesButton, hintButton);
+  const autoButton = el('button', { class: 'btn', type: 'button', onclick: doAutoNotes }, 'Auto notes');
+  const hintButton = el('button', { class: 'btn', type: 'button', onclick: onHintButton }, 'Hint');
+  const tools = el('div', { class: 'btn-row btn-row-even sudoku-tools' }, undoButton, notesButton, autoButton, hintButton);
 
   const pad = keypad({
     columns: 5,
@@ -100,6 +107,7 @@ export function sudokuPlayScreen({ outlet }) {
     hint = null;
     hintLevel = 0;
     hintBox.replaceChildren();
+    hintBox.hidden = false;
     save();
     draw();
     if (isFull(game)) {
@@ -112,6 +120,12 @@ export function sudokuPlayScreen({ outlet }) {
     if (finished || selected < 0) return;
     const changed = notesMode ? toggleNote(game, selected, digit) : setValue(game, selected, digit, solution);
     if (changed) afterChange();
+  }
+
+  /** Pencil in every candidate for every empty cell, ready to be edited by hand. */
+  function doAutoNotes() {
+    if (finished) return;
+    if (autoNotes(game)) afterChange();
   }
 
   function doErase() {
@@ -143,15 +157,46 @@ export function sudokuPlayScreen({ outlet }) {
   }
 
   // ----- hints -----
+  /**
+   * On a narrow screen the hint panel is fixed to the bottom of the screen, over the
+   * number pad, so that nothing moves when it opens (see css/sudoku.css). On a wide
+   * screen it has its own place beside the grid.
+   */
+  const hintIsOverlay = () => getComputedStyle(hintBox).position === 'fixed';
+
+  /** Put content in the hint panel, and keep an overlay panel from covering the grid. */
+  function showInPanel(...nodes) {
+    hintBox.replaceChildren(...nodes);
+    hintBox.hidden = false;
+    if (hintIsOverlay()) {
+      const room = window.innerHeight - grid.getBoundingClientRect().bottom - 8;
+      hintBox.style.maxHeight = `${Math.max(150, room)}px`;
+    } else {
+      hintBox.style.maxHeight = '';
+    }
+  }
+
   function showMessage(text) {
-    hintBox.replaceChildren(el('p', { class: 'notice' }, text));
+    showInPanel(el('div', { class: 'notice' },
+      el('p', {}, text),
+      el('div', { class: 'btn-row' }, el('button', { class: 'btn btn-small', type: 'button', onclick: closeHint }, 'Close'))));
   }
 
   function closeHint() {
     hint = null;
     hintLevel = 0;
     hintBox.replaceChildren();
+    hintBox.hidden = false;
     draw();
+  }
+
+  /** The Hint button: bring back a hint that was put away, or give the next one. */
+  function onHintButton() {
+    if (hint && hintBox.hidden) {
+      hintBox.hidden = false;
+      return;
+    }
+    nextHint();
   }
 
   /** Each press of Hint (or "More help") reveals a little more of the same hint. */
@@ -174,15 +219,15 @@ export function sudokuPlayScreen({ outlet }) {
 
     if (hint.kind === 'mistake') {
       const count = hint.cells.length;
-      hintBox.replaceChildren(el('div', { class: 'notice notice-bad' },
+      showInPanel(el('div', { class: 'notice notice-bad' },
         el('p', {}, `${count === 1 ? 'One number is' : `${count} numbers are`} wrong (highlighted). Remove ${count === 1 ? 'it' : 'them'} before asking for a hint.`),
         el('div', { class: 'btn-row' }, close)));
     } else if (hintLevel === 1) {
-      hintBox.replaceChildren(el('div', { class: 'notice hint' },
+      showInPanel(el('div', { class: 'notice hint' },
         el('p', {}, hint.look.text),
         el('div', { class: 'btn-row' }, more('Which technique?'), close)));
     } else if (hintLevel === 2) {
-      hintBox.replaceChildren(el('div', { class: 'notice hint' },
+      showInPanel(el('div', { class: 'notice hint' },
         el('p', {}, el('strong', {}, hint.name), `. ${hint.about}`),
         el('div', { class: 'btn-row' }, more('Show me'), close)));
     } else {
@@ -190,14 +235,16 @@ export function sudokuPlayScreen({ outlet }) {
       if (game.values[hint.cell] !== hint.digit) setValue(game, hint.cell, hint.digit, solution);
       game.reveals += 1;
       selected = hint.cell;
-      hintBox.replaceChildren(el('div', { class: 'notice hint' },
+      showInPanel(el('div', { class: 'notice hint' },
         el('p', {}, el('strong', {}, hint.name), `: ${hint.digit} goes in the outlined cell.`),
         hint.explain.map((sentence) => el('p', {}, sentence)),
         el('div', { class: 'btn-row' }, close)));
     }
     save();
     draw();
-    hintBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Beside the grid (wide screens) the panel may need scrolling into view; as an
+    // overlay it is always in view.
+    if (!hintIsOverlay()) hintBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 
     if (hintLevel === 3 && isFull(game) && isSolved(game, solution)) finish();
   }
@@ -270,7 +317,8 @@ export function sudokuPlayScreen({ outlet }) {
     else if (key === 'arrowright') move(0, 1);
     else if (key === 'n') toggleNotesMode();
     else if (key === 'u' || key === 'z') doUndo();
-    else if (key === 'h') nextHint();
+    else if (key === 'h') onHintButton();
+    else if (key === 'a') doAutoNotes();
     else return;
     event.preventDefault();
   }
@@ -283,9 +331,11 @@ export function sudokuPlayScreen({ outlet }) {
         el('h1', {}, gradeName(game.grade)),
         el('span', { class: 'topbar-end' }, timeText),
       ),
-      grid,
-      hintBox,
-      controls,
+      // On a wide screen these two sit side by side; on a narrow one, one above the other.
+      el('div', { class: 'sudoku-layout' },
+        grid,
+        el('div', { class: 'sudoku-side' }, controls, hintBox),
+      ),
     ),
   );
   draw();

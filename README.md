@@ -65,6 +65,7 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/calculus/stats.js` | Stats screen: accuracy by topic and its trend. |
 | `css/calculus.css` | Styles used only by calculus. |
 | `tools/preview-calculus.js` | Prints sample questions as text, for checking templates. Not part of the app. |
+| `js/ui/fetch-json.js` | Downloads a JSON file with a time limit, so a dropped connection cannot leave a screen loading for ever. |
 | `js/ui/reset.js` | The "Reset stats" button with its confirmation, used on every stats screen. |
 | `js/sudoku/grid.js` | The basics of a sudoku grid: rows, columns, boxes, which cells see each other. |
 | `js/sudoku/solver.js` | Fast trial-and-error solver; proves a puzzle has exactly one solution. |

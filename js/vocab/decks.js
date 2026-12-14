@@ -7,6 +7,8 @@
 //
 // To add a deck: put its JSON file in data/ and add one line to DECKS.
 
+import { fetchJson } from '../ui/fetch-json.js';
+
 export const DECKS = [
   { id: 'general', name: 'General English', file: 'vocab-general.json' },
   { id: 'business', name: 'Business and finance', file: 'vocab-business.json' },
@@ -24,12 +26,10 @@ let bank = null;   // loaded once, then reused
 /** Download every deck file (once) and return all their words in one list. */
 export async function loadBank() {
   if (bank) return bank;
-  const lists = await Promise.all(DECKS.map(async (deck) => {
-    // The address is worked out from this file's own location, so it is right wherever the app is hosted.
-    const response = await fetch(new URL(`../../data/${deck.file}`, import.meta.url));
-    if (!response.ok) throw new Error(`Could not load ${deck.file}`);
-    return response.json();
-  }));
+  // The address is worked out from this file's own location, so it is right wherever the app is hosted.
+  // fetchJson gives up after a few seconds, so a dropped connection shows an error instead of waiting for ever.
+  const lists = await Promise.all(DECKS.map((deck) =>
+    fetchJson(new URL(`../../data/${deck.file}`, import.meta.url))));
   bank = lists.flat();
   return bank;
 }

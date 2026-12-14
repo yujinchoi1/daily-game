@@ -3,15 +3,15 @@
 // a new puzzle is generated on the spot instead, in a background worker so the page stays responsive.
 
 import { GRADES } from './techniques.js';
+import { fetchJson } from '../ui/fetch-json.js';
 
 let bank = null;   // loaded once, then reused
 
 /** Download the bank (once). Returns { easy: [...], medium: [...], ... } of 81-character puzzles. */
 export async function loadBank() {
   if (bank) return bank;
-  const response = await fetch(new URL('../../data/sudoku-bank.json', import.meta.url));
-  if (!response.ok) throw new Error('Could not load the puzzle bank');
-  bank = await response.json();
+  // fetchJson gives up after a few seconds; nextPuzzle() then generates a puzzle instead.
+  bank = await fetchJson(new URL('../../data/sudoku-bank.json', import.meta.url), { timeout: 6000 });
   return bank;
 }
 

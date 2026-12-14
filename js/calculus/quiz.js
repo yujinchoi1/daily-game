@@ -47,7 +47,24 @@ export function calculusQuizScreen({ outlet }) {
 
   function nextQuestion() {
     nextBar.hidden = true;
-    const question = randomQuestion(ALL_TEMPLATES, settings);
+    let question = null;
+    let failed = false;
+    try {
+      question = randomQuestion(ALL_TEMPLATES, settings);
+    } catch (error) {
+      // Should never happen (the tests try every template thousands of times),
+      // but if it does, say so and offer another go instead of freezing.
+      console.error(error);
+      failed = true;
+    }
+    if (failed) {
+      onKey = null;
+      stage.replaceChildren(
+        el('p', { class: 'notice notice-bad' }, 'That question could not be made.'),
+        el('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: () => nextQuestion() }, 'Try another'),
+      );
+      return;
+    }
     if (!question) {
       onKey = null;
       stage.replaceChildren(
@@ -121,10 +138,29 @@ export function calculusQuizScreen({ outlet }) {
     };
   }
 
-  // Wait for KaTeX before the first question, so raw LaTeX never flashes on screen.
-  loadKatex().catch(() => {}).then(() => {
-    if (alive) nextQuestion();
-  });
+  // Questions need KaTeX to be readable, so wait for it before showing the first one.
+  // The wait is limited (see tex.js): two attempts, then a message with a button,
+  // so a slow or dropped connection can never leave the screen on "Loading…".
+  async function begin() {
+    onKey = null;
+    stage.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        await loadKatex();
+        if (alive) nextQuestion();
+        return;
+      } catch {
+        if (!alive) return;
+        if (attempt === 1) stage.replaceChildren(el('p', { class: 'muted' }, 'Still loading…'));
+      }
+    }
+    stage.replaceChildren(
+      el('p', { class: 'notice notice-bad' },
+        'The maths display could not be loaded. Check your internet connection, then try again.'),
+      el('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: begin }, 'Try again'),
+    );
+  }
+  begin();
 
   return () => {
     alive = false;
