@@ -46,3 +46,25 @@ export async function renderTex(target, latex, { display = false } = {}) {
     // Keep the plain text fallback.
   }
 }
+
+/**
+ * Draw a sentence that has maths inside it, marked with dollar signs:
+ *   renderMixed(node, 'Use the chain rule with $u = 2x$.')
+ * The parts between $ signs are drawn by KaTeX; the rest stays ordinary text.
+ */
+export async function renderMixed(target, text) {
+  const parts = text.split('$');
+  // Show the plain text straight away, then swap in the drawn maths once KaTeX is ready.
+  target.textContent = parts.join('');
+  try {
+    const katex = await loadKatex();
+    target.replaceChildren(...parts.map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const span = document.createElement('span');
+      katex.render(part, span, { throwOnError: false });
+      return span;
+    }));
+  } catch {
+    // Keep the plain text fallback.
+  }
+}

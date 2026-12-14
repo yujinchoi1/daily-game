@@ -1,0 +1,41 @@
+/* calculus.css: styles used only by calculus. */
+
+/* The question: one large line of maths. Long expressions scroll sideways inside the box. */
+.calc-prompt {
+  padding: 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* KaTeX adds its own margins around display maths; the box already has padding. */
+.calc-prompt .katex-display { margin: 0; }
+
+/* Options hold maths, so they get a little more room, and scroll sideways if very long */
+.calc-options .option {
+  min-height: 60px;
+  font-size: 1.0625rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+/* The worked solution shown after answering */
+.solution {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+}
+.solution h2 { font-size: 1rem; font-weight: 650; }
+.solution p { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
+.solution-topic { color: var(--muted); font-size: 0.875rem; }
+
+.tally { color: var(--muted); font-variant-numeric: tabular-nums; }

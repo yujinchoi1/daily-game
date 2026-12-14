@@ -5,6 +5,7 @@ import { isPersistent } from '../store.js';
 import { loadMaths } from '../maths/scores.js';
 import { loadVocab } from '../vocab/progress.js';
 import { isDue, dayString } from '../vocab/srs.js';
+import { loadCalculus, overall } from '../calculus/progress.js';
 
 // The sudoku tile's symbol: a 3x3 grid with some squares filled in.
 function miniGrid() {
@@ -32,6 +33,10 @@ function progressNote(modeId) {
     const cards = Object.values(loadVocab().cards);
     const due = cards.filter((card) => isDue(card, dayString())).length;
     if (cards.length) return `${cards.length} learned · ${due} due today`;
+  }
+  if (modeId === 'calculus') {
+    const { count, accuracy } = overall(loadCalculus().answers);
+    if (count) return `${count} answered · ${accuracy}% correct`;
   }
   return null;
 }

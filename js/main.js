@@ -11,6 +11,9 @@ import { vocabStartScreen } from './vocab/start.js';
 import { vocabSessionScreen } from './vocab/session.js';
 import { vocabAddScreen } from './vocab/add-word.js';
 import { vocabStatsScreen } from './vocab/stats.js';
+import { calculusStartScreen } from './calculus/start.js';
+import { calculusQuizScreen } from './calculus/quiz.js';
+import { calculusStatsScreen } from './calculus/stats.js';
 
 // Temporary screen for modes that are not built yet.
 function comingSoon(title) {
@@ -34,7 +37,9 @@ const routes = {
   '/vocab/study': vocabSessionScreen,
   '/vocab/add': vocabAddScreen,
   '/vocab/stats': vocabStatsScreen,
-  '/calculus': comingSoon('Calculus'),
+  '/calculus': calculusStartScreen,
+  '/calculus/quiz': calculusQuizScreen,
+  '/calculus/stats': calculusStatsScreen,
   '/sudoku': comingSoon('Sudoku'),
 };
 

@@ -323,7 +323,7 @@ details > summary {
 }
 .table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .table tr:last-child td { border-bottom: 0; }
-.table .right { text-align: right; padding-right: 0; padding-left: 8px; }
+.table .right { text-align: right; padding-right: 0; padding-left: 8px; white-space: nowrap; }
 .table tr.current td { font-weight: 650; }
 
 .tag {

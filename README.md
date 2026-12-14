@@ -56,12 +56,29 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/vocab/add-word.js` | Add and remove your own words. |
 | `js/vocab/stats.js` | Stats screen: learned, due, accuracy over time, hardest words. |
 | `css/vocab.css` | Styles used only by vocabulary. |
+| `js/calculus/expr.js` | Builds maths expressions that can be both displayed (LaTeX) and evaluated (numbers). |
+| `js/calculus/generator.js` | Turns a template into a four-option question; list of topics. |
+| `js/calculus/templates/` | The question templates, one file per kind and level. `index.js` explains the format. |
+| `js/calculus/progress.js` | Saved answers; accuracy by topic and over time. |
+| `js/calculus/start.js` | Choose derivatives or integrals, and the levels. |
+| `js/calculus/quiz.js` | The questions, with a worked solution after each answer. |
+| `js/calculus/stats.js` | Stats screen: accuracy by topic and its trend. |
+| `css/calculus.css` | Styles used only by calculus. |
+| `tools/preview-calculus.js` | Prints sample questions as text, for checking templates. Not part of the app. |
 | `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
 | `icons/` | App icon. |
 | `tests/` | Automated checks for the logic. |
 
 A screen is a function that fills the page and can return a clean-up function. Files that hold logic
 (for example `store.js`) never touch the page, which is what lets the tests run them in Node.
+
+## Adding a calculus question
+
+1. Add a template to the right file in `js/calculus/templates/` (the comment at the top of
+   `index.js` explains the format; the existing templates are examples).
+2. Look at it: `node tools/preview-calculus.js <part of its id> 3`
+3. Run `npm test`. Each template is tried 200 times with different random numbers; the test
+   checks numerically that the answer is right and that no wrong option is accidentally right.
 
 ## Adding another deck
 
