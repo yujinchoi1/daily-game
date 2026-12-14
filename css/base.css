@@ -23,6 +23,7 @@
   --good: #17714e;
   --bad: #c0392b;
   --chart-dot: #8891a0; /* individual results on charts: grey, so the trend line stands out */
+  --hint: #b7791f;      /* sudoku hints: amber, distinct from the accent and from good/bad */
 
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* ui-rounded is the rounded system face on Apple devices; others fall back to the body font */
@@ -52,6 +53,7 @@
     --good: #4fc594;
     --bad: #ff7b6b;
     --chart-dot: #7a8494;
+    --hint: #e2b04a;
   }
 }
 

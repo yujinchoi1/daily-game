@@ -280,6 +280,8 @@ details > summary {
 .swatch { display: inline-block; flex: none; }
 .swatch-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chart-dot); }
 .swatch-line { width: 14px; height: 2px; border-radius: 1px; background: var(--accent); }
+/* A dashed sample, for the reference line */
+.swatch-dash { width: 16px; height: 0; border-top: 2px dashed var(--muted); }
 
 .chart-plot { position: relative; }
 .chart-svg { display: block; touch-action: pan-y; border-radius: 6px; }

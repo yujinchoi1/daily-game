@@ -6,6 +6,7 @@ import { loadMaths } from '../maths/scores.js';
 import { loadVocab } from '../vocab/progress.js';
 import { isDue, dayString } from '../vocab/srs.js';
 import { loadCalculus, overall } from '../calculus/progress.js';
+import { loadSudoku } from '../sudoku/game.js';
 
 // The sudoku tile's symbol: a 3x3 grid with some squares filled in.
 function miniGrid() {
@@ -37,6 +38,11 @@ function progressNote(modeId) {
   if (modeId === 'calculus') {
     const { count, accuracy } = overall(loadCalculus().answers);
     if (count) return `${count} answered · ${accuracy}% correct`;
+  }
+  if (modeId === 'sudoku') {
+    const { results, current } = loadSudoku();
+    if (current) return 'Game in progress';
+    if (results.length) return `${results.length} solved`;
   }
   return null;
 }

@@ -42,7 +42,7 @@ export function niceScale(low, high, { wholeNumbers = false, target = 4 } = {}) 
 }
 
 const HEIGHT = 200;
-const MARGIN = { top: 22, right: 10, bottom: 26, left: 36 };
+const MARGIN = { top: 12, right: 10, bottom: 26, left: 36 };
 
 /**
  * Build a chart.
@@ -53,12 +53,13 @@ const MARGIN = { top: 22, right: 10, bottom: 26, left: 36 };
  *   reference:  optional { value, label }, e.g. { value: 42, label: 'Best 42' }
  *   startLabel, endLabel: captions under the left and right ends of the chart
  *   format:     turns a number into text for the tooltip
+ *   tickFormat: turns a number into text for the labels down the left side
  *   summary:    one sentence describing the chart, for screen readers
  * Returns the element to put on the page.
  */
 export function lineChart({
   points, valueName, smoothName, reference = null, startLabel = '', endLabel = '',
-  format = (n) => String(Math.round(n * 10) / 10), wholeNumbers = false, summary = '',
+  format = (n) => String(Math.round(n * 10) / 10), tickFormat = String, wholeNumbers = false, summary = '',
 }) {
   const plot = el('div', { class: 'chart-plot' });
   const tip = el('div', { class: 'chart-tip', role: 'status', hidden: true });
@@ -68,6 +69,9 @@ export function lineChart({
     el('div', { class: 'chart-legend' },
       el('span', {}, el('span', { class: 'swatch swatch-dot' }), valueName),
       el('span', {}, el('span', { class: 'swatch swatch-line' }), smoothName),
+      // The reference line is named here rather than on the plot, where its label
+      // could sit on top of the data.
+      reference ? el('span', {}, el('span', { class: 'swatch swatch-dash' }), reference.label) : null,
     ),
     plot,
   );
@@ -76,14 +80,16 @@ export function lineChart({
   let layout = null;         // positions worked out by draw(), reused by the pointer code
 
   function draw(width) {
-    const left = MARGIN.left;
-    const right = width - MARGIN.right;
-    const top = MARGIN.top;
-    const bottom = HEIGHT - MARGIN.bottom;
-
     const all = points.flatMap((p) => [p.value, p.smooth]);
     if (reference) all.push(reference.value);
     const scale = niceScale(Math.min(...all), Math.max(...all), { wholeNumbers });
+
+    // The left margin grows with the longest label, so "14:00" fits as well as "40".
+    const longest = Math.max(...scale.ticks.map((tick) => tickFormat(tick).length));
+    const left = Math.max(MARGIN.left, 16 + longest * 6.5);
+    const right = width - MARGIN.right;
+    const top = MARGIN.top;
+    const bottom = HEIGHT - MARGIN.bottom;
 
     // Turn a point number / a value into pixel positions.
     const x = (i) => (points.length === 1 ? (left + right) / 2 : left + (i / (points.length - 1)) * (right - left));
@@ -99,7 +105,7 @@ export function lineChart({
     for (const tick of scale.ticks) {
       root.append(
         svg('line', { class: 'chart-grid', x1: left, x2: right, y1: y(tick), y2: y(tick) }),
-        svg('text', { class: 'chart-tick', x: left - 8, y: y(tick), 'text-anchor': 'end', 'dominant-baseline': 'middle' }, String(tick)),
+        svg('text', { class: 'chart-tick', x: left - 8, y: y(tick), 'text-anchor': 'end', 'dominant-baseline': 'middle' }, tickFormat(tick)),
       );
     }
 
@@ -113,12 +119,11 @@ export function lineChart({
       );
     }
 
-    // Reference line (e.g. personal best), named at its right end.
+    // Reference line (e.g. personal best): dashed, right across the plot.
     if (reference) {
-      root.append(
-        svg('line', { class: 'chart-reference', x1: left, x2: right, y1: y(reference.value), y2: y(reference.value) }),
-        svg('text', { class: 'chart-tick chart-reference-label', x: right, y: y(reference.value) - 6, 'text-anchor': 'end' }, reference.label),
-      );
+      root.append(svg('line', {
+        class: 'chart-reference', x1: left, x2: right, y1: y(reference.value), y2: y(reference.value),
+      }));
     }
 
     // One dot per result. They shrink when there are many, so they do not merge into a blob.

@@ -1,0 +1,94 @@
+/* sudoku.css: styles used only by sudoku. */
+
+.sudoku-page { gap: 12px; }
+
+/* ---------- The grid: 9 x 9 square cells ---------- */
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: 100%;
+  max-width: 468px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  /* Numbers you enter are in the accent colour; the given ones are in the text colour */
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 5.4vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cell:nth-child(9n) { border-right: 0; }
+.cell:nth-child(n + 73) { border-bottom: 0; }
+/* Thicker lines between the 3 x 3 boxes */
+.cell.box-right { border-right: 2px solid var(--text); }
+.cell.box-bottom { border-bottom: 2px solid var(--text); }
+
+.cell.given { color: var(--text); font-weight: 700; }
+
+/* What is highlighted, from faintest to strongest */
+.cell.peer { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.cell.same { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.cell.selected { background: color-mix(in srgb, var(--accent) 36%, var(--surface)); }
+.cell.look { background: color-mix(in srgb, var(--hint) 30%, var(--surface)); }
+.cell.target { box-shadow: inset 0 0 0 3px var(--hint); }
+.cell.wrong { color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--surface)); }
+.cell.wrong.selected { background: color-mix(in srgb, var(--bad) 30%, var(--surface)); }
+.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Pencil marks: a tiny 3 x 3 layout inside the cell */
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 2.4vw, 0.6875rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---------- Hint box ---------- */
+.notice.hint { border-left-color: var(--hint); }
+
+/* ---------- Number pad ---------- */
+.sudoku-page .keypad { max-width: 468px; width: 100%; margin: 0 auto; }
+.sudoku-page .key { min-height: 50px; }
+/* A digit already placed nine times */
+.key.key-done { opacity: 0.3; }
+.sudoku-page .btn-row-even { max-width: 468px; width: 100%; margin: 0 auto; }
+
+/* The three tool buttons share one row; keep each label on one line */
+.sudoku-page .btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+
+/* Short screens (small phones): tighten the spacing so grid and pad fit without scrolling */
+@media (max-height: 620px) {
+  .sudoku-page { gap: 8px; padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .sudoku-page .key { min-height: 40px; font-size: 1.25rem; }
+  .sudoku-page .btn { min-height: 40px; }
+  .sudoku-page .stack { gap: 6px; }
+}

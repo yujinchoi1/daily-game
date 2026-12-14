@@ -65,6 +65,19 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/calculus/stats.js` | Stats screen: accuracy by topic and its trend. |
 | `css/calculus.css` | Styles used only by calculus. |
 | `tools/preview-calculus.js` | Prints sample questions as text, for checking templates. Not part of the app. |
+| `js/ui/reset.js` | The "Reset stats" button with its confirmation, used on every stats screen. |
+| `js/sudoku/grid.js` | The basics of a sudoku grid: rows, columns, boxes, which cells see each other. |
+| `js/sudoku/solver.js` | Fast trial-and-error solver; proves a puzzle has exactly one solution. |
+| `js/sudoku/techniques.js` | The eleven human solving techniques; grades a puzzle by the hardest one it needs. |
+| `js/sudoku/generator.js` | Makes a puzzle of a chosen grade. |
+| `js/sudoku/hints.js` | The next hint in three levels: where to look, the technique, the answer. |
+| `js/sudoku/game.js` | Rules of a game in progress (entries, pencil marks, undo), saved results and stats numbers. |
+| `js/sudoku/bank.js` | Deals unplayed puzzles from the ready-made bank; generates one if a grade runs out. |
+| `js/sudoku/worker.js` | Runs the generator in the background when it is needed. |
+| `js/sudoku/start.js`, `play.js`, `stats.js` | The three sudoku screens. |
+| `css/sudoku.css` | Styles used only by sudoku. |
+| `data/sudoku-bank.json` | 200 ready-made puzzles per grade. |
+| `tools/build-sudoku-bank.js` | Regenerates the bank (takes a few minutes). Not part of the app. |
 | `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
 | `icons/` | App icon. |
 | `tests/` | Automated checks for the logic. |
