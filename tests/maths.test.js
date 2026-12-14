@@ -9,7 +9,7 @@ import {
 } from '../js/maths/questions.js';
 import {
   rollingAverage, recentTrend, bestScore, judgeScore, summarise, roundsFor,
-  loadMaths, addRound, saveSettings, groupOf, groupKey, groupText, DEFAULT_SETTINGS,
+  loadMaths, addRound, saveSettings, groupOf, groupKey, groupText, skipStats, DEFAULT_SETTINGS,
 } from '../js/maths/scores.js';
 import { setBackend, memoryBackend, save } from '../js/store.js';
 
@@ -222,12 +222,12 @@ test('rounds are grouped by the exact mix of modes, difficulty and length', () =
   const base = { ...DEFAULT_SETTINGS, level: 'medium', seconds: 60 };
   const addOnly = { ...base, modes: ['add'] };
   const addSub = { ...base, modes: ['add', 'sub'] };
-  addRound(addOnly, 30, new Date('2026-12-01T10:00:00Z'));
-  addRound(addSub, 25, new Date('2026-12-02T10:00:00Z'));
-  addRound({ ...addSub, modes: ['sub', 'add'] }, 27, new Date('2026-12-03T10:00:00Z'));   // same mix, other order
-  addRound({ ...addOnly, seconds: 120 }, 55, new Date('2026-12-04T10:00:00Z'));
-  addRound({ ...addOnly, level: 'hard' }, 12, new Date('2026-12-05T10:00:00Z'));
-  addRound(addOnly, 34, new Date('2026-12-06T10:00:00Z'));
+  addRound(addOnly, 30, 0, new Date('2026-12-01T10:00:00Z'));
+  addRound(addSub, 25, 0, new Date('2026-12-02T10:00:00Z'));
+  addRound({ ...addSub, modes: ['sub', 'add'] }, 27, 0, new Date('2026-12-03T10:00:00Z'));   // same mix, other order
+  addRound({ ...addOnly, seconds: 120 }, 55, 0, new Date('2026-12-04T10:00:00Z'));
+  addRound({ ...addOnly, level: 'hard' }, 12, 0, new Date('2026-12-05T10:00:00Z'));
+  addRound(addOnly, 34, 0, new Date('2026-12-06T10:00:00Z'));
   saveSettings({ ...base, modes: ['mul'] });
 
   const { rounds, settings } = loadMaths();
@@ -296,6 +296,24 @@ test('rounds and settings saved by the first version of the app still load', () 
   assert.deepEqual(roundsFor(loadMaths().rounds, groupOf({ ...DEFAULT_SETTINGS, modes: ['add'] })).map((r) => r.score), [31, 33]);
   // ... except old custom rounds, whose ranges were never recorded.
   assert.match(groupText(rounds[2]), /Custom \(ranges not recorded\)/);
+});
+
+test('skips are saved with each round and summarised; old rounds count as none', () => {
+  setBackend(memoryBackend());
+  save('maths', { rounds: [{ t: '2026-12-01T10:00:00.000Z', mode: 'add', level: 'medium', seconds: 60, score: 30 }] });
+  const settings = { ...DEFAULT_SETTINGS, modes: ['add'] };
+  addRound(settings, 28, 3);
+  addRound(settings, 31);          // no skips given: zero
+  addRound(settings, 25, 6);
+
+  const { rounds } = loadMaths();
+  assert.deepEqual(rounds.map((r) => [r.score, r.skips]), [[30, 0], [28, 3], [31, 0], [25, 6]]);
+  assert.deepEqual(roundsFor(rounds, groupOf(settings)).length, 4, 'skips do not change which group a round is in');
+  assert.equal(bestScore(rounds), 31, 'skipped questions never add to the score');
+
+  assert.deepEqual(skipStats(rounds), { recent: 2.25, total: 9 });
+  assert.deepEqual(skipStats(rounds, 2), { recent: 3, total: 9 });
+  assert.deepEqual(skipStats([]), { recent: null, total: 0 });
 });
 
 test('an empty mode selection is remembered rather than replaced', () => {

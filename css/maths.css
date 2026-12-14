@@ -82,3 +82,40 @@
 .result-score { font-size: 4.5rem; font-weight: 700; line-height: 1; }
 .result .notice { align-self: stretch; text-align: left; margin-top: 8px; }
 .result-actions { justify-content: center; margin-top: 8px; }
+
+/* ---------- Skip ---------- */
+.game-skip { align-self: center; min-width: 140px; }
+/* The "Space" reminder only makes sense with a keyboard */
+.game-skip-key {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+@media (hover: none), (pointer: coarse) {
+  .game-skip-key { display: none; }
+}
+/* A skipped question's answer, shown for a moment before the next question */
+.game-answer.revealed { color: var(--muted); border-bottom-color: var(--muted); }
+
+/* The end-of-round summary can be longer than the screen when questions were skipped */
+.game-stage.is-done { justify-content: flex-start; overflow-y: auto; }
+.game-stage.is-done .result { margin: auto 0; padding-bottom: 8px; }
+.skipped-list { align-self: stretch; text-align: left; margin-top: 8px; }
+.skipped-list ul { list-style: none; margin: 0; padding: 0; }
+.skipped-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skipped-list li:last-child { border-bottom: 0; }
+
+/* Four stat tiles: two rows of two on a phone, one row on a wide screen */
+.stats-four { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 520px) {
+  .stats-four { grid-template-columns: repeat(4, 1fr); }
+}

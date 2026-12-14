@@ -10,6 +10,7 @@ import { loadMaths, addRound, roundsFor, judgeScore, groupOf } from './scores.js
 const COUNTDOWN_FROM = 3;       // "3, 2, 1" before the clock starts
 const COUNTDOWN_STEP_MS = 700;
 const MAX_TYPED = 8;            // longest answer that can be typed
+const REVEAL_MS = 1000;         // how long a skipped question's answer stays on screen
 
 /** 95 -> "1:35", 42 -> "42" */
 function formatTime(seconds) {
@@ -35,8 +36,12 @@ export function mathsGameScreen({ outlet }) {
   }
 
   // ----- state: everything that changes during a round -----
-  let phase = 'countdown';   // 'countdown' -> 'playing' -> 'done'
+  // 'countdown' -> 'playing' -> 'done'. While a skipped question's answer is on show the
+  // phase is 'reveal': the clock keeps running but typing is ignored.
+  let phase = 'countdown';
   let score = 0;
+  let skipped = [];          // the questions skipped this round: [{ text, answer, note }]
+  let revealTimer = null;
   let typed = '';
   let question = null;
   let endsAt = 0;            // clock reading at which the round ends
@@ -59,6 +64,13 @@ export function mathsGameScreen({ outlet }) {
     onKey: press,
   });
 
+  // Skip sits between the question and the number pad. Like the pad keys it reacts the
+  // moment it is touched; the second listener is for keyboard use (Tab, then Enter).
+  const skipButton = el('button', { class: 'btn game-skip', type: 'button' },
+    'Skip', el('span', { class: 'game-skip-key' }, 'Space'));
+  skipButton.addEventListener('pointerdown', (event) => { event.preventDefault(); skip(); });
+  skipButton.addEventListener('click', (event) => { if (event.detail === 0) skip(); });
+
   // ----- drawing -----
   function showScore() {
     scoreText.textContent = `Score ${score}`;
@@ -74,13 +86,37 @@ export function mathsGameScreen({ outlet }) {
     typed = '';
     questionText.replaceChildren(questionNode(question));
     noteText.textContent = question.note ?? '';
+    answerText.classList.remove('revealed');
     showTyped();
+  }
+
+  /**
+   * Give up on the current question: show its answer for a moment, then move on.
+   * The clock keeps running, and nothing is added to the score.
+   */
+  function skip() {
+    if (phase !== 'playing') return;
+    phase = 'reveal';
+    skipped.push({ text: question.text, answer: question.answer, note: question.note });
+    typed = '';
+    answerText.textContent = String(question.answer);
+    answerText.classList.remove('empty');
+    answerText.classList.add('revealed');
+    skipButton.disabled = true;
+
+    revealTimer = setTimeout(() => {
+      if (phase !== 'reveal') return;   // the round ended while the answer was showing
+      phase = 'playing';
+      skipButton.disabled = false;
+      nextQuestion();
+    }, REVEAL_MS);
   }
 
   // ----- the flow of a round -----
   function begin() {
     phase = 'countdown';
     score = 0;
+    skipped = [];
     typed = '';
     question = null;
     showScore();
@@ -88,6 +124,10 @@ export function mathsGameScreen({ outlet }) {
     timeBar.style.transition = 'none';
     timeBar.style.transform = 'scaleX(1)';
     pad.hidden = false;
+    skipButton.hidden = false;
+    skipButton.disabled = true;      // nothing to skip during the countdown
+    stage.classList.remove('is-done');
+    answerText.classList.remove('revealed');
     stage.replaceChildren(questionText, noteText, answerText);
     noteText.textContent = 'Get ready';
     showTyped();
@@ -107,6 +147,7 @@ export function mathsGameScreen({ outlet }) {
 
   function startPlaying() {
     phase = 'playing';
+    skipButton.disabled = false;
     endsAt = performance.now() + settings.seconds * 1000;
     nextQuestion();
 
@@ -128,12 +169,15 @@ export function mathsGameScreen({ outlet }) {
     phase = 'done';
     finishedAt = performance.now();
     clearInterval(tickTimer);
+    clearTimeout(revealTimer);
     pad.hidden = true;
+    skipButton.hidden = true;
+    stage.classList.add('is-done');   // the summary may be long, so the stage can scroll
 
     // Compare with earlier rounds at exactly the same settings, then save this one.
     const earlier = roundsFor(loadMaths().rounds, groupOf(settings));
     const { kind, previousBest } = judgeScore(earlier, score);
-    addRound(settings, score);
+    addRound(settings, score, skipped.length);
 
     const messages = {
       first: el('p', { class: 'notice' }, 'First round at these settings. This is the score to beat.'),
@@ -150,15 +194,27 @@ export function mathsGameScreen({ outlet }) {
         el('p', { class: 'result-score' }, String(score)),
         el('p', { class: 'muted small' },
           `correct in ${settings.seconds} s · ${modesText(settings.modes)} · ${levelName(settings.level)}`),
+        el('p', { class: 'muted small' },
+          skipped.length ? `${skipped.length} skipped` : 'None skipped'),
         messages[kind],
         el('div', { class: 'btn-row result-actions' },
           againButton,
           el('a', { class: 'btn', href: '#/maths/stats' }, 'Stats'),
           el('a', { class: 'btn', href: '#/maths' }, 'Settings'),
         ),
+        // The questions that were skipped, with their answers, to show what to practise.
+        skipped.length
+          ? el('div', { class: 'card skipped-list' },
+            el('h2', {}, `Skipped ${skipped.length === 1 ? 'question' : 'questions'}`),
+            el('ul', {}, skipped.map((item) => el('li', {},
+              el('span', {}, item.text),
+              el('span', { class: 'num' }, `= ${item.answer}`,
+                item.note?.includes('3 d.p.') ? el('span', { class: 'muted small' }, ' (3 d.p.)') : null),
+            ))),
+          )
+          : null,
       ),
     );
-    againButton.focus();
   }
 
   function playAgain() {
@@ -187,7 +243,19 @@ export function mathsGameScreen({ outlet }) {
   }
 
   function onKeyDown(event) {
-    if (phase !== 'playing' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    // After the round, Enter starts another. (Space is deliberately not used for this:
+    // it is the skip key, and one press too many must not throw the summary away.)
+    if (phase === 'done') {
+      if (event.key === 'Enter') { event.preventDefault(); playAgain(); }
+      return;
+    }
+    if (event.key === ' ') {      // Space skips; it must never scroll the page
+      event.preventDefault();
+      skip();
+      return;
+    }
+    if (phase !== 'playing') return;
     if (/^[0-9]$/.test(event.key)) press(event.key);
     else if (event.key === '.' || event.key === ',') press('.');
     else if (event.key === 'Backspace') press('back');
@@ -206,6 +274,7 @@ export function mathsGameScreen({ outlet }) {
       ),
       el('div', { class: 'game-bar' }, timeBar),
       stage,
+      skipButton,
       pad,
     ),
   );
@@ -215,6 +284,7 @@ export function mathsGameScreen({ outlet }) {
   return () => {
     clearInterval(tickTimer);
     clearInterval(countdownTimer);
+    clearTimeout(revealTimer);
     window.removeEventListener('keydown', onKeyDown);
   };
 }

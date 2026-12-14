@@ -1,6 +1,6 @@
 // Written by "npm run precache". Do not edit by hand.
 // VERSION changes whenever any file of the app changes; PRECACHE is every file kept for offline use.
-self.VERSION = '6b465b410f';
+self.VERSION = '52bc083f92';
 self.PRECACHE = [
   './',
   'css/base.css',

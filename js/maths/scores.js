@@ -4,10 +4,11 @@
 // What is saved under "maths":
 //   {
 //     settings: { modes, level, seconds, customSeconds, custom },   the last settings used
-//     rounds:   [{ t, modes, level, seconds, ranges, score }]       every finished round, oldest first
+//     rounds:   [{ t, modes, level, seconds, ranges, score, skips }]   every finished round, oldest first
 //   }
 // "t" is the date and time as text, e.g. "2026-12-14T09:30:00.000Z".
 // "ranges" holds the custom number ranges that were used (null for Easy, Medium, Hard).
+// "skips" is how many questions were skipped in that round.
 
 import { load, save } from '../store.js';
 import {
@@ -43,7 +44,8 @@ function upgradeSettings(saved = {}) {
 
 function upgradeRound(round) {
   const { mode, ...rest } = round;
-  return { ...rest, modes: modesFromOld(round), ranges: round.ranges ?? null };
+  // Rounds played before the Skip button existed have no skips.
+  return { ...rest, modes: modesFromOld(round), ranges: round.ranges ?? null, skips: round.skips ?? 0 };
 }
 
 export function loadMaths() {
@@ -73,9 +75,9 @@ export function groupOf(settings) {
 }
 
 /** Add a finished round and save it. Returns the round as stored. */
-export function addRound(settings, score, now = new Date()) {
+export function addRound(settings, score, skips = 0, now = new Date()) {
   const data = loadMaths();
-  const round = { t: now.toISOString(), ...groupOf(settings), score };
+  const round = { t: now.toISOString(), ...groupOf(settings), score, skips };
   data.rounds.push(round);
   save('maths', data);
   return round;
@@ -137,6 +139,16 @@ export function recentTrend(scores, size = WINDOW) {
   const recent = mean(scores.slice(-size));
   const earlier = scores.slice(-2 * size, -size);
   return { recent, change: earlier.length ? recent - mean(earlier) : null };
+}
+
+/**
+ * Skips in a list of rounds: the average per round over the latest `size` rounds,
+ * and the total over all of them.
+ */
+export function skipStats(rounds, size = WINDOW) {
+  const skips = rounds.map((round) => round.skips ?? 0);
+  if (!skips.length) return { recent: null, total: 0 };
+  return { recent: mean(skips.slice(-size)), total: skips.reduce((sum, n) => sum + n, 0) };
 }
 
 /**

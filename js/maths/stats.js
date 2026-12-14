@@ -7,7 +7,7 @@ import { chipGroup } from '../ui/chips.js';
 import { lineChart } from '../ui/linechart.js';
 import { resetSection } from '../ui/reset.js';
 import {
-  clearRounds,
+  clearRounds, skipStats,
   loadMaths, summarise, roundsFor, groupOf, groupKey, groupText,
   rollingAverage, recentTrend, bestScore, WINDOW,
 } from './scores.js';
@@ -98,18 +98,22 @@ export function mathsStatsScreen({ outlet }) {
     const points = played.slice(from).map((round, i) => ({
       value: round.score,
       smooth: averages[from + i],
-      label: `Round ${from + i + 1} · ${dayTimeText(round.t)}`,
+      label: `Round ${from + i + 1} · ${dayTimeText(round.t)}${round.skips ? ` · ${round.skips} skipped` : ''}`,
     }));
 
     const firstBestIndex = scores.indexOf(best);
+    const skips = skipStats(played);
 
     results.replaceChildren(
-      el('div', { class: 'stats' },
+      el('div', { class: 'stats stats-four' },
         statTile('Personal best', String(best),
           el('span', { class: 'stat-detail' }, `Set on ${dayText(played[firstBestIndex].t)}`)),
         statTile('Recent average', oneDecimal(recent), changeLine(change)),
         statTile('Rounds', String(played.length),
           el('span', { class: 'stat-detail' }, `Since ${dayText(played[0].t)}`)),
+        statTile('Skips per round', oneDecimal(skips.recent),
+          el('span', { class: 'stat-detail' },
+            `${played.length === 1 ? 'Last round' : `Last ${Math.min(WINDOW, played.length)} rounds`} · ${skips.total} in total`)),
       ),
 
       el('section', { class: 'card' },
@@ -135,11 +139,13 @@ export function mathsStatsScreen({ outlet }) {
         el('summary', {}, `Every round (${played.length})`),
         el('table', { class: 'table' },
           el('thead', {}, el('tr', {},
-            el('th', {}, 'When'), el('th', { class: 'right' }, 'Score'), el('th', { class: 'right' }, `Avg of ${WINDOW}`))),
+            el('th', {}, 'When'), el('th', { class: 'right' }, 'Score'),
+            el('th', { class: 'right' }, `Avg of ${WINDOW}`), el('th', { class: 'right' }, 'Skipped'))),
           el('tbody', {}, played.map((round, i) => el('tr', {},
             el('td', {}, dayTimeText(round.t), i === firstBestIndex ? el('span', { class: 'tag' }, 'Best') : null),
             el('td', { class: 'right num' }, String(round.score)),
             el('td', { class: 'right num' }, oneDecimal(averages[i])),
+            el('td', { class: 'right num' }, String(round.skips)),
           )).reverse()),
         ),
       ),
