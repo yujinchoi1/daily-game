@@ -1,0 +1,3174 @@
+[
+  {
+    "id": "accretive",
+    "word": "accretive",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "increasing the earnings per share of the company making an acquisition",
+    "examples": [
+      "The deal was {accretive} to earnings from the first year, so the share price rose.",
+      "Analysts expect the purchase to prove {accretive} once the promised cost savings are realised."
+    ],
+    "synonyms": [
+      "earnings-enhancing",
+      "value-adding",
+      "beneficial"
+    ]
+  },
+  {
+    "id": "accrual",
+    "word": "accrual",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an expense or income recorded before the cash is paid or received",
+    "examples": [
+      "The finance team booked an {accrual} for December's electricity bill, which had not yet arrived.",
+      "Under {accrual} accounting, revenue is recorded when it is earned, not when the cash lands."
+    ],
+    "synonyms": [
+      "provision",
+      "build-up",
+      "accumulation"
+    ]
+  },
+  {
+    "id": "actuary",
+    "word": "actuary",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a professional who uses statistics to assess insurance and pension risks",
+    "examples": [
+      "The pension fund's {actuary} warned that the scheme faced a significant deficit.",
+      "She trained as an {actuary}, calculating how long policyholders were likely to live."
+    ],
+    "synonyms": [
+      "risk analyst",
+      "insurance statistician"
+    ]
+  },
+  {
+    "id": "ad-valorem",
+    "word": "ad valorem",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "charged as a percentage of the value of the goods",
+    "examples": [
+      "Stamp duty on shares is an {ad valorem} tax, rising with the price paid.",
+      "The port levies an {ad valorem} duty of five per cent on imported cars."
+    ],
+    "synonyms": [
+      "value-based",
+      "proportional"
+    ]
+  },
+  {
+    "id": "amortise",
+    "word": "amortise",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to write off a cost or repay a debt gradually over time",
+    "examples": [
+      "The company will {amortise} the licence fee over the ten years of its term.",
+      "Each monthly instalment helps {amortise} the mortgage, so the balance reaches zero by 2040."
+    ],
+    "synonyms": [
+      "write off",
+      "pay off",
+      "spread"
+    ]
+  },
+  {
+    "id": "annuity",
+    "word": "annuity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a fixed income paid at regular intervals, often for life",
+    "examples": [
+      "On retiring, he used part of his pension pot to buy an {annuity}.",
+      "The insurer guarantees that the {annuity} will pay £8,000 a year until she dies."
+    ],
+    "synonyms": [
+      "regular income",
+      "pension"
+    ]
+  },
+  {
+    "id": "antitrust",
+    "word": "antitrust",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "aimed at preventing monopolies and restrictive market practices",
+    "examples": [
+      "Regulators opened an {antitrust} investigation into the merger of the two largest supermarkets.",
+      "The firm faces {antitrust} penalties for agreeing prices with its rivals."
+    ],
+    "synonyms": [
+      "anti-monopoly",
+      "competition-related"
+    ]
+  },
+  {
+    "id": "arbitrage",
+    "word": "arbitrage",
+    "pos": "noun",
+    "category": "business",
+    "definition": "profiting from price differences for the same asset in different markets",
+    "examples": [
+      "Traders made a quick profit through {arbitrage}, buying the shares in London and selling them in New York.",
+      "Currency {arbitrage} opportunities vanish within seconds as computers close the gaps."
+    ],
+    "synonyms": [
+      "price-gap trading",
+      "spread trading"
+    ]
+  },
+  {
+    "id": "arrears",
+    "word": "arrears",
+    "pos": "noun",
+    "category": "business",
+    "definition": "money owed that is overdue and should already have been paid",
+    "examples": [
+      "The tenant fell into {arrears} after losing her job and owed three months' rent.",
+      "The council wrote off thousands of pounds of council tax {arrears} last year."
+    ],
+    "synonyms": [
+      "overdue debt",
+      "unpaid debts",
+      "backlog"
+    ]
+  },
+  {
+    "id": "asset-stripping",
+    "word": "asset-stripping",
+    "pos": "noun",
+    "category": "business",
+    "definition": "buying a company in order to sell off its valuable parts for profit",
+    "examples": [
+      "Unions accused the new owners of {asset-stripping} after the factory was closed and its land sold.",
+      "The raider's {asset-stripping} left the retailer with heavy debts and no stores."
+    ],
+    "synonyms": [
+      "dismantling",
+      "breaking up",
+      "plundering"
+    ]
+  },
+  {
+    "id": "austerity",
+    "word": "austerity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a government policy of cutting spending and raising taxes to reduce a deficit",
+    "examples": [
+      "Years of {austerity} led to cuts in library funding and council services.",
+      "Protesters marched against the {austerity} measures demanded as a condition of the loan."
+    ],
+    "synonyms": [
+      "belt-tightening",
+      "spending cuts",
+      "retrenchment"
+    ]
+  },
+  {
+    "id": "bailout",
+    "word": "bailout",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an emergency financial rescue of a failing firm or country",
+    "examples": [
+      "The airline survived only because of a government {bailout} worth billions.",
+      "Taxpayers resented the {bailout} of banks that had lent recklessly."
+    ],
+    "synonyms": [
+      "rescue package",
+      "rescue",
+      "lifeline"
+    ]
+  },
+  {
+    "id": "balloon-payment",
+    "word": "balloon payment",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a large final instalment due at the end of a loan",
+    "examples": [
+      "The car finance deal had low monthly costs but a hefty {balloon payment} at the end.",
+      "He could not afford the {balloon payment} due in year five and had to refinance."
+    ],
+    "synonyms": [
+      "final lump sum",
+      "bullet repayment"
+    ]
+  },
+  {
+    "id": "basis-point",
+    "word": "basis point",
+    "pos": "noun",
+    "category": "business",
+    "definition": "one hundredth of one per cent, used to quote interest rates",
+    "examples": [
+      "The Bank raised rates by 25 {basis points}, taking the base rate to five per cent.",
+      "The bond's yield fell by ten {basis points} after the weak jobs data."
+    ],
+    "synonyms": [
+      "bp",
+      "hundredth of a percentage point"
+    ]
+  },
+  {
+    "id": "bearish",
+    "word": "bearish",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "expecting or reflecting falling prices in a market",
+    "examples": [
+      "Investors turned {bearish} after the profit warning, selling shares across the sector.",
+      "The analyst issued a {bearish} forecast, predicting the pound would weaken further."
+    ],
+    "synonyms": [
+      "pessimistic",
+      "negative",
+      "downbeat"
+    ]
+  },
+  {
+    "id": "bellwether",
+    "word": "bellwether",
+    "pos": "noun",
+    "category": "business",
+    "definition": "something whose performance signals the likely direction of a wider market",
+    "examples": [
+      "Retail sales are seen as a {bellwether} for the health of the wider economy.",
+      "The chipmaker's results are a {bellwether} for the entire technology sector."
+    ],
+    "synonyms": [
+      "barometer",
+      "indicator",
+      "leading signal"
+    ]
+  },
+  {
+    "id": "blue-chip",
+    "word": "blue-chip",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "describing large, established and financially reliable companies or their shares",
+    "examples": [
+      "Pension funds tend to hold {blue-chip} shares that pay steady dividends.",
+      "After years at a start-up, she joined a {blue-chip} consultancy in the City."
+    ],
+    "synonyms": [
+      "well-established",
+      "reputable",
+      "top-tier"
+    ]
+  },
+  {
+    "id": "boilerplate",
+    "word": "boilerplate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "standard wording reused unchanged in contracts and other documents",
+    "examples": [
+      "Most of the contract is {boilerplate}, but the pricing clause was negotiated line by line.",
+      "Lawyers skim the {boilerplate} and concentrate on the terms that differ."
+    ],
+    "synonyms": [
+      "standard text",
+      "stock wording",
+      "template wording"
+    ]
+  },
+  {
+    "id": "bridging-loan",
+    "word": "bridging loan",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a short-term loan covering a gap until longer-term funds arrive",
+    "examples": [
+      "They took out a {bridging loan} to buy the new house before selling the old one.",
+      "The developer relied on a {bridging loan} until its long-term mortgage was approved."
+    ],
+    "synonyms": [
+      "short-term loan",
+      "stopgap loan",
+      "interim finance"
+    ]
+  },
+  {
+    "id": "bullish",
+    "word": "bullish",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "expecting or reflecting rising prices in a market",
+    "examples": [
+      "Fund managers were {bullish} about equities after the central bank cut interest rates.",
+      "The firm's {bullish} forecast pushed its share price to a record high."
+    ],
+    "synonyms": [
+      "optimistic",
+      "positive",
+      "upbeat"
+    ]
+  },
+  {
+    "id": "buyback",
+    "word": "buyback",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a company's purchase of its own shares from its shareholders",
+    "examples": [
+      "The bank announced a £2bn share {buyback}, which lifted its share price.",
+      "Critics say the {buyback} rewards executives whose bonuses depend on earnings per share."
+    ],
+    "synonyms": [
+      "share repurchase",
+      "repurchase"
+    ]
+  },
+  {
+    "id": "capitalisation",
+    "word": "capitalisation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the total market value of a company's issued shares",
+    "examples": [
+      "With a {capitalisation} of £40bn, the firm sits comfortably in the FTSE 100.",
+      "Small-company funds invest in businesses with a modest stock market {capitalisation}."
+    ],
+    "synonyms": [
+      "market value",
+      "market cap",
+      "valuation"
+    ]
+  },
+  {
+    "id": "carry-trade",
+    "word": "carry trade",
+    "pos": "noun",
+    "category": "business",
+    "definition": "borrowing in a low-interest currency to invest in a higher-yielding one",
+    "examples": [
+      "Investors funded the {carry trade} by borrowing yen and buying higher-yielding Australian bonds.",
+      "A sudden jump in the yen caused the {carry trade} to unwind painfully."
+    ],
+    "synonyms": [
+      "yield trade",
+      "interest-differential play"
+    ]
+  },
+  {
+    "id": "cartel",
+    "word": "cartel",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a group of producers that agree to fix prices or limit output",
+    "examples": [
+      "Regulators fined the {cartel} for fixing the price of cement for a decade.",
+      "Oil-producing nations behave as a {cartel}, restricting output to keep prices high."
+    ],
+    "synonyms": [
+      "price-fixing ring",
+      "syndicate",
+      "combine"
+    ]
+  },
+  {
+    "id": "caveat-emptor",
+    "word": "caveat emptor",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the principle that the buyer bears the risk of a poor purchase",
+    "examples": [
+      "Buying at auction is {caveat emptor}; you cannot return a lot just because it disappoints.",
+      "The old rule of {caveat emptor} has been softened by modern consumer protection law."
+    ],
+    "synonyms": [
+      "buyer beware",
+      "buyer's risk"
+    ]
+  },
+  {
+    "id": "chattel",
+    "word": "chattel",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an item of movable personal property, as opposed to land",
+    "examples": [
+      "Furniture and cars are {chattels}, unlike the house they sit beside.",
+      "The bailiffs seized a {chattel} belonging to the debtor to cover the unpaid fine."
+    ],
+    "synonyms": [
+      "movable property",
+      "personal property",
+      "possession"
+    ]
+  },
+  {
+    "id": "clawback",
+    "word": "clawback",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the recovery of money that has already been paid out, such as a bonus",
+    "examples": [
+      "The bank introduced a {clawback} allowing it to reclaim bonuses from executives after misconduct.",
+      "A tax {clawback} means higher earners repay part of the benefit they received."
+    ],
+    "synonyms": [
+      "recoupment",
+      "recovery",
+      "reclaiming"
+    ]
+  },
+  {
+    "id": "collateral",
+    "word": "collateral",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an asset pledged as security for a loan",
+    "examples": [
+      "She offered her flat as {collateral} for the business loan.",
+      "If the borrower defaults, the lender may sell the {collateral} to recover its money."
+    ],
+    "synonyms": [
+      "security",
+      "pledge",
+      "guarantee"
+    ]
+  },
+  {
+    "id": "collusion",
+    "word": "collusion",
+    "pos": "noun",
+    "category": "business",
+    "definition": "secret cooperation between rivals to deceive others or gain an unfair advantage",
+    "examples": [
+      "The watchdog found {collusion} between the bidders, who had agreed in advance who would win.",
+      "Airlines were accused of {collusion} over fuel surcharges."
+    ],
+    "synonyms": [
+      "conspiracy",
+      "connivance",
+      "secret agreement"
+    ]
+  },
+  {
+    "id": "commoditise",
+    "word": "commoditise",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to turn a distinctive product into one that competes mainly on price",
+    "examples": [
+      "Cheap imports could {commoditise} steel, leaving mills to compete on price alone.",
+      "Rivals copied every feature, helping to {commoditise} what had once been a premium gadget."
+    ],
+    "synonyms": [
+      "standardise",
+      "homogenise",
+      "cheapen"
+    ]
+  },
+  {
+    "id": "conglomerate",
+    "word": "conglomerate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a large corporation made up of firms in unrelated industries",
+    "examples": [
+      "The {conglomerate} owns a brewery, a shipping line and a chain of hotels.",
+      "Investors often value a {conglomerate} at less than the sum of its parts."
+    ],
+    "synonyms": [
+      "corporate group",
+      "business empire",
+      "multi-industry group"
+    ]
+  },
+  {
+    "id": "consortium",
+    "word": "consortium",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a group of companies joining forces for a shared project",
+    "examples": [
+      "A {consortium} of three builders won the contract to construct the new rail link.",
+      "The bank led a {consortium} of lenders financing the takeover."
+    ],
+    "synonyms": [
+      "syndicate",
+      "alliance",
+      "partnership"
+    ]
+  },
+  {
+    "id": "contagion",
+    "word": "contagion",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the spread of financial trouble from one market or country to others",
+    "examples": [
+      "Fears of {contagion} grew when the crisis in Greece began to unsettle Italian bonds.",
+      "Regulators worry about {contagion}, where one bank's failure triggers losses elsewhere."
+    ],
+    "synonyms": [
+      "spillover",
+      "knock-on effect",
+      "domino effect"
+    ]
+  },
+  {
+    "id": "counterparty",
+    "word": "counterparty",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the other side in a financial contract or transaction",
+    "examples": [
+      "The bank checks the creditworthiness of every {counterparty} before agreeing a trade.",
+      "If the {counterparty} defaults, the firm could lose the full value of the swap."
+    ],
+    "synonyms": [
+      "other side",
+      "opposite number",
+      "trading partner"
+    ]
+  },
+  {
+    "id": "coupon",
+    "word": "coupon",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the fixed interest payment a bond pays its holder",
+    "examples": [
+      "The bond pays a 4% {coupon} twice a year until it matures.",
+      "A higher {coupon} compensates investors for lending to a riskier company."
+    ],
+    "synonyms": [
+      "bond interest",
+      "interest payment"
+    ]
+  },
+  {
+    "id": "covenant",
+    "word": "covenant",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a binding promise in a loan agreement, such as keeping debts below a limit",
+    "examples": [
+      "The company breached a {covenant} by letting its debts exceed three times its earnings.",
+      "Lenders tightened each {covenant}, demanding monthly accounts and limiting dividend payments."
+    ],
+    "synonyms": [
+      "undertaking",
+      "pledge",
+      "condition"
+    ]
+  },
+  {
+    "id": "custodian",
+    "word": "custodian",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an institution that safeguards a client's securities and other holdings",
+    "examples": [
+      "The fund's shares are held by an independent {custodian}, separate from the manager.",
+      "As {custodian}, the bank also collects dividends and settles trades on the fund's behalf."
+    ],
+    "synonyms": [
+      "safekeeper",
+      "guardian",
+      "keeper"
+    ]
+  },
+  {
+    "id": "debase",
+    "word": "debase",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to lower a currency's value, for instance by reducing its metal content",
+    "examples": [
+      "Roman emperors would {debase} the silver coinage to pay for their armies.",
+      "Critics claimed that printing so much cash would {debase} the currency and fuel rising prices."
+    ],
+    "synonyms": [
+      "devalue",
+      "cheapen",
+      "degrade"
+    ]
+  },
+  {
+    "id": "debenture",
+    "word": "debenture",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a long-term company bond, typically secured by a charge on its assets",
+    "examples": [
+      "The company issued a {debenture} secured against its freehold properties.",
+      "Holders of the {debenture} receive fixed interest ahead of any shareholder dividends."
+    ],
+    "synonyms": [
+      "bond",
+      "loan stock",
+      "secured loan"
+    ]
+  },
+  {
+    "id": "deleverage",
+    "word": "deleverage",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to cut borrowing so as to rely less on debt",
+    "examples": [
+      "After the crash, banks were forced to {deleverage} by selling holdings and repaying loans.",
+      "The firm plans to {deleverage} by using disposal proceeds to repay its bonds."
+    ],
+    "synonyms": [
+      "pay down debt",
+      "cut debt",
+      "reduce borrowing"
+    ]
+  },
+  {
+    "id": "delinquency",
+    "word": "delinquency",
+    "pos": "noun",
+    "category": "business",
+    "definition": "failure to make payments on a debt by the due date",
+    "examples": [
+      "Rising mortgage {delinquency} suggested that households were struggling with higher rates.",
+      "The lender reported a fall in credit-card {delinquency} over the past year."
+    ],
+    "synonyms": [
+      "default",
+      "non-payment",
+      "late payment"
+    ]
+  },
+  {
+    "id": "demerger",
+    "word": "demerger",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the separation of a company into two or more independent companies",
+    "examples": [
+      "Shareholders received shares in both firms following the {demerger} of the drinks arm.",
+      "The {demerger} created two listed companies, each focused on a single business."
+    ],
+    "synonyms": [
+      "spin-off",
+      "split",
+      "break-up"
+    ]
+  },
+  {
+    "id": "derivative",
+    "word": "derivative",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a financial contract whose value depends on an underlying asset",
+    "examples": [
+      "He used a {derivative} to protect his portfolio against a fall in oil prices.",
+      "Complex {derivatives} tied to mortgages helped spread the 2008 losses worldwide."
+    ],
+    "synonyms": [
+      "financial instrument",
+      "hedging contract"
+    ]
+  },
+  {
+    "id": "dilution",
+    "word": "dilution",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the fall in existing owners' percentage stake when new shares are issued",
+    "examples": [
+      "Investors disliked the rights issue because of the {dilution} of their stake.",
+      "Share {dilution} from executive option schemes steadily eroded earnings per share."
+    ],
+    "synonyms": [
+      "watering down",
+      "weakening",
+      "reduction"
+    ]
+  },
+  {
+    "id": "disbursement",
+    "word": "disbursement",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a payment of money out of a fund or account",
+    "examples": [
+      "The {disbursement} of the grant will be made in two instalments.",
+      "Auditors checked every {disbursement} from the petty cash account."
+    ],
+    "synonyms": [
+      "payout",
+      "payment",
+      "outlay"
+    ]
+  },
+  {
+    "id": "discount-rate",
+    "word": "discount rate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the percentage used to convert future cash flows into present value",
+    "examples": [
+      "Raising the {discount rate} reduces the present value of distant profits.",
+      "Analysts applied a {discount rate} of eight per cent to value the project."
+    ],
+    "synonyms": [
+      "cost of capital",
+      "required return"
+    ]
+  },
+  {
+    "id": "disinflation",
+    "word": "disinflation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a slowdown in the pace at which prices are rising",
+    "examples": [
+      "Falling energy costs brought {disinflation}, with annual price growth easing to two per cent.",
+      "The central bank welcomed {disinflation} but warned that prices were still climbing."
+    ],
+    "synonyms": [
+      "slowing price rises",
+      "cooling"
+    ]
+  },
+  {
+    "id": "disintermediation",
+    "word": "disintermediation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the removal of middlemen so that buyers deal directly with suppliers",
+    "examples": [
+      "Online platforms drove {disintermediation} in travel, letting customers book hotels without agents.",
+      "Peer-to-peer lending is a form of {disintermediation} that bypasses the high-street banks."
+    ],
+    "synonyms": [
+      "cutting out the middleman",
+      "bypassing"
+    ]
+  },
+  {
+    "id": "divest",
+    "word": "divest",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to sell or dispose of a business unit or investment",
+    "examples": [
+      "The group agreed to {divest} its pharmacy chain to satisfy competition regulators.",
+      "Pension funds were urged to {divest} from fossil fuel companies."
+    ],
+    "synonyms": [
+      "sell off",
+      "dispose of",
+      "offload"
+    ]
+  },
+  {
+    "id": "drawdown",
+    "word": "drawdown",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the withdrawal of money from a loan facility or pension pot",
+    "examples": [
+      "The firm made its first {drawdown} of £5m from the credit facility in March.",
+      "Pension {drawdown} lets retirees take an income while the remainder stays invested."
+    ],
+    "synonyms": [
+      "withdrawal",
+      "draw"
+    ]
+  },
+  {
+    "id": "due-diligence",
+    "word": "due diligence",
+    "pos": "noun",
+    "category": "business",
+    "definition": "thorough checking of a company's finances and affairs before a deal",
+    "examples": [
+      "The buyers spent six weeks on {due diligence} before signing the deal.",
+      "Skipping {due diligence} on the supplier left the firm exposed to fraud."
+    ],
+    "synonyms": [
+      "investigation",
+      "vetting",
+      "background checks"
+    ]
+  },
+  {
+    "id": "dumping",
+    "word": "dumping",
+    "pos": "noun",
+    "category": "business",
+    "definition": "selling goods abroad at unfairly low prices, below cost or home prices",
+    "examples": [
+      "The EU imposed duties on Chinese steel over alleged {dumping}.",
+      "Farmers complained about the {dumping} of cheap subsidised grain on local markets."
+    ],
+    "synonyms": [
+      "undercutting",
+      "predatory pricing",
+      "unfair pricing"
+    ]
+  },
+  {
+    "id": "duopoly",
+    "word": "duopoly",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a market dominated by just two suppliers",
+    "examples": [
+      "The mobile network market was a {duopoly}, with two firms controlling most subscribers.",
+      "Customers complained that the {duopoly} kept prices high and choice limited."
+    ],
+    "synonyms": [
+      "two-firm market",
+      "shared monopoly"
+    ]
+  },
+  {
+    "id": "earmark",
+    "word": "earmark",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to set money aside for a specific purpose",
+    "examples": [
+      "The minister promised to {earmark} part of the tax for road repairs.",
+      "She had {earmarked} her bonus for a deposit on a flat."
+    ],
+    "synonyms": [
+      "allocate",
+      "set aside",
+      "reserve"
+    ]
+  },
+  {
+    "id": "earn-out",
+    "word": "earn-out",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an extra payment to a seller, contingent on the business hitting targets",
+    "examples": [
+      "Part of the price was an {earn-out}, payable only if profits reached £5m.",
+      "The founder stayed on to hit the {earn-out} targets over three years."
+    ],
+    "synonyms": [
+      "contingent payment",
+      "deferred consideration",
+      "performance payment"
+    ]
+  },
+  {
+    "id": "elasticity",
+    "word": "elasticity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the sensitivity of demand or supply to changes in price",
+    "examples": [
+      "Luxury goods show high price {elasticity}: a small rise in cost sharply cuts sales.",
+      "Low {elasticity} of demand for petrol lets governments raise fuel duty without losing revenue."
+    ],
+    "synonyms": [
+      "responsiveness",
+      "sensitivity",
+      "flexibility"
+    ]
+  },
+  {
+    "id": "emolument",
+    "word": "emolument",
+    "pos": "noun",
+    "category": "business",
+    "definition": "payment received for work, including salary, fees and benefits",
+    "examples": [
+      "The directors' {emoluments} were disclosed in full in the annual report.",
+      "The post carries a modest {emolument} but offers considerable prestige."
+    ],
+    "synonyms": [
+      "pay",
+      "remuneration",
+      "earnings"
+    ]
+  },
+  {
+    "id": "encumbrance",
+    "word": "encumbrance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a claim or burden, such as a mortgage, attached to property",
+    "examples": [
+      "The solicitor found an {encumbrance} on the title: a charge held by a bank.",
+      "Buyers want land free of any {encumbrance} that could restrict its sale."
+    ],
+    "synonyms": [
+      "charge",
+      "lien",
+      "burden"
+    ]
+  },
+  {
+    "id": "endowment",
+    "word": "endowment",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a sum donated to provide a permanent income for an institution",
+    "examples": [
+      "The college pays for scholarships from the income of its {endowment}.",
+      "A generous {endowment} from a former pupil secured the library's future."
+    ],
+    "synonyms": [
+      "bequest",
+      "donation",
+      "gift"
+    ]
+  },
+  {
+    "id": "escrow",
+    "word": "escrow",
+    "pos": "noun",
+    "category": "business",
+    "definition": "money or documents held by a third party until conditions are met",
+    "examples": [
+      "The deposit sits in {escrow} until the buyer's surveyor approves the property.",
+      "Funds were released from {escrow} once both sides had signed the paperwork."
+    ],
+    "synonyms": [
+      "holding account",
+      "safekeeping"
+    ]
+  },
+  {
+    "id": "ex-gratia",
+    "word": "ex gratia",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "paid as a favour rather than because of a legal obligation",
+    "examples": [
+      "The airline made an {ex gratia} payment to passengers, without admitting liability.",
+      "He received an {ex gratia} sum on leaving, though his contract required nothing."
+    ],
+    "synonyms": [
+      "voluntary",
+      "discretionary"
+    ]
+  },
+  {
+    "id": "exchequer",
+    "word": "exchequer",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the government's central account of public funds, in the UK",
+    "examples": [
+      "Unpaid VAT deprives the {exchequer} of billions of pounds every year.",
+      "The new levy should raise £3bn for the {exchequer} by 2028."
+    ],
+    "synonyms": [
+      "treasury",
+      "public purse",
+      "state coffers"
+    ]
+  },
+  {
+    "id": "excise",
+    "word": "excise",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a tax on certain goods, such as alcohol and tobacco, made or sold domestically",
+    "examples": [
+      "The chancellor raised {excise} on spirits in the Budget.",
+      "Shoppers pay {excise} on every pack of cigarettes, built into the price."
+    ],
+    "synonyms": [
+      "duty",
+      "levy",
+      "tax"
+    ]
+  },
+  {
+    "id": "expropriate",
+    "word": "expropriate",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to take private property for the state's use, usually with compensation",
+    "examples": [
+      "The new government threatened to {expropriate} foreign-owned mines without full compensation.",
+      "The council may {expropriate} land for the bypass, paying the owners compensation."
+    ],
+    "synonyms": [
+      "seize",
+      "confiscate",
+      "commandeer"
+    ]
+  },
+  {
+    "id": "externality",
+    "word": "externality",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a cost or benefit falling on people who are not party to the transaction",
+    "examples": [
+      "Pollution is a negative {externality}: the factory's neighbours suffer but the factory does not pay.",
+      "A vaccinated person creates a positive {externality} by protecting others from infection."
+    ],
+    "synonyms": [
+      "spillover effect",
+      "side effect",
+      "third-party effect"
+    ]
+  },
+  {
+    "id": "factoring",
+    "word": "factoring",
+    "pos": "noun",
+    "category": "business",
+    "definition": "selling invoices at a discount to a firm in return for immediate cash",
+    "examples": [
+      "Short of cash, the manufacturer turned to {factoring} to get paid on its outstanding invoices.",
+      "The firm's {factoring} agreement advances 80 per cent of each invoice straight away."
+    ],
+    "synonyms": [
+      "invoice discounting",
+      "receivables financing"
+    ]
+  },
+  {
+    "id": "fiat-money",
+    "word": "fiat money",
+    "pos": "noun",
+    "category": "business",
+    "definition": "currency that has value because a government declares it legal tender",
+    "examples": [
+      "Pound notes are {fiat money}, no longer redeemable for gold.",
+      "Bitcoin supporters distrust {fiat money} that central banks can create at will."
+    ],
+    "synonyms": [
+      "legal tender",
+      "paper currency",
+      "government currency"
+    ]
+  },
+  {
+    "id": "fiduciary",
+    "word": "fiduciary",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "involving a legal duty to act in another's best interests",
+    "examples": [
+      "Trustees owe a {fiduciary} duty to put the beneficiaries' interests first.",
+      "The adviser breached her {fiduciary} obligations by recommending products that paid her commission."
+    ],
+    "synonyms": [
+      "trust-based",
+      "entrusted"
+    ]
+  },
+  {
+    "id": "fiscal",
+    "word": "fiscal",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "relating to government revenue, taxation and public spending",
+    "examples": [
+      "The chancellor set out tough {fiscal} rules limiting how much the government can borrow.",
+      "The company's {fiscal} year ends in March, not December."
+    ],
+    "synonyms": [
+      "budgetary",
+      "financial",
+      "tax-related"
+    ]
+  },
+  {
+    "id": "flotation",
+    "word": "flotation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the first sale of a company's shares to the public on a stock exchange",
+    "examples": [
+      "The family business raised £300m in its {flotation} on the London Stock Exchange.",
+      "The {flotation} was oversubscribed, and shares rose sharply on the first day."
+    ],
+    "synonyms": [
+      "IPO",
+      "public listing",
+      "stock market launch"
+    ]
+  },
+  {
+    "id": "forbearance",
+    "word": "forbearance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a lender's agreement to hold off enforcing a debt or to ease its terms",
+    "examples": [
+      "The bank showed {forbearance}, letting the struggling firm miss two payments.",
+      "Lender {forbearance} during the pandemic kept many small businesses afloat."
+    ],
+    "synonyms": [
+      "leniency",
+      "indulgence",
+      "tolerance"
+    ]
+  },
+  {
+    "id": "foreclosure",
+    "word": "foreclosure",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a lender's seizure and sale of property when mortgage payments fail",
+    "examples": [
+      "After missing a year of payments, the family faced {foreclosure} on their home.",
+      "A wave of {foreclosure} hit the town when the factory closed and jobs vanished."
+    ],
+    "synonyms": [
+      "repossession",
+      "seizure",
+      "forced sale"
+    ]
+  },
+  {
+    "id": "forfeiture",
+    "word": "forfeiture",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the loss of a right, property or money as a penalty",
+    "examples": [
+      "Breaching the lease triggers {forfeiture} of the tenant's right to occupy the flat.",
+      "The court ordered {forfeiture} of the criminal's assets under the confiscation law."
+    ],
+    "synonyms": [
+      "loss",
+      "confiscation",
+      "surrender"
+    ]
+  },
+  {
+    "id": "free-rider",
+    "word": "free rider",
+    "pos": "noun",
+    "category": "business",
+    "definition": "someone who benefits from a shared resource without contributing to its cost",
+    "examples": [
+      "A {free rider} enjoys the street's new lighting without paying the levy the neighbours agreed.",
+      "Without a licence fee, every viewer becomes a {free rider} on public broadcasting."
+    ],
+    "synonyms": [
+      "freeloader",
+      "sponger"
+    ]
+  },
+  {
+    "id": "fungible",
+    "word": "fungible",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "interchangeable with other identical units of the same kind",
+    "examples": [
+      "Barrels of crude oil of a given grade are {fungible}: any one will do.",
+      "Cash is {fungible}; any £10 note is as good as another."
+    ],
+    "synonyms": [
+      "interchangeable",
+      "replaceable",
+      "exchangeable"
+    ]
+  },
+  {
+    "id": "futures",
+    "word": "futures",
+    "pos": "noun",
+    "category": "business",
+    "definition": "contracts to buy or sell an asset at an agreed price on a set later date",
+    "examples": [
+      "Wheat {futures} jumped after the drought cut expected harvests.",
+      "Airlines buy oil {futures} to lock in the price of fuel months ahead."
+    ],
+    "synonyms": [
+      "forward contracts",
+      "derivatives"
+    ]
+  },
+  {
+    "id": "garnishment",
+    "word": "garnishment",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a court-ordered deduction from earnings or an account to repay a debt",
+    "examples": [
+      "The court ordered {garnishment} of his wages to repay the judgment debt.",
+      "The bank froze the account after receiving a {garnishment} notice from creditors."
+    ],
+    "synonyms": [
+      "attachment",
+      "wage deduction",
+      "seizure"
+    ]
+  },
+  {
+    "id": "gearing",
+    "word": "gearing",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the ratio of a company's debt to its equity or total funding",
+    "examples": [
+      "High {gearing} makes profits volatile because interest must be paid regardless of sales.",
+      "The firm reduced its {gearing} by issuing shares to repay bank loans."
+    ],
+    "synonyms": [
+      "leverage",
+      "debt ratio",
+      "borrowing level"
+    ]
+  },
+  {
+    "id": "gilt",
+    "word": "gilt",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a bond issued by the British government",
+    "examples": [
+      "Pension funds hold {gilts} to match their long-term liabilities.",
+      "Yields on ten-year {gilts} rose after the Budget."
+    ],
+    "synonyms": [
+      "government bond",
+      "sovereign bond"
+    ]
+  },
+  {
+    "id": "glut",
+    "word": "glut",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an oversupply of goods or a commodity, which pushes prices down",
+    "examples": [
+      "A {glut} of new flats in the city pushed rents down.",
+      "The global {glut} of oil forced producers to cut output."
+    ],
+    "synonyms": [
+      "surplus",
+      "oversupply",
+      "excess"
+    ]
+  },
+  {
+    "id": "golden-handcuffs",
+    "word": "golden handcuffs",
+    "pos": "noun",
+    "category": "business",
+    "definition": "financial incentives that make it costly for an employee to leave",
+    "examples": [
+      "Generous unvested share options acted as {golden handcuffs}, stopping engineers from leaving.",
+      "Deferred bonuses work as {golden handcuffs}, tying top traders to the bank for years."
+    ],
+    "synonyms": [
+      "retention incentives",
+      "retention package"
+    ]
+  },
+  {
+    "id": "goodwill",
+    "word": "goodwill",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the amount paid for a business above the value of its identifiable net assets",
+    "examples": [
+      "The balance sheet shows {goodwill} only after one firm has bought another at a premium.",
+      "The acquirer recorded £50m of {goodwill}, reflecting the brand's reputation and customer loyalty."
+    ],
+    "synonyms": [
+      "brand value",
+      "intangible value",
+      "acquisition premium"
+    ]
+  },
+  {
+    "id": "grace-period",
+    "word": "grace period",
+    "pos": "noun",
+    "category": "business",
+    "definition": "extra time after a deadline during which no penalty applies",
+    "examples": [
+      "The loan has a six-month {grace period} before repayments begin.",
+      "Her insurance lapsed because she paid after the thirty-day {grace period} had expired."
+    ],
+    "synonyms": [
+      "extension",
+      "leeway",
+      "breathing space"
+    ]
+  },
+  {
+    "id": "guarantor",
+    "word": "guarantor",
+    "pos": "noun",
+    "category": "business",
+    "definition": "someone who agrees to settle another's debt if they fail to",
+    "examples": [
+      "Her father agreed to be {guarantor} on the lease, so the landlord accepted her.",
+      "The bank required a {guarantor} before lending to the student."
+    ],
+    "synonyms": [
+      "surety",
+      "backer",
+      "co-signer"
+    ]
+  },
+  {
+    "id": "haircut",
+    "word": "haircut",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a markdown in an asset's value, or a creditor's loss on a debt",
+    "examples": [
+      "The lender applied a 20 per cent {haircut} to the value of the shares pledged.",
+      "Bondholders were forced to accept a {haircut} on the money they were owed."
+    ],
+    "synonyms": [
+      "write-down",
+      "markdown",
+      "reduction"
+    ]
+  },
+  {
+    "id": "headwind",
+    "word": "headwind",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a force or condition slowing economic or business progress",
+    "examples": [
+      "Rising energy costs are a major {headwind} for manufacturers this winter.",
+      "The retailer faces a {headwind} from weak consumer confidence."
+    ],
+    "synonyms": [
+      "obstacle",
+      "drag",
+      "hindrance"
+    ]
+  },
+  {
+    "id": "hedge",
+    "word": "hedge",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to reduce the risk of loss by making an offsetting investment",
+    "examples": [
+      "Exporters often {hedge} against currency swings by agreeing a fixed exchange rate in advance.",
+      "The fund bought gold to {hedge} its portfolio against stock market falls."
+    ],
+    "synonyms": [
+      "protect",
+      "insure",
+      "safeguard"
+    ]
+  },
+  {
+    "id": "holding-company",
+    "word": "holding company",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a firm whose main business is owning controlling stakes in other businesses",
+    "examples": [
+      "The family trust runs the group through a {holding company} based in Jersey.",
+      "Each subsidiary reports to the {holding company}, which sets overall strategy."
+    ],
+    "synonyms": [
+      "parent company",
+      "group parent",
+      "controlling firm"
+    ]
+  },
+  {
+    "id": "hostile-takeover",
+    "word": "hostile takeover",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an acquisition pursued against the wishes of the target's board",
+    "examples": [
+      "The board rejected the offer, fearing a {hostile takeover} by a rival.",
+      "He launched a {hostile takeover} by appealing straight to shareholders."
+    ],
+    "synonyms": [
+      "unwelcome bid",
+      "unsolicited bid",
+      "corporate raid"
+    ]
+  },
+  {
+    "id": "hurdle-rate",
+    "word": "hurdle rate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the minimum return an investment must offer to be approved",
+    "examples": [
+      "The project was rejected because its return fell below the firm's {hurdle rate}.",
+      "Managers set a {hurdle rate} of twelve per cent for all new investments."
+    ],
+    "synonyms": [
+      "minimum return",
+      "required return",
+      "cut-off return"
+    ]
+  },
+  {
+    "id": "hypothecate",
+    "word": "hypothecate",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to pledge assets as security, or allocate tax revenue to a set purpose",
+    "examples": [
+      "Ministers refused to {hypothecate} the fuel duty exclusively to road building.",
+      "The borrower agreed to {hypothecate} the cargo to the bank as security for the loan."
+    ],
+    "synonyms": [
+      "pledge",
+      "earmark",
+      "ring-fence"
+    ]
+  },
+  {
+    "id": "illiquid",
+    "word": "illiquid",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "not easily sold or converted into cash without losing value",
+    "examples": [
+      "Property is an {illiquid} investment, since a sale can take months to complete.",
+      "The fund froze withdrawals because many of its holdings were {illiquid}."
+    ],
+    "synonyms": [
+      "hard to sell",
+      "unmarketable",
+      "tied up"
+    ]
+  },
+  {
+    "id": "impairment",
+    "word": "impairment",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a lasting fall in an asset's value below its recorded amount",
+    "examples": [
+      "The retailer booked an {impairment} of £200m on its failed overseas stores.",
+      "Auditors required an {impairment} charge after the factory's value fell below its book cost."
+    ],
+    "synonyms": [
+      "write-down",
+      "write-off",
+      "loss in value"
+    ]
+  },
+  {
+    "id": "incentivise",
+    "word": "incentivise",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to motivate people to act by offering rewards or benefits",
+    "examples": [
+      "The scheme aims to {incentivise} drivers to switch to electric cars through tax breaks.",
+      "Firms often {incentivise} sales staff with commission on every contract."
+    ],
+    "synonyms": [
+      "motivate",
+      "encourage",
+      "reward"
+    ]
+  },
+  {
+    "id": "incumbent",
+    "word": "incumbent",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an established firm already holding a strong position in a market",
+    "examples": [
+      "Start-ups are targeting the {incumbents}, which have been slow to adapt.",
+      "As an {incumbent}, the telecoms giant enjoys huge advantages of scale and brand recognition."
+    ],
+    "synonyms": [
+      "established player",
+      "market leader",
+      "existing operator"
+    ]
+  },
+  {
+    "id": "indemnity",
+    "word": "indemnity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "protection against loss, or a payment compensating for it",
+    "examples": [
+      "The contract includes an {indemnity} covering the buyer against claims from the previous owner.",
+      "He paid for professional {indemnity} insurance to cover mistakes made for clients."
+    ],
+    "synonyms": [
+      "compensation",
+      "security",
+      "insurance"
+    ]
+  },
+  {
+    "id": "indenture",
+    "word": "indenture",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a formal contract setting out the terms of a bond issue",
+    "examples": [
+      "The {indenture} sets out the bond's interest, maturity date and the trustee's powers.",
+      "Bondholders sued for breach of the {indenture}, claiming the issuer had borrowed too much."
+    ],
+    "synonyms": [
+      "bond contract",
+      "deed",
+      "formal agreement"
+    ]
+  },
+  {
+    "id": "index-linked",
+    "word": "index-linked",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "adjusted regularly in line with changes in the cost of living",
+    "examples": [
+      "Her pension is {index-linked}, so it rises each year with prices.",
+      "The government sold {index-linked} gilts that protect investors from rising prices."
+    ],
+    "synonyms": [
+      "inflation-proofed",
+      "inflation-adjusted",
+      "price-adjusted"
+    ]
+  },
+  {
+    "id": "insider-dealing",
+    "word": "insider dealing",
+    "pos": "noun",
+    "category": "business",
+    "definition": "illegal trading in shares using confidential price-sensitive information",
+    "examples": [
+      "The banker was jailed for {insider dealing} after tipping off his brother about the merger.",
+      "Regulators monitor unusual trades before announcements to detect {insider dealing}."
+    ],
+    "synonyms": [
+      "insider trading",
+      "market abuse"
+    ]
+  },
+  {
+    "id": "insolvency",
+    "word": "insolvency",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the state of being unable to pay debts as they fall due",
+    "examples": [
+      "The retailer filed for {insolvency} after suppliers refused to extend more credit.",
+      "Directors can be personally liable if the firm trades on while facing {insolvency}."
+    ],
+    "synonyms": [
+      "bankruptcy",
+      "financial failure"
+    ]
+  },
+  {
+    "id": "intangible",
+    "word": "intangible",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "having value to a business but no physical substance",
+    "examples": [
+      "The firm's most valuable assets are {intangible}, chiefly its brand name and customer relationships.",
+      "Patents and goodwill are {intangible} items that appear separately on the balance sheet."
+    ],
+    "synonyms": [
+      "non-physical",
+      "immaterial",
+      "incorporeal"
+    ]
+  },
+  {
+    "id": "junk-bond",
+    "word": "junk bond",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a high-yield, high-risk bond rated below investment grade",
+    "examples": [
+      "Investors demanded a steep yield before buying the retailer's {junk bond} issue.",
+      "The pension fund is barred from holding any {junk bond}, however generous the interest."
+    ],
+    "synonyms": [
+      "high-yield bond",
+      "speculative bond",
+      "sub-investment-grade bond"
+    ]
+  },
+  {
+    "id": "kickback",
+    "word": "kickback",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an illicit payment made to someone for arranging a deal or contract",
+    "examples": [
+      "The contractor was jailed after paying a {kickback} to the official who awarded him the contract.",
+      "Auditors found that purchasing staff had been taking a {kickback} from several suppliers."
+    ],
+    "synonyms": [
+      "bribe",
+      "backhander",
+      "payoff"
+    ]
+  },
+  {
+    "id": "laissez-faire",
+    "word": "laissez-faire",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "favouring minimal government interference in markets and business",
+    "examples": [
+      "The minister's {laissez-faire} approach meant the industry was left almost entirely unregulated.",
+      "Critics blamed the {laissez-faire} attitude of the regulators for the scale of the collapse."
+    ],
+    "synonyms": [
+      "non-interventionist",
+      "hands-off",
+      "free-market"
+    ]
+  },
+  {
+    "id": "lessee",
+    "word": "lessee",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the person or company that rents property or equipment under a contract",
+    "examples": [
+      "As {lessee}, the company must pay for maintenance and insurance on the hired vehicles.",
+      "The {lessee} gave six months' notice that it would not renew its contract on the warehouse."
+    ],
+    "synonyms": [
+      "tenant",
+      "leaseholder",
+      "renter"
+    ]
+  },
+  {
+    "id": "lessor",
+    "word": "lessor",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the owner who lets out property and receives rent",
+    "examples": [
+      "The {lessor} retains ownership of the aircraft while the airline pays monthly rental.",
+      "Under the agreement, the {lessor} is responsible for repairs to the structure of the building."
+    ],
+    "synonyms": [
+      "landlord",
+      "leaser",
+      "property owner"
+    ]
+  },
+  {
+    "id": "leverage",
+    "word": "leverage",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the use of borrowed money to increase potential returns on investment",
+    "examples": [
+      "High {leverage} magnifies profits in good years but can quickly bankrupt a firm in bad ones.",
+      "The buyout fund funded most of the purchase with debt, relying on heavy {leverage}."
+    ],
+    "synonyms": [
+      "gearing",
+      "borrowing",
+      "debt financing"
+    ]
+  },
+  {
+    "id": "levy",
+    "word": "levy",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a compulsory charge imposed by a government or authority",
+    "examples": [
+      "The government announced a new {levy} on sugary drinks to fund school sports.",
+      "Members must pay an annual {levy} to the trade body, on top of their subscription."
+    ],
+    "synonyms": [
+      "tax",
+      "duty",
+      "charge"
+    ]
+  },
+  {
+    "id": "lien",
+    "word": "lien",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a legal right to keep another's property until a debt is paid",
+    "examples": [
+      "The garage placed a {lien} on the car until the repair bill was settled.",
+      "A bank with a {lien} over the factory could not be paid after the sale."
+    ],
+    "synonyms": [
+      "legal claim",
+      "charge",
+      "encumbrance"
+    ]
+  },
+  {
+    "id": "liquidation",
+    "word": "liquidation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the process of closing a company and selling its assets to pay creditors",
+    "examples": [
+      "The firm went into {liquidation} after lenders refused to extend its overdraft any further.",
+      "Shareholders received nothing from the {liquidation}, as creditors absorbed every penny raised from the sale."
+    ],
+    "synonyms": [
+      "winding-up",
+      "closure",
+      "dissolution"
+    ]
+  },
+  {
+    "id": "liquidity",
+    "word": "liquidity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the ease with which assets can be turned into cash",
+    "examples": [
+      "Banks must hold enough {liquidity} to meet sudden demands for withdrawals from depositors.",
+      "Thin trading in the shares meant poor {liquidity}, so large sales moved the price sharply."
+    ],
+    "synonyms": [
+      "cash availability",
+      "marketability",
+      "ready funds"
+    ]
+  },
+  {
+    "id": "loss-leader",
+    "word": "loss leader",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a product sold at a loss to attract customers who buy other items",
+    "examples": [
+      "Supermarkets often use milk as a {loss leader} to draw shoppers into their stores.",
+      "The cheap printer was a {loss leader}; the real profit came from the ink cartridges."
+    ],
+    "synonyms": [
+      "promotional bargain",
+      "teaser product",
+      "bait item"
+    ]
+  },
+  {
+    "id": "mandate",
+    "word": "mandate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "official authority to act on behalf of another or to carry out a policy",
+    "examples": [
+      "The fund manager has a {mandate} to invest only in European companies.",
+      "After the landslide win, the board claimed a clear {mandate} for restructuring the business."
+    ],
+    "synonyms": [
+      "authority",
+      "commission",
+      "instruction"
+    ]
+  },
+  {
+    "id": "margin-call",
+    "word": "margin call",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a broker's demand for extra funds when a leveraged investor's collateral falls in value",
+    "examples": [
+      "A sudden fall in share prices triggered a {margin call} and forced the trader to sell.",
+      "He could not meet the {margin call}, so the broker closed his positions."
+    ],
+    "synonyms": [
+      "demand for collateral",
+      "top-up demand",
+      "broker's demand"
+    ]
+  },
+  {
+    "id": "mark-to-market",
+    "word": "mark-to-market",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "valuing assets at present trading prices rather than original cost",
+    "examples": [
+      "Under {mark-to-market} accounting, the bank had to report huge losses as prices collapsed.",
+      "The fund uses a {mark-to-market} valuation, so its reported value changes daily."
+    ],
+    "synonyms": [
+      "fair-value",
+      "current-value",
+      "market-valued"
+    ]
+  },
+  {
+    "id": "mercantile",
+    "word": "mercantile",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "relating to trade and commerce",
+    "examples": [
+      "The port city grew rich on its {mercantile} traditions, shipping spices and cloth across the world.",
+      "He came from an old {mercantile} family of wine importers and shipowners."
+    ],
+    "synonyms": [
+      "commercial",
+      "trading",
+      "business"
+    ]
+  },
+  {
+    "id": "mezzanine-finance",
+    "word": "mezzanine finance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "funding that ranks between senior debt and equity, often with an option to buy shares",
+    "examples": [
+      "The buyout was funded partly through {mezzanine finance}, which carried higher interest than senior loans.",
+      "Because it ranks behind senior lenders, {mezzanine finance} is more expensive for the borrower."
+    ],
+    "synonyms": [
+      "hybrid funding",
+      "junior debt",
+      "subordinated capital"
+    ]
+  },
+  {
+    "id": "monetise",
+    "word": "monetise",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to turn an asset or activity into a source of money",
+    "examples": [
+      "The start-up has millions of users but has yet to {monetise} its app.",
+      "The government plans to {monetise} its stake in the airport by selling it to investors."
+    ],
+    "synonyms": [
+      "profit from",
+      "cash in on",
+      "commercialise"
+    ]
+  },
+  {
+    "id": "monopsony",
+    "word": "monopsony",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a market in which a single buyer faces many sellers",
+    "examples": [
+      "With one supermarket buying most of their milk, farmers operate in a {monopsony}.",
+      "The hospital is the main local employer, so the town's labour market resembles a {monopsony}."
+    ],
+    "synonyms": [
+      "single-buyer market",
+      "buyer's monopoly",
+      "dominant purchaser"
+    ]
+  },
+  {
+    "id": "moral-hazard",
+    "word": "moral hazard",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the tendency to take bigger risks when someone else bears the cost",
+    "examples": [
+      "Critics argued that rescuing the banks created {moral hazard} by rewarding reckless lending.",
+      "Insurers use excesses to limit {moral hazard}, so that customers still have a reason to be careful."
+    ],
+    "synonyms": [
+      "perverse incentive",
+      "risk-shifting"
+    ]
+  },
+  {
+    "id": "moratorium",
+    "word": "moratorium",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an official temporary suspension of an activity or of payments",
+    "examples": [
+      "The lenders agreed a six-month {moratorium} on loan repayments while the company reorganised.",
+      "Ministers announced a {moratorium} on new licences pending a review of the industry."
+    ],
+    "synonyms": [
+      "suspension",
+      "freeze",
+      "standstill"
+    ]
+  },
+  {
+    "id": "negative-equity",
+    "word": "negative equity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a situation where a property is worth less than the mortgage secured on it",
+    "examples": [
+      "After prices fell, thousands of homeowners found themselves in {negative equity} and unable to move.",
+      "Buyers with tiny deposits risk {negative equity} if the market dips even slightly."
+    ],
+    "synonyms": [
+      "underwater mortgage",
+      "debt exceeding value",
+      "property shortfall"
+    ]
+  },
+  {
+    "id": "obsolescence",
+    "word": "obsolescence",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the state of becoming outdated and no longer useful or saleable",
+    "examples": [
+      "Rapid {obsolescence} means that computers are often written off within three years of purchase.",
+      "The company took a charge for stock {obsolescence} after its older models stopped selling."
+    ],
+    "synonyms": [
+      "redundancy",
+      "outdatedness",
+      "disuse"
+    ]
+  },
+  {
+    "id": "oligopoly",
+    "word": "oligopoly",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a market dominated by a small number of sellers",
+    "examples": [
+      "The UK mobile market is an {oligopoly}, with just four networks controlling most subscribers.",
+      "In an {oligopoly}, firms watch each other's prices closely and rarely compete on cost."
+    ],
+    "synonyms": [
+      "small-group market",
+      "cartel-like market",
+      "concentrated market"
+    ]
+  },
+  {
+    "id": "overheads",
+    "word": "overheads",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the ongoing running costs of a business not tied directly to producing goods",
+    "examples": [
+      "Rising rent pushed up the café's {overheads} until it could no longer make a profit.",
+      "She kept {overheads} low by working from home and avoiding the cost of an office."
+    ],
+    "synonyms": [
+      "running costs",
+      "operating expenses",
+      "fixed costs"
+    ]
+  },
+  {
+    "id": "oversubscribed",
+    "word": "oversubscribed",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "having applications for more shares or places than are available",
+    "examples": [
+      "The share offer was heavily {oversubscribed}, so most applicants received only part of what they requested.",
+      "Demand made the bond issue {oversubscribed} within hours of its launch."
+    ],
+    "synonyms": [
+      "over-demanded",
+      "in excess demand",
+      "heavily applied for"
+    ]
+  },
+  {
+    "id": "par-value",
+    "word": "par value",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the nominal face value stated on a share or bond",
+    "examples": [
+      "The bond was issued at {par value} of £100 and repays that sum at maturity.",
+      "Shares may trade far above or below their {par value}, which is only a nominal figure."
+    ],
+    "synonyms": [
+      "face value",
+      "nominal value",
+      "stated value"
+    ]
+  },
+  {
+    "id": "peg",
+    "word": "peg",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to fix the value of a currency against another currency or a standard",
+    "examples": [
+      "Several oil exporters {peg} their currencies to the dollar to keep exchange rates steady.",
+      "The country decided to {peg} its currency to the euro after years of volatility."
+    ],
+    "synonyms": [
+      "fix",
+      "tie",
+      "link"
+    ]
+  },
+  {
+    "id": "perpetuity",
+    "word": "perpetuity",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a stream of payments that continues indefinitely",
+    "examples": [
+      "The investor valued the property as a {perpetuity}, expecting the same annual rent for ever.",
+      "A {perpetuity} paying £50 a year at 5 per cent interest is worth £1,000."
+    ],
+    "synonyms": [
+      "everlasting annuity",
+      "indefinite income stream",
+      "endless payments"
+    ]
+  },
+  {
+    "id": "perquisite",
+    "word": "perquisite",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a benefit received in addition to a salary, such as a company car",
+    "examples": [
+      "A company car was one {perquisite} that came with the senior role.",
+      "Free travel was the main {perquisite} of working for the airline."
+    ],
+    "synonyms": [
+      "perk",
+      "fringe benefit",
+      "extra"
+    ]
+  },
+  {
+    "id": "poison-pill",
+    "word": "poison pill",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a defensive tactic that makes a company too costly for a hostile bidder",
+    "examples": [
+      "The board adopted a {poison pill} that would flood the market with cheap shares if anyone bought a large stake.",
+      "The takeover failed because the {poison pill} made the target prohibitively expensive."
+    ],
+    "synonyms": [
+      "takeover defence",
+      "anti-takeover measure",
+      "shark repellent"
+    ]
+  },
+  {
+    "id": "ponzi-scheme",
+    "word": "Ponzi scheme",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a fraud that pays returns to earlier investors using money from newer ones",
+    "examples": [
+      "The financier ran a {Ponzi scheme} for years, paying old clients with deposits from new ones.",
+      "The {Ponzi scheme} collapsed when too many investors asked for their money back at once."
+    ],
+    "synonyms": [
+      "pyramid fraud",
+      "investment swindle",
+      "pyramid scheme"
+    ]
+  },
+  {
+    "id": "preferential",
+    "word": "preferential",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "giving certain people or creditors better treatment than others",
+    "examples": [
+      "Holders of certain shares receive {preferential} treatment when the company pays dividends.",
+      "Some suppliers were offered {preferential} rates in return for guaranteeing large orders."
+    ],
+    "synonyms": [
+      "favoured",
+      "privileged",
+      "advantageous"
+    ]
+  },
+  {
+    "id": "price-fixing",
+    "word": "price-fixing",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an illegal agreement between rivals on what to charge customers",
+    "examples": [
+      "The regulator fined three airlines for {price-fixing} on routes between London and New York.",
+      "Secret meetings between rivals to agree minimum fares amounted to {price-fixing}."
+    ],
+    "synonyms": [
+      "collusion",
+      "cartel pricing",
+      "price rigging"
+    ]
+  },
+  {
+    "id": "principal",
+    "word": "principal",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the original sum borrowed or invested, excluding interest",
+    "examples": [
+      "Early repayments are used to reduce the {principal} rather than the interest owed.",
+      "The bond returns the {principal} in full at maturity, with coupons paid each year."
+    ],
+    "synonyms": [
+      "capital sum",
+      "original sum",
+      "loan amount"
+    ]
+  },
+  {
+    "id": "pro-rata",
+    "word": "pro rata",
+    "pos": "adverb",
+    "category": "business",
+    "definition": "in proportion to each person's share or the time involved",
+    "examples": [
+      "Part-time staff receive holiday {pro rata}, according to the hours they work.",
+      "Any surplus will be divided {pro rata} among the creditors, based on what each is owed."
+    ],
+    "synonyms": [
+      "proportionally",
+      "proportionately",
+      "in proportion"
+    ]
+  },
+  {
+    "id": "procurement",
+    "word": "procurement",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the process of obtaining goods and services for an organisation",
+    "examples": [
+      "The council's {procurement} rules require three quotes for any purchase above £10,000.",
+      "She heads {procurement} at the hospital, negotiating contracts with suppliers of equipment."
+    ],
+    "synonyms": [
+      "purchasing",
+      "acquisition",
+      "sourcing"
+    ]
+  },
+  {
+    "id": "profiteering",
+    "word": "profiteering",
+    "pos": "noun",
+    "category": "business",
+    "definition": "making excessive gains by exploiting shortages or emergencies",
+    "examples": [
+      "The government warned against {profiteering} after shops doubled the price of bottled water during the floods.",
+      "Wartime {profiteering} by arms dealers led to public outrage and a special inquiry."
+    ],
+    "synonyms": [
+      "price gouging",
+      "exploitation",
+      "racketeering"
+    ]
+  },
+  {
+    "id": "promissory-note",
+    "word": "promissory note",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a written undertaking to pay a stated sum on demand or by a set date",
+    "examples": [
+      "The buyer signed a {promissory note} agreeing to pay £20,000 within ninety days.",
+      "Merchants once used a {promissory note} in place of cash for large transactions."
+    ],
+    "synonyms": [
+      "written IOU",
+      "debt instrument",
+      "note of hand"
+    ]
+  },
+  {
+    "id": "prospectus",
+    "word": "prospectus",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a formal document describing a company's offer of shares to investors",
+    "examples": [
+      "Regulators must approve the {prospectus} before the shares can be offered to the public.",
+      "Read the {prospectus} carefully, as it sets out the risks facing the company."
+    ],
+    "synonyms": [
+      "offer document",
+      "investor brochure",
+      "flotation document"
+    ]
+  },
+  {
+    "id": "protectionism",
+    "word": "protectionism",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the policy of shielding domestic industry from foreign competition using tariffs and quotas",
+    "examples": [
+      "Rising {protectionism} led to higher import duties and retaliation from trading partners.",
+      "Economists warned that {protectionism} would raise prices for consumers and slow growth."
+    ],
+    "synonyms": [
+      "trade barriers",
+      "economic nationalism",
+      "import restriction"
+    ]
+  },
+  {
+    "id": "proxy",
+    "word": "proxy",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a person authorised to vote on behalf of a shareholder",
+    "examples": [
+      "She appointed her solicitor as {proxy} because she could not attend the annual meeting.",
+      "The activist investor gathered enough {proxy} votes to force a change in the board."
+    ],
+    "synonyms": [
+      "delegate",
+      "representative",
+      "stand-in"
+    ]
+  },
+  {
+    "id": "prudential",
+    "word": "prudential",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "relating to the careful management of risk, especially by financial institutions",
+    "examples": [
+      "The Bank of England sets {prudential} rules requiring lenders to hold enough capital.",
+      "A tougher {prudential} regime was introduced after the crisis exposed weaknesses in the banks."
+    ],
+    "synonyms": [
+      "precautionary",
+      "regulatory",
+      "safety-oriented"
+    ]
+  },
+  {
+    "id": "quantitative-easing",
+    "word": "quantitative easing",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a central bank's creation of money to buy assets and lower borrowing costs",
+    "examples": [
+      "The Bank of England resorted to {quantitative easing} by buying government bonds on a huge scale.",
+      "Critics feared that years of {quantitative easing} would eventually fuel inflation."
+    ],
+    "synonyms": [
+      "money printing",
+      "asset purchases",
+      "monetary expansion"
+    ]
+  },
+  {
+    "id": "quorum",
+    "word": "quorum",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the minimum number of members needed for a meeting's decisions to be valid",
+    "examples": [
+      "The meeting could not go ahead because there was no {quorum} of directors present.",
+      "Under the rules, a {quorum} of five shareholders is required to pass a resolution."
+    ],
+    "synonyms": [
+      "minimum attendance",
+      "required number",
+      "minimum membership"
+    ]
+  },
+  {
+    "id": "recapitalise",
+    "word": "recapitalise",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to restructure a company's capital, often by injecting new funds",
+    "examples": [
+      "The government agreed to {recapitalise} the failing bank with a multibillion-pound injection.",
+      "Shareholders were asked to {recapitalise} the business through a rights issue."
+    ],
+    "synonyms": [
+      "refinance",
+      "reinvest in",
+      "restructure"
+    ]
+  },
+  {
+    "id": "receivership",
+    "word": "receivership",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the state of a company whose assets are controlled by an appointed official to repay creditors",
+    "examples": [
+      "The retailer was placed in {receivership} after missing payments on its secured loans.",
+      "Its secured lender appointed administrators when the firm slipped into {receivership}."
+    ],
+    "synonyms": [
+      "administration",
+      "insolvency",
+      "bankruptcy"
+    ]
+  },
+  {
+    "id": "reconciliation",
+    "word": "reconciliation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the process of checking that two sets of financial records agree",
+    "examples": [
+      "The accountant's monthly bank {reconciliation} revealed a duplicate payment of £4,000.",
+      "Errors surfaced during the {reconciliation} of the ledger against the supplier's statement."
+    ],
+    "synonyms": [
+      "matching",
+      "checking",
+      "verification"
+    ]
+  },
+  {
+    "id": "recoup",
+    "word": "recoup",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to get back money that has been spent or lost",
+    "examples": [
+      "The studio hoped to {recoup} its production costs through overseas sales.",
+      "He sold shares at a loss, then tried to {recoup} the money through risky bets."
+    ],
+    "synonyms": [
+      "recover",
+      "regain",
+      "claw back"
+    ]
+  },
+  {
+    "id": "redemption",
+    "word": "redemption",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the repayment of a bond or preference share at or before maturity",
+    "examples": [
+      "The {redemption} of the bond is due in 2030, when investors receive their capital back.",
+      "Early {redemption} may involve a penalty, because the lender loses expected interest."
+    ],
+    "synonyms": [
+      "repayment",
+      "buy-back",
+      "payoff"
+    ]
+  },
+  {
+    "id": "reinsurance",
+    "word": "reinsurance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "insurance bought by an insurer to cover part of its own risk",
+    "examples": [
+      "Insurers rely on {reinsurance} so that one catastrophic hurricane does not bankrupt them.",
+      "The firm passed a share of its flood risk to a larger company through {reinsurance}."
+    ],
+    "synonyms": [
+      "secondary cover",
+      "risk transfer",
+      "insurance for insurers"
+    ]
+  },
+  {
+    "id": "remittance",
+    "word": "remittance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a sum of money sent to another person or place, especially a payment",
+    "examples": [
+      "Migrant workers' {remittance} to families abroad is a vital source of income for many countries.",
+      "A {remittance} advice slip accompanied the payment, listing the invoices it covered."
+    ],
+    "synonyms": [
+      "money transfer",
+      "payment",
+      "transfer"
+    ]
+  },
+  {
+    "id": "remuneration",
+    "word": "remuneration",
+    "pos": "noun",
+    "category": "business",
+    "definition": "payment received for work, including salary and benefits",
+    "examples": [
+      "The committee reviews executive {remuneration} each year, including bonuses and share awards.",
+      "Total {remuneration} for the post includes a salary, pension and company car."
+    ],
+    "synonyms": [
+      "pay",
+      "earnings",
+      "compensation"
+    ]
+  },
+  {
+    "id": "rent-seeking",
+    "word": "rent-seeking",
+    "pos": "noun",
+    "category": "business",
+    "definition": "gaining wealth by manipulating the economic environment rather than creating new value",
+    "examples": [
+      "Lobbying for protective tariffs is classic {rent-seeking}, since it benefits firms without adding output.",
+      "Economists see {rent-seeking} as a waste of resources that could have funded real production."
+    ],
+    "synonyms": [
+      "economic lobbying",
+      "unproductive profit-seeking",
+      "value extraction"
+    ]
+  },
+  {
+    "id": "repatriate",
+    "word": "repatriate",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to bring profits or capital back to the country of origin",
+    "examples": [
+      "Multinationals often {repatriate} overseas profits when tax rates at home fall.",
+      "The firm chose to {repatriate} the funds rather than leave them in its foreign subsidiary."
+    ],
+    "synonyms": [
+      "bring home",
+      "return",
+      "send back"
+    ]
+  },
+  {
+    "id": "requisition",
+    "word": "requisition",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a formal written request for goods or materials",
+    "examples": [
+      "The ward manager submitted a {requisition} for new equipment to the purchasing department.",
+      "Every {requisition} needs sign-off from a budget holder before an order is placed."
+    ],
+    "synonyms": [
+      "formal request",
+      "order form",
+      "demand"
+    ]
+  },
+  {
+    "id": "rescind",
+    "word": "rescind",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to formally cancel or revoke a contract or decision",
+    "examples": [
+      "The buyer asked to {rescind} the contract after discovering the property's undisclosed defects.",
+      "The board voted to {rescind} the offer after the company's accounts were restated."
+    ],
+    "synonyms": [
+      "cancel",
+      "revoke",
+      "annul"
+    ]
+  },
+  {
+    "id": "retainer",
+    "word": "retainer",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a fee paid in advance to secure a professional's services",
+    "examples": [
+      "The agency pays a monthly {retainer} to the consultant to keep her available.",
+      "Law firms often charge a {retainer} before starting work for a new client."
+    ],
+    "synonyms": [
+      "advance fee",
+      "booking fee",
+      "deposit"
+    ]
+  },
+  {
+    "id": "retrench",
+    "word": "retrench",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to cut costs and reduce spending in difficult times",
+    "examples": [
+      "Facing falling sales, the manufacturer was forced to {retrench} and close two factories.",
+      "Many firms chose to {retrench} during the downturn instead of expanding."
+    ],
+    "synonyms": [
+      "cut back",
+      "economise",
+      "downsize"
+    ]
+  },
+  {
+    "id": "rollover",
+    "word": "rollover",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the extension or reinvestment of a loan or investment on maturity",
+    "examples": [
+      "A {rollover} of the loan gave the company another year before repayment fell due.",
+      "He opted for a {rollover} of his deposit into a new fixed-rate account."
+    ],
+    "synonyms": [
+      "renewal",
+      "extension",
+      "reinvestment"
+    ]
+  },
+  {
+    "id": "scrip",
+    "word": "scrip",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a certificate or extra shares issued to shareholders instead of cash",
+    "examples": [
+      "Shareholders received {scrip} in place of the cash dividend, choosing extra shares instead.",
+      "The company issued a {scrip} dividend to conserve its cash reserves."
+    ],
+    "synonyms": [
+      "share certificate",
+      "bonus shares",
+      "provisional certificate"
+    ]
+  },
+  {
+    "id": "securitisation",
+    "word": "securitisation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "pooling loans or other assets and selling them to investors as tradeable financial instruments",
+    "examples": [
+      "The {securitisation} of mortgages spread housing risk across investors around the world.",
+      "Banks used {securitisation} to move loans off their balance sheets and raise cash."
+    ],
+    "synonyms": [
+      "asset pooling",
+      "debt packaging",
+      "loan bundling"
+    ]
+  },
+  {
+    "id": "sequester",
+    "word": "sequester",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to take legal possession of assets until a debt or claim is settled",
+    "examples": [
+      "The court ordered officials to {sequester} the defendant's property pending the outcome of the case.",
+      "Creditors sought to {sequester} the company's bank accounts to recover what was owed."
+    ],
+    "synonyms": [
+      "seize",
+      "confiscate",
+      "impound"
+    ]
+  },
+  {
+    "id": "severance",
+    "word": "severance",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a payment made to an employee on losing their job through no fault of their own",
+    "examples": [
+      "Staff made redundant received {severance} equal to two weeks' pay for every year of service.",
+      "The executive's {severance} package of £2 million caused public anger."
+    ],
+    "synonyms": [
+      "redundancy pay",
+      "termination pay",
+      "payoff"
+    ]
+  },
+  {
+    "id": "short-selling",
+    "word": "short selling",
+    "pos": "noun",
+    "category": "business",
+    "definition": "selling borrowed shares in the hope of buying them back cheaper",
+    "examples": [
+      "Regulators banned {short selling} for several weeks to calm the falling market.",
+      "Hedge funds profited from {short selling} when the company's shares collapsed."
+    ],
+    "synonyms": [
+      "bear selling",
+      "betting on falls",
+      "shorting"
+    ]
+  },
+  {
+    "id": "sinecure",
+    "word": "sinecure",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a well-paid position that involves little or no work",
+    "examples": [
+      "Critics called his chairmanship a {sinecure}, since the board hardly ever met.",
+      "The job was a {sinecure} given to the minister's friend as a reward."
+    ],
+    "synonyms": [
+      "cushy job",
+      "easy post",
+      "nominal position"
+    ]
+  },
+  {
+    "id": "sinking-fund",
+    "word": "sinking fund",
+    "pos": "noun",
+    "category": "business",
+    "definition": "money set aside regularly to repay a debt or replace an asset",
+    "examples": [
+      "The company paid into a {sinking fund} each year to repay the bonds when due.",
+      "A {sinking fund} ensures that the cash is available when the debt matures."
+    ],
+    "synonyms": [
+      "reserve fund",
+      "repayment fund",
+      "redemption reserve"
+    ]
+  },
+  {
+    "id": "slush-fund",
+    "word": "slush fund",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a secret reserve of money used for improper or illicit purposes",
+    "examples": [
+      "Investigators discovered a {slush fund} used to pay bribes to foreign officials.",
+      "The party was accused of keeping a {slush fund} to finance its campaign off the books."
+    ],
+    "synonyms": [
+      "secret fund",
+      "black fund",
+      "hidden reserve"
+    ]
+  },
+  {
+    "id": "solvency",
+    "word": "solvency",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the ability of a company to meet its long-term debts",
+    "examples": [
+      "Regulators test the {solvency} of insurers to make sure they can honour future claims.",
+      "The accounts raised doubts about the firm's {solvency} because debts exceeded its assets."
+    ],
+    "synonyms": [
+      "financial soundness",
+      "creditworthiness",
+      "ability to pay"
+    ]
+  },
+  {
+    "id": "sovereign-debt",
+    "word": "sovereign debt",
+    "pos": "noun",
+    "category": "business",
+    "definition": "money owed by a national government",
+    "examples": [
+      "Concerns about {sovereign debt} caused borrowing costs to soar in several eurozone countries.",
+      "The country defaulted on its {sovereign debt}, shaking confidence among foreign lenders."
+    ],
+    "synonyms": [
+      "government borrowing",
+      "national debt",
+      "public debt"
+    ]
+  },
+  {
+    "id": "stagflation",
+    "word": "stagflation",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a combination of stagnant growth, high unemployment and rising prices",
+    "examples": [
+      "The 1970s oil shock brought {stagflation}, with unemployment and inflation both rising together.",
+      "Economists feared a return to {stagflation} as growth stalled while prices kept climbing."
+    ],
+    "synonyms": [
+      "slump with inflation",
+      "economic stagnation with inflation",
+      "inflationary slump"
+    ]
+  },
+  {
+    "id": "stipend",
+    "word": "stipend",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a fixed regular allowance paid for services or to support a person",
+    "examples": [
+      "The trainee receives a modest {stipend} while she completes her professional qualification.",
+      "Graduate students are paid a small {stipend} to cover their living costs."
+    ],
+    "synonyms": [
+      "allowance",
+      "salary",
+      "regular payment"
+    ]
+  },
+  {
+    "id": "subordinated",
+    "word": "subordinated",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "ranking below other debts when a borrower's assets are shared out",
+    "examples": [
+      "The bank raised capital by issuing {subordinated} bonds that rank behind ordinary deposits.",
+      "In a failure, {subordinated} lenders are repaid only after senior creditors."
+    ],
+    "synonyms": [
+      "junior",
+      "lower-ranking",
+      "secondary"
+    ]
+  },
+  {
+    "id": "subprime",
+    "word": "subprime",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "relating to lending to borrowers with poor credit histories",
+    "examples": [
+      "Many {subprime} borrowers defaulted when interest rates on their mortgages rose.",
+      "The bank had sold large volumes of {subprime} loans to customers with patchy credit records."
+    ],
+    "synonyms": [
+      "high-risk",
+      "non-prime",
+      "poor-credit"
+    ]
+  },
+  {
+    "id": "sunk-cost",
+    "word": "sunk cost",
+    "pos": "noun",
+    "category": "business",
+    "definition": "money already spent that cannot be recovered and should not affect future decisions",
+    "examples": [
+      "The £2 million already spent is a {sunk cost} and should not influence whether to continue.",
+      "Managers fell for the {sunk cost} fallacy, pouring more money into a failing project."
+    ],
+    "synonyms": [
+      "irrecoverable expense",
+      "spent outlay",
+      "written-off expense"
+    ]
+  },
+  {
+    "id": "surcharge",
+    "word": "surcharge",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an extra fee added to the usual price",
+    "examples": [
+      "Airlines added a fuel {surcharge} to tickets when oil prices climbed.",
+      "A {surcharge} of ten per cent applies to payments made by credit card."
+    ],
+    "synonyms": [
+      "extra charge",
+      "supplement",
+      "additional fee"
+    ]
+  },
+  {
+    "id": "surety",
+    "word": "surety",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a person or guarantee that takes responsibility for another's debt",
+    "examples": [
+      "She stood {surety} for her brother's loan, promising to pay if he defaulted.",
+      "The lender required a {surety} before agreeing to release the funds."
+    ],
+    "synonyms": [
+      "guarantor",
+      "guarantee",
+      "security"
+    ]
+  },
+  {
+    "id": "sweetener",
+    "word": "sweetener",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an extra incentive offered to make a deal more attractive",
+    "examples": [
+      "The bidder added a cash {sweetener} to persuade reluctant shareholders to accept the offer.",
+      "The landlord offered a rent-free month as a {sweetener} to attract the tenant."
+    ],
+    "synonyms": [
+      "incentive",
+      "inducement",
+      "bonus"
+    ]
+  },
+  {
+    "id": "syndicate",
+    "word": "syndicate",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a group of banks or investors who join together to finance a deal",
+    "examples": [
+      "A {syndicate} of eight banks provided the £500 million loan for the takeover.",
+      "The insurance risk was spread across a {syndicate} of underwriters at Lloyd's."
+    ],
+    "synonyms": [
+      "consortium",
+      "group of lenders",
+      "partnership"
+    ]
+  },
+  {
+    "id": "tax-haven",
+    "word": "tax haven",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a country with very low taxes that attracts foreign money",
+    "examples": [
+      "The company routed its profits through a {tax haven} to cut its tax bill.",
+      "Campaigners called for new rules to stop wealthy individuals hiding assets in a {tax haven}."
+    ],
+    "synonyms": [
+      "offshore jurisdiction",
+      "low-tax territory",
+      "fiscal refuge"
+    ]
+  },
+  {
+    "id": "tranche",
+    "word": "tranche",
+    "pos": "noun",
+    "category": "business",
+    "definition": "one portion of a larger sum, loan or share issue released in stages",
+    "examples": [
+      "The lender released the first {tranche} of the loan once the project had started.",
+      "Bonds were sold in several {tranche}, each carrying a different level of risk."
+    ],
+    "synonyms": [
+      "instalment",
+      "portion",
+      "slice"
+    ]
+  },
+  {
+    "id": "trustee",
+    "word": "trustee",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a person who holds and manages assets for the benefit of others",
+    "examples": [
+      "The {trustee} manages the family's investments and must act in the interests of the beneficiaries.",
+      "A {trustee} of the pension scheme voted to replace the fund manager."
+    ],
+    "synonyms": [
+      "fiduciary",
+      "custodian",
+      "guardian"
+    ]
+  },
+  {
+    "id": "unbundle",
+    "word": "unbundle",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to separate a company or a package of services into separate parts",
+    "examples": [
+      "The regulator ordered the telecoms group to {unbundle} its broadband services from its phone lines.",
+      "The conglomerate plans to {unbundle} its divisions and sell each as an independent business."
+    ],
+    "synonyms": [
+      "break up",
+      "separate",
+      "split"
+    ]
+  },
+  {
+    "id": "underwrite",
+    "word": "underwrite",
+    "pos": "verb",
+    "category": "business",
+    "definition": "to guarantee to buy unsold shares or to accept liability for insurance risk",
+    "examples": [
+      "Investment banks agreed to {underwrite} the share issue, guaranteeing the company would raise the full amount.",
+      "Lloyd's syndicates {underwrite} risks ranging from oil rigs to satellites."
+    ],
+    "synonyms": [
+      "guarantee",
+      "insure",
+      "back"
+    ]
+  },
+  {
+    "id": "usury",
+    "word": "usury",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the practice of lending money at an exorbitantly high rate of interest",
+    "examples": [
+      "Medieval law condemned {usury} as sinful, and lenders charging excessive rates were punished.",
+      "The campaign group accused payday lenders of {usury} for charging many times the normal rate."
+    ],
+    "synonyms": [
+      "loan sharking",
+      "extortionate lending",
+      "exorbitant interest"
+    ]
+  },
+  {
+    "id": "venture-capital",
+    "word": "venture capital",
+    "pos": "noun",
+    "category": "business",
+    "definition": "funding provided to young businesses with high growth potential in return for shares",
+    "examples": [
+      "The software start-up raised £5 million in {venture capital} to fund its expansion.",
+      "He left banking to work in {venture capital}, backing early-stage technology firms."
+    ],
+    "synonyms": [
+      "risk capital",
+      "start-up funding",
+      "early-stage investment"
+    ]
+  },
+  {
+    "id": "vertical-integration",
+    "word": "vertical integration",
+    "pos": "noun",
+    "category": "business",
+    "definition": "control of several stages of production or distribution by a single company",
+    "examples": [
+      "The oil company's {vertical integration} covers drilling, refining and its own chain of petrol stations.",
+      "Through {vertical integration}, the brewer came to own its pubs as well as its breweries."
+    ],
+    "synonyms": [
+      "supply-chain control",
+      "stage consolidation",
+      "end-to-end ownership"
+    ]
+  },
+  {
+    "id": "vesting",
+    "word": "vesting",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the point at which an employee gains full right to a benefit or share award",
+    "examples": [
+      "Share options are subject to {vesting} over four years, so staff must stay to claim them.",
+      "On {vesting}, the executive became entitled to the full pension contributions."
+    ],
+    "synonyms": [
+      "entitlement",
+      "earning of rights",
+      "qualification"
+    ]
+  },
+  {
+    "id": "waiver",
+    "word": "waiver",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the voluntary giving up of a right or claim",
+    "examples": [
+      "The bank granted a {waiver} allowing the company to breach its loan terms without penalty.",
+      "She signed a {waiver} releasing the firm from any further claims."
+    ],
+    "synonyms": [
+      "exemption",
+      "dispensation",
+      "release"
+    ]
+  },
+  {
+    "id": "warrant",
+    "word": "warrant",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a security giving the right to buy shares at a fixed price before a set date",
+    "examples": [
+      "The bond came with a {warrant} allowing the holder to buy shares at £2 each.",
+      "Investors profited when the share price rose far above the {warrant} exercise price."
+    ],
+    "synonyms": [
+      "share option",
+      "purchase right",
+      "subscription right"
+    ]
+  },
+  {
+    "id": "whistle-blower",
+    "word": "whistle-blower",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a person who exposes wrongdoing within an organisation",
+    "examples": [
+      "A {whistle-blower} told the regulator that the firm had been falsifying its accounts for years.",
+      "Legislation now protects any {whistle-blower} who reports fraud from being dismissed."
+    ],
+    "synonyms": [
+      "informant",
+      "exposer",
+      "tipster"
+    ]
+  },
+  {
+    "id": "white-knight",
+    "word": "white knight",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a friendly company that rescues another from a hostile takeover",
+    "examples": [
+      "The struggling retailer was saved when a {white knight} made a rival, friendlier bid.",
+      "The board turned to a {white knight} to fend off the unwelcome suitor."
+    ],
+    "synonyms": [
+      "friendly bidder",
+      "rescuer",
+      "saviour"
+    ]
+  },
+  {
+    "id": "windfall",
+    "word": "windfall",
+    "pos": "noun",
+    "category": "business",
+    "definition": "an unexpected gain of money",
+    "examples": [
+      "The company received a {windfall} when a rival bought its patent for millions.",
+      "Many homeowners saw an unexpected {windfall} when the value of their land soared."
+    ],
+    "synonyms": [
+      "bonanza",
+      "unexpected gain",
+      "stroke of luck"
+    ]
+  },
+  {
+    "id": "winding-up",
+    "word": "winding-up",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the formal process of closing down a company and distributing its assets",
+    "examples": [
+      "The court ordered the {winding-up} of the firm after it failed to pay its debts.",
+      "A creditor petitioned for the {winding-up} of the company over an unpaid invoice."
+    ],
+    "synonyms": [
+      "liquidation",
+      "closure",
+      "dissolution"
+    ]
+  },
+  {
+    "id": "withholding-tax",
+    "word": "withholding tax",
+    "pos": "noun",
+    "category": "business",
+    "definition": "tax deducted at source from payments such as interest or dividends to non-residents",
+    "examples": [
+      "Foreign investors pay {withholding tax} on dividends before the money reaches their accounts.",
+      "The treaty reduced the {withholding tax} charged on interest paid between the two countries."
+    ],
+    "synonyms": [
+      "deduction at source",
+      "source tax",
+      "tax deducted at source"
+    ]
+  },
+  {
+    "id": "working-capital",
+    "word": "working capital",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the funds available for day-to-day operations, being current assets minus current liabilities",
+    "examples": [
+      "The retailer needed extra {working capital} to buy stock before the busy Christmas period.",
+      "Poor management of {working capital} left the firm unable to pay suppliers on time."
+    ],
+    "synonyms": [
+      "operating funds",
+      "day-to-day finance",
+      "liquid funds"
+    ]
+  },
+  {
+    "id": "write-down",
+    "word": "write-down",
+    "pos": "noun",
+    "category": "business",
+    "definition": "a reduction in the recorded value of an asset",
+    "examples": [
+      "The bank announced a £2 billion {write-down} on its portfolio of property loans.",
+      "A {write-down} of inventory cut profits after unsold goods lost value."
+    ],
+    "synonyms": [
+      "devaluation",
+      "impairment",
+      "markdown"
+    ]
+  },
+  {
+    "id": "write-off",
+    "word": "write-off",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the removal of an asset or debt from the accounts as having no value",
+    "examples": [
+      "The lender took a £50 million {write-off} on loans that borrowers could not repay.",
+      "Insurers treated the damaged car as a {write-off} because repairs cost more than its value."
+    ],
+    "synonyms": [
+      "cancellation",
+      "loss",
+      "bad debt"
+    ]
+  },
+  {
+    "id": "yield",
+    "word": "yield",
+    "pos": "noun",
+    "category": "business",
+    "definition": "the income from an investment, expressed as a percentage of its price",
+    "examples": [
+      "The bond offers a {yield} of four per cent a year on its current market price.",
+      "Falling prices pushed the {yield} on government gilts sharply higher."
+    ],
+    "synonyms": [
+      "return",
+      "income",
+      "interest rate"
+    ]
+  },
+  {
+    "id": "zero-sum",
+    "word": "zero-sum",
+    "pos": "adjective",
+    "category": "business",
+    "definition": "where one party's gain is exactly matched by another's loss",
+    "examples": [
+      "Trade is not a {zero-sum} game, because both countries can benefit from an exchange.",
+      "He saw negotiations as {zero-sum}, so every concession by one side was a victory for the other."
+    ],
+    "synonyms": [
+      "win-lose",
+      "competitive",
+      "fixed-gain"
+    ]
+  }
+]

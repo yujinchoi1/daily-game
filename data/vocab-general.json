@@ -1,0 +1,3295 @@
+[
+  {
+    "id": "abstruse",
+    "word": "abstruse",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "difficult to understand because deeply complex or obscure",
+    "examples": [
+      "The lecture drifted into {abstruse} mathematics that left most of the audience quietly lost.",
+      "Her thesis was so {abstruse} that even her supervisor admitted skimming the middle chapters."
+    ],
+    "synonyms": [
+      "obscure",
+      "complex",
+      "opaque"
+    ]
+  },
+  {
+    "id": "acerbic",
+    "word": "acerbic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "sharp and harsh in tone, especially in witty criticism",
+    "examples": [
+      "The critic's {acerbic} review dismissed the play as a tedious evening of borrowed ideas.",
+      "He answered every question with an {acerbic} wit that made the junior staff nervous."
+    ],
+    "synonyms": [
+      "caustic",
+      "biting",
+      "cutting",
+      "sharp"
+    ]
+  },
+  {
+    "id": "acrimonious",
+    "word": "acrimonious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "bitter and angry, especially in a dispute",
+    "examples": [
+      "After an {acrimonious} divorce, the couple communicated only through their solicitors.",
+      "The meeting ended in {acrimonious} shouting over who would pay for the repairs."
+    ],
+    "synonyms": [
+      "bitter",
+      "hostile",
+      "rancorous",
+      "spiteful"
+    ]
+  },
+  {
+    "id": "alacrity",
+    "word": "alacrity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "brisk, cheerful readiness to do something",
+    "examples": [
+      "She accepted the invitation with {alacrity}, already reaching for her coat.",
+      "The staff responded with {alacrity} when the manager asked for volunteers to stay late."
+    ],
+    "synonyms": [
+      "eagerness",
+      "promptness",
+      "readiness",
+      "zeal"
+    ]
+  },
+  {
+    "id": "anodyne",
+    "word": "anodyne",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "deliberately inoffensive and bland, unlikely to provoke anyone",
+    "examples": [
+      "The minister gave an {anodyne} statement that committed the government to nothing at all.",
+      "Wary of complaints, the station played only {anodyne} background music all day."
+    ],
+    "synonyms": [
+      "bland",
+      "inoffensive",
+      "innocuous",
+      "harmless"
+    ]
+  },
+  {
+    "id": "antipathy",
+    "word": "antipathy",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a deep-seated dislike or hostility towards someone or something",
+    "examples": [
+      "His {antipathy} towards authority dated back to a strict and unhappy boarding school.",
+      "Years of shared hardship had replaced their early {antipathy} with a grudging respect."
+    ],
+    "synonyms": [
+      "hostility",
+      "aversion",
+      "animosity",
+      "dislike"
+    ]
+  },
+  {
+    "id": "apocryphal",
+    "word": "apocryphal",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "of doubtful authenticity, though widely repeated as true",
+    "examples": [
+      "The story that he wrote the whole novel in a weekend is probably {apocryphal}.",
+      "Many {apocryphal} anecdotes about the founder still circulate around the company's head office."
+    ],
+    "synonyms": [
+      "dubious",
+      "unverified",
+      "spurious",
+      "fictitious"
+    ]
+  },
+  {
+    "id": "approbation",
+    "word": "approbation",
+    "pos": "noun",
+    "category": "general",
+    "definition": "warm praise or official consent",
+    "examples": [
+      "The proposal won the {approbation} of the committee after only brief discussion.",
+      "She longed for her father's {approbation}, but he rarely offered more than a nod."
+    ],
+    "synonyms": [
+      "approval",
+      "praise",
+      "acclaim",
+      "endorsement"
+    ]
+  },
+  {
+    "id": "arcane",
+    "word": "arcane",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "understood by few because secret or highly specialised",
+    "examples": [
+      "The tax code is full of {arcane} rules that only specialist accountants fully grasp.",
+      "He spent his retirement studying the {arcane} rituals of medieval craft guilds."
+    ],
+    "synonyms": [
+      "mysterious",
+      "obscure",
+      "secret",
+      "cryptic"
+    ]
+  },
+  {
+    "id": "assiduous",
+    "word": "assiduous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "showing constant, careful and diligent effort",
+    "examples": [
+      "Thanks to her {assiduous} research, the biography contained almost no factual errors.",
+      "He was an {assiduous} gardener, weeding the borders every morning before breakfast."
+    ],
+    "synonyms": [
+      "diligent",
+      "persistent",
+      "painstaking",
+      "industrious"
+    ]
+  },
+  {
+    "id": "attenuate",
+    "word": "attenuate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to reduce the force, strength or effect of",
+    "examples": [
+      "Thick curtains {attenuate} the traffic noise enough for us to sleep soundly.",
+      "Over time, the drug's side effects were {attenuated} by lowering the dose."
+    ],
+    "synonyms": [
+      "weaken",
+      "reduce",
+      "dilute",
+      "lessen"
+    ]
+  },
+  {
+    "id": "avarice",
+    "word": "avarice",
+    "pos": "noun",
+    "category": "general",
+    "definition": "extreme greed for wealth",
+    "examples": [
+      "The miser's {avarice} meant he wore the same coat for thirty winters.",
+      "Critics saw the executives' bonus payments as proof of corporate {avarice}."
+    ],
+    "synonyms": [
+      "greed",
+      "rapacity",
+      "miserliness",
+      "covetousness"
+    ]
+  },
+  {
+    "id": "axiomatic",
+    "word": "axiomatic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "so obviously true that it needs no proof",
+    "examples": [
+      "It is {axiomatic} among teachers that children learn best when they feel safe.",
+      "Her argument rested on an {axiomatic} belief in the value of free speech."
+    ],
+    "synonyms": [
+      "self-evident",
+      "undeniable",
+      "indisputable",
+      "obvious"
+    ]
+  },
+  {
+    "id": "bellicose",
+    "word": "bellicose",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "eager to fight or quarrel; aggressively hostile",
+    "examples": [
+      "The general's {bellicose} speech alarmed neighbouring countries and worried his own advisers.",
+      "After two drinks he turned {bellicose}, picking arguments with anyone who looked at him."
+    ],
+    "synonyms": [
+      "belligerent",
+      "combative",
+      "warlike",
+      "pugnacious"
+    ]
+  },
+  {
+    "id": "blandishment",
+    "word": "blandishment",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a flattering remark or gesture used to coax someone",
+    "examples": [
+      "Neither threats nor {blandishments} could persuade the old farmer to sell his land.",
+      "The salesman's {blandishments} soon gave way to open pressure when she hesitated."
+    ],
+    "synonyms": [
+      "flattery",
+      "coaxing",
+      "sweet talk",
+      "cajolery"
+    ]
+  },
+  {
+    "id": "bombastic",
+    "word": "bombastic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "using inflated, pompous language that lacks real substance",
+    "examples": [
+      "The candidate's {bombastic} speech promised miracles but offered no actual policies.",
+      "He wrote in a {bombastic} style, stuffing every sentence with grand and empty phrases."
+    ],
+    "synonyms": [
+      "pompous",
+      "grandiose",
+      "inflated",
+      "turgid"
+    ]
+  },
+  {
+    "id": "bucolic",
+    "word": "bucolic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "pleasantly rural and typical of country life",
+    "examples": [
+      "They swapped the city for a {bucolic} cottage surrounded by meadows and grazing sheep.",
+      "The painting shows a {bucolic} scene of shepherds resting beside a quiet stream."
+    ],
+    "synonyms": [
+      "rustic",
+      "pastoral",
+      "rural",
+      "idyllic"
+    ]
+  },
+  {
+    "id": "burgeon",
+    "word": "burgeon",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to grow or increase rapidly",
+    "examples": [
+      "Independent coffee shops began to {burgeon} across the district once rents fell.",
+      "The town's population {burgeoned} after the new railway line opened."
+    ],
+    "synonyms": [
+      "flourish",
+      "boom",
+      "expand",
+      "thrive"
+    ]
+  },
+  {
+    "id": "cajole",
+    "word": "cajole",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to persuade someone gradually using flattery or gentle insistence",
+    "examples": [
+      "She managed to {cajole} her brother into driving her to the airport at dawn.",
+      "Rather than giving orders, the new manager preferred to {cajole} her team gently."
+    ],
+    "synonyms": [
+      "coax",
+      "persuade",
+      "wheedle",
+      "sweet-talk"
+    ]
+  },
+  {
+    "id": "callow",
+    "word": "callow",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "inexperienced and immature, typically of a young person",
+    "examples": [
+      "The {callow} recruit had never faced a real emergency before that night.",
+      "Looking back, she cringed at her {callow} confidence as a first-year student."
+    ],
+    "synonyms": [
+      "green",
+      "naive",
+      "immature",
+      "inexperienced"
+    ]
+  },
+  {
+    "id": "capricious",
+    "word": "capricious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "given to sudden, unpredictable changes of mood or behaviour",
+    "examples": [
+      "The {capricious} weather ruined our picnic plans three weekends in a row.",
+      "Employees dreaded their {capricious} boss, who praised their work one day and mocked it the next."
+    ],
+    "synonyms": [
+      "fickle",
+      "unpredictable",
+      "erratic",
+      "whimsical"
+    ]
+  },
+  {
+    "id": "castigate",
+    "word": "castigate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to criticise someone severely",
+    "examples": [
+      "The newspaper {castigated} the minister for ignoring warnings from his own officials.",
+      "Her coach would {castigate} the team publicly after every careless defeat."
+    ],
+    "synonyms": [
+      "rebuke",
+      "reprimand",
+      "berate",
+      "censure"
+    ]
+  },
+  {
+    "id": "chicanery",
+    "word": "chicanery",
+    "pos": "noun",
+    "category": "general",
+    "definition": "clever trickery used to deceive, especially in legal or political matters",
+    "examples": [
+      "The firm escaped its debts through legal {chicanery} that outraged its former customers.",
+      "Voters grew tired of the {chicanery} that surrounded every redrawing of the district boundaries."
+    ],
+    "synonyms": [
+      "trickery",
+      "deception",
+      "skulduggery",
+      "subterfuge"
+    ]
+  },
+  {
+    "id": "churlish",
+    "word": "churlish",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "rude in a mean-spirited, ill-mannered way",
+    "examples": [
+      "It would be {churlish} not to thank them after all the help they gave.",
+      "His {churlish} refusal to shake hands embarrassed everyone at the table."
+    ],
+    "synonyms": [
+      "rude",
+      "boorish",
+      "surly",
+      "uncivil"
+    ]
+  },
+  {
+    "id": "circumlocution",
+    "word": "circumlocution",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a roundabout way of speaking that avoids saying things plainly",
+    "examples": [
+      "After much {circumlocution}, the spokesman admitted that the product would be delayed.",
+      "Her letter was a masterpiece of {circumlocution}, never once mentioning the actual problem."
+    ],
+    "synonyms": [
+      "evasiveness",
+      "waffle",
+      "verbosity",
+      "indirectness"
+    ]
+  },
+  {
+    "id": "circumspect",
+    "word": "circumspect",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "cautious and careful to consider risks before acting",
+    "examples": [
+      "Burned by earlier losses, investors were {circumspect} about backing another start-up.",
+      "She was {circumspect} in her emails, aware that they might later be read aloud in court."
+    ],
+    "synonyms": [
+      "cautious",
+      "wary",
+      "prudent",
+      "guarded"
+    ]
+  },
+  {
+    "id": "cogent",
+    "word": "cogent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "clear, logical and convincing",
+    "examples": [
+      "Her {cogent} argument persuaded even the most sceptical members of the panel.",
+      "The report makes a {cogent} case for investing in rail rather than roads."
+    ],
+    "synonyms": [
+      "convincing",
+      "compelling",
+      "persuasive",
+      "forceful"
+    ]
+  },
+  {
+    "id": "compunction",
+    "word": "compunction",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a feeling of guilt or unease about doing something wrong",
+    "examples": [
+      "He sold the fake paintings without the slightest {compunction}.",
+      "She felt no {compunction} about leaving the noisy party early."
+    ],
+    "synonyms": [
+      "remorse",
+      "scruple",
+      "guilt",
+      "qualm"
+    ]
+  },
+  {
+    "id": "conflate",
+    "word": "conflate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to merge two distinct things, wrongly treating them as one",
+    "examples": [
+      "Many people {conflate} being busy with being productive, though the two often differ.",
+      "The article {conflates} correlation and causation, drawing conclusions the data cannot support."
+    ],
+    "synonyms": [
+      "confuse",
+      "blend",
+      "combine",
+      "fuse"
+    ]
+  },
+  {
+    "id": "convivial",
+    "word": "convivial",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "friendly, lively and enjoyable in atmosphere",
+    "examples": [
+      "The pub's {convivial} atmosphere made strangers feel like old friends within minutes.",
+      "He was a {convivial} host, always refilling glasses and telling stories."
+    ],
+    "synonyms": [
+      "sociable",
+      "jovial",
+      "genial",
+      "cheerful"
+    ]
+  },
+  {
+    "id": "craven",
+    "word": "craven",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "contemptibly lacking in courage",
+    "examples": [
+      "Critics called the senator's silence a {craven} surrender to powerful donors.",
+      "The {craven} guard abandoned his post at the first sign of trouble."
+    ],
+    "synonyms": [
+      "cowardly",
+      "spineless",
+      "timid",
+      "fearful"
+    ]
+  },
+  {
+    "id": "credulous",
+    "word": "credulous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "too ready to believe things on little evidence",
+    "examples": [
+      "{Credulous} readers shared the hoax thousands of times before anyone checked the source.",
+      "The fraudster targeted {credulous} pensioners who trusted anyone offering a quick profit."
+    ],
+    "synonyms": [
+      "gullible",
+      "naive",
+      "trusting",
+      "unsuspecting"
+    ]
+  },
+  {
+    "id": "cupidity",
+    "word": "cupidity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "strong greed for money or possessions",
+    "examples": [
+      "The heirs' {cupidity} was obvious as they argued over the silver before the funeral.",
+      "Investors were driven by sheer {cupidity}, ignoring every warning that the scheme was a fraud."
+    ],
+    "synonyms": [
+      "greed",
+      "avarice",
+      "acquisitiveness"
+    ]
+  },
+  {
+    "id": "dearth",
+    "word": "dearth",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a scarcity or inadequate supply of something",
+    "examples": [
+      "A {dearth} of affordable housing is forcing young families to leave the city.",
+      "The book's real weakness is a {dearth} of new ideas, despite its confident tone."
+    ],
+    "synonyms": [
+      "shortage",
+      "scarcity",
+      "lack",
+      "paucity"
+    ]
+  },
+  {
+    "id": "decorous",
+    "word": "decorous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "polite, proper and in good taste",
+    "examples": [
+      "The guests remained {decorous} throughout dinner, despite strong disagreements around the table.",
+      "She wore a {decorous} grey suit and kept her voice low during the ceremony."
+    ],
+    "synonyms": [
+      "proper",
+      "seemly",
+      "polite",
+      "dignified"
+    ]
+  },
+  {
+    "id": "deleterious",
+    "word": "deleterious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "causing harm, especially gradually, to health or wellbeing",
+    "examples": [
+      "Long-term lack of sleep has a {deleterious} effect on memory and mood.",
+      "The chemicals proved {deleterious} to the river's fish, killing thousands within a week."
+    ],
+    "synonyms": [
+      "harmful",
+      "damaging",
+      "injurious",
+      "detrimental"
+    ]
+  },
+  {
+    "id": "demur",
+    "word": "demur",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to raise doubts or politely object to something",
+    "examples": [
+      "Asked to chair the committee again, he {demurred}, citing his heavy workload.",
+      "Most of us wanted to leave early, but Tom {demurred} and insisted we stay."
+    ],
+    "synonyms": [
+      "object",
+      "protest",
+      "balk",
+      "hesitate"
+    ]
+  },
+  {
+    "id": "denigrate",
+    "word": "denigrate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to unfairly belittle someone's character or achievements",
+    "examples": [
+      "Rivals tried to {denigrate} her success by claiming it was merely luck.",
+      "It is easy to {denigrate} popular fiction without ever having read any."
+    ],
+    "synonyms": [
+      "belittle",
+      "disparage",
+      "run down",
+      "slander"
+    ]
+  },
+  {
+    "id": "desultory",
+    "word": "desultory",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "lacking purpose or enthusiasm; random and half-hearted",
+    "examples": [
+      "They made {desultory} conversation while waiting for the late train to arrive.",
+      "After lunch he gave a {desultory} glance at the report and went home."
+    ],
+    "synonyms": [
+      "aimless",
+      "half-hearted",
+      "perfunctory",
+      "listless"
+    ]
+  },
+  {
+    "id": "diatribe",
+    "word": "diatribe",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a long, bitter verbal attack on someone or something",
+    "examples": [
+      "The coach launched into a {diatribe} about lazy players and wasted talent.",
+      "Her blog post was less a review than a {diatribe} against the whole industry."
+    ],
+    "synonyms": [
+      "tirade",
+      "rant",
+      "outburst",
+      "broadside"
+    ]
+  },
+  {
+    "id": "didactic",
+    "word": "didactic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "intended to teach, often in an overly preachy way",
+    "examples": [
+      "The film was so {didactic} that it felt like a lecture rather than a story.",
+      "He disliked {didactic} poetry, preferring verse that left the reader to draw conclusions."
+    ],
+    "synonyms": [
+      "instructive",
+      "preachy",
+      "moralising",
+      "educational"
+    ]
+  },
+  {
+    "id": "diffident",
+    "word": "diffident",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "modest and shy because lacking self-confidence",
+    "examples": [
+      "Though brilliant, he was {diffident} and rarely offered his opinions in meetings.",
+      "She gave a {diffident} smile and asked, very quietly, whether she might sit down."
+    ],
+    "synonyms": [
+      "shy",
+      "timid",
+      "bashful",
+      "hesitant"
+    ]
+  },
+  {
+    "id": "dilatory",
+    "word": "dilatory",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "slow to act; tending to delay",
+    "examples": [
+      "The council was {dilatory} in repairing the bridge, despite repeated warnings from residents.",
+      "His {dilatory} habits meant that every deadline arrived as a small crisis."
+    ],
+    "synonyms": [
+      "slow",
+      "tardy",
+      "sluggish",
+      "procrastinating"
+    ]
+  },
+  {
+    "id": "disabuse",
+    "word": "disabuse",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to free someone from a mistaken belief",
+    "examples": [
+      "A single visit was enough to {disabuse} him of his romantic notions about farming.",
+      "I hate to {disabuse} you, but the shop closed down years ago."
+    ],
+    "synonyms": [
+      "enlighten",
+      "correct",
+      "set straight"
+    ]
+  },
+  {
+    "id": "disingenuous",
+    "word": "disingenuous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "not candid, pretending to know less than one does",
+    "examples": [
+      "It was {disingenuous} of him to claim surprise when he had written the memo.",
+      "The company's {disingenuous} apology blamed customers for misunderstanding its own confusing terms."
+    ],
+    "synonyms": [
+      "insincere",
+      "two-faced",
+      "evasive",
+      "artful"
+    ]
+  },
+  {
+    "id": "dissemble",
+    "word": "dissemble",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to conceal one's real motives or feelings behind a false front",
+    "examples": [
+      "Under questioning, the witness began to {dissemble}, offering vague answers to simple questions.",
+      "She could not {dissemble} her disappointment, and her face gave her away at once."
+    ],
+    "synonyms": [
+      "feign",
+      "pretend",
+      "mask",
+      "disguise"
+    ]
+  },
+  {
+    "id": "duplicity",
+    "word": "duplicity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "deliberate deceitfulness, saying one thing while doing another",
+    "examples": [
+      "His {duplicity} came to light when colleagues compared what he had told each of them.",
+      "She could not forgive the {duplicity} of a friend who had smiled while betraying her."
+    ],
+    "synonyms": [
+      "deceit",
+      "double-dealing",
+      "treachery",
+      "dishonesty"
+    ]
+  },
+  {
+    "id": "ebullient",
+    "word": "ebullient",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "overflowing with cheerful energy and enthusiasm",
+    "examples": [
+      "The {ebullient} coach hugged every player as the final whistle blew.",
+      "Despite the rain, she remained {ebullient}, humming loudly as she carried the boxes inside."
+    ],
+    "synonyms": [
+      "exuberant",
+      "buoyant",
+      "effervescent",
+      "lively"
+    ]
+  },
+  {
+    "id": "efficacious",
+    "word": "efficacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "successful in producing the intended result",
+    "examples": [
+      "Doctors found the new treatment {efficacious} against even the most stubborn infections.",
+      "Simple handwashing remains one of the most {efficacious} ways to stop illness spreading."
+    ],
+    "synonyms": [
+      "effective",
+      "potent",
+      "successful",
+      "productive"
+    ]
+  },
+  {
+    "id": "effrontery",
+    "word": "effrontery",
+    "pos": "noun",
+    "category": "general",
+    "definition": "shameless boldness or insolence",
+    "examples": [
+      "She had the {effrontery} to ask for a refund after eating the entire meal.",
+      "The {effrontery} of the demand, coming from someone who owed us money, took our breath away."
+    ],
+    "synonyms": [
+      "audacity",
+      "nerve",
+      "cheek",
+      "impudence"
+    ]
+  },
+  {
+    "id": "egregious",
+    "word": "egregious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "outstandingly bad in a shocking way",
+    "examples": [
+      "The inquiry uncovered {egregious} errors in the way patients' records were handled.",
+      "It was an {egregious} abuse of power, and the public demanded his resignation."
+    ],
+    "synonyms": [
+      "flagrant",
+      "glaring",
+      "shocking",
+      "outrageous"
+    ]
+  },
+  {
+    "id": "enervate",
+    "word": "enervate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to drain of energy or strength",
+    "examples": [
+      "Days of humid heat can {enervate} even the fittest athletes.",
+      "Endless meetings and little sleep had {enervated} the whole team by Friday."
+    ],
+    "synonyms": [
+      "exhaust",
+      "weaken",
+      "drain",
+      "sap"
+    ]
+  },
+  {
+    "id": "ephemeral",
+    "word": "ephemeral",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "lasting only a very short time",
+    "examples": [
+      "Fame on social media is often {ephemeral}, fading almost as quickly as it arrives.",
+      "The {ephemeral} beauty of the cherry blossom draws crowds each spring for just a week."
+    ],
+    "synonyms": [
+      "fleeting",
+      "short-lived",
+      "transient",
+      "momentary"
+    ]
+  },
+  {
+    "id": "equanimity",
+    "word": "equanimity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "calm composure, especially under stress",
+    "examples": [
+      "She received the bad news with remarkable {equanimity}, thanking the doctor and leaving quietly.",
+      "Years of sailing had given him an {equanimity} that no storm could shake."
+    ],
+    "synonyms": [
+      "composure",
+      "calmness",
+      "poise",
+      "serenity"
+    ]
+  },
+  {
+    "id": "equivocate",
+    "word": "equivocate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to speak ambiguously in order to avoid committing oneself",
+    "examples": [
+      "Pressed on tax rises, the minister continued to {equivocate} rather than give a straight answer.",
+      "Stop trying to {equivocate} and tell me plainly whether you broke the window."
+    ],
+    "synonyms": [
+      "hedge",
+      "prevaricate",
+      "waffle",
+      "dodge"
+    ]
+  },
+  {
+    "id": "erudite",
+    "word": "erudite",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "having or showing great learning",
+    "examples": [
+      "The {erudite} professor quoted Latin poetry as casually as others quote football scores.",
+      "Her {erudite} essays drew on history, philosophy and several languages."
+    ],
+    "synonyms": [
+      "learned",
+      "scholarly",
+      "knowledgeable",
+      "well-read"
+    ]
+  },
+  {
+    "id": "eschew",
+    "word": "eschew",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to deliberately avoid or abstain from",
+    "examples": [
+      "He {eschews} alcohol and caffeine, preferring herbal tea even at the pub.",
+      "The architect {eschewed} decoration, building clean, plain houses of glass and concrete."
+    ],
+    "synonyms": [
+      "avoid",
+      "shun",
+      "forgo",
+      "abstain from"
+    ]
+  },
+  {
+    "id": "esoteric",
+    "word": "esoteric",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "intended for or understood by only a small, specialised group",
+    "examples": [
+      "The journal publishes {esoteric} debates that only a handful of scholars follow.",
+      "He collected {esoteric} records that even most jazz fans had never heard of."
+    ],
+    "synonyms": [
+      "obscure",
+      "specialised",
+      "niche",
+      "abstruse"
+    ]
+  },
+  {
+    "id": "excoriate",
+    "word": "excoriate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to criticise someone or something fiercely",
+    "examples": [
+      "The judge {excoriated} the company for ignoring safety warnings that cost three lives.",
+      "Reviewers {excoriated} the film, calling it lazy, dull and offensively dishonest."
+    ],
+    "synonyms": [
+      "denounce",
+      "condemn",
+      "slate",
+      "lambast"
+    ]
+  },
+  {
+    "id": "exculpate",
+    "word": "exculpate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to show or declare that someone is not guilty",
+    "examples": [
+      "New DNA evidence helped to {exculpate} the man who had spent years in prison.",
+      "The report {exculpated} the pilot, blaming faulty equipment for the crash."
+    ],
+    "synonyms": [
+      "exonerate",
+      "absolve",
+      "acquit",
+      "clear"
+    ]
+  },
+  {
+    "id": "exigent",
+    "word": "exigent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "urgently demanding immediate action or attention",
+    "examples": [
+      "The {exigent} needs of flood victims left no time for lengthy debate.",
+      "Under {exigent} circumstances, police may enter a property without a warrant."
+    ],
+    "synonyms": [
+      "urgent",
+      "pressing",
+      "critical",
+      "demanding"
+    ]
+  },
+  {
+    "id": "extol",
+    "word": "extol",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to praise enthusiastically",
+    "examples": [
+      "Reviewers {extolled} the novel as the finest debut of the decade.",
+      "He never tires of {extolling} the virtues of cold-water swimming."
+    ],
+    "synonyms": [
+      "praise",
+      "laud",
+      "acclaim",
+      "celebrate"
+    ]
+  },
+  {
+    "id": "facetious",
+    "word": "facetious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "treating serious matters with inappropriate humour",
+    "examples": [
+      "Stop being {facetious}; this is a serious question about your future.",
+      "Her {facetious} remark about the fire drill earned her a stern look from the head."
+    ],
+    "synonyms": [
+      "flippant",
+      "glib",
+      "jokey",
+      "frivolous"
+    ]
+  },
+  {
+    "id": "fastidious",
+    "word": "fastidious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "very attentive to detail and hard to please",
+    "examples": [
+      "He was {fastidious} about his appearance, ironing even his casual shirts.",
+      "The {fastidious} editor checked every date and footnote twice before printing."
+    ],
+    "synonyms": [
+      "meticulous",
+      "fussy",
+      "particular",
+      "finicky"
+    ]
+  },
+  {
+    "id": "fatuous",
+    "word": "fatuous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "silly and pointless, showing a lack of thought",
+    "examples": [
+      "The interviewer's {fatuous} questions wasted most of the minister's limited time.",
+      "He gave a {fatuous} grin and said nothing of any use."
+    ],
+    "synonyms": [
+      "foolish",
+      "inane",
+      "silly",
+      "vacuous"
+    ]
+  },
+  {
+    "id": "feckless",
+    "word": "feckless",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "irresponsible and ineffectual, lacking initiative",
+    "examples": [
+      "Her {feckless} brother borrowed money again and forgot to pay it back.",
+      "The charity blamed a {feckless} administrator for losing the grant application."
+    ],
+    "synonyms": [
+      "irresponsible",
+      "useless",
+      "hopeless",
+      "shiftless"
+    ]
+  },
+  {
+    "id": "fecund",
+    "word": "fecund",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "producing abundant growth, offspring or ideas",
+    "examples": [
+      "The river valley's {fecund} soil yields three harvests a year.",
+      "Her {fecund} imagination produced a new story idea almost every morning."
+    ],
+    "synonyms": [
+      "fertile",
+      "productive",
+      "fruitful",
+      "prolific"
+    ]
+  },
+  {
+    "id": "florid",
+    "word": "florid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "excessively ornate; or having a flushed, reddish complexion",
+    "examples": [
+      "His {florid} prose, thick with adjectives, exhausted readers by page two.",
+      "The colonel's {florid} face grew redder as the argument continued."
+    ],
+    "synonyms": [
+      "ornate",
+      "flowery",
+      "ruddy",
+      "elaborate"
+    ]
+  },
+  {
+    "id": "fractious",
+    "word": "fractious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "irritable and quarrelsome; difficult to control",
+    "examples": [
+      "The {fractious} toddlers grew more restless as the long flight dragged on.",
+      "Coalition partners grew {fractious} as the election drew closer."
+    ],
+    "synonyms": [
+      "unruly",
+      "tetchy",
+      "quarrelsome",
+      "irritable"
+    ]
+  },
+  {
+    "id": "garrulous",
+    "word": "garrulous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "excessively talkative, especially about trivial matters",
+    "examples": [
+      "My {garrulous} neighbour can turn a quick hello into an hour's conversation.",
+      "The {garrulous} taxi driver told us his life story before we reached the station."
+    ],
+    "synonyms": [
+      "talkative",
+      "chatty",
+      "voluble",
+      "wordy"
+    ]
+  },
+  {
+    "id": "germane",
+    "word": "germane",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "relevant to the subject being discussed",
+    "examples": [
+      "Her question was entirely {germane}, and the speaker thanked her for raising it.",
+      "Please keep your comments {germane} to today's agenda so we can finish on time."
+    ],
+    "synonyms": [
+      "relevant",
+      "pertinent",
+      "apposite",
+      "applicable"
+    ]
+  },
+  {
+    "id": "grandiloquent",
+    "word": "grandiloquent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "using pompous, lofty language to impress",
+    "examples": [
+      "The mayor's {grandiloquent} speech about a new car park lasted nearly an hour.",
+      "He signed off his letters with {grandiloquent} flourishes that amused his friends."
+    ],
+    "synonyms": [
+      "pompous",
+      "high-flown",
+      "pretentious",
+      "bombastic"
+    ]
+  },
+  {
+    "id": "hackneyed",
+    "word": "hackneyed",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "made dull and unoriginal by overuse",
+    "examples": [
+      "The film is full of {hackneyed} plot twists that anyone could predict.",
+      "He ended his speech with the {hackneyed} line about everyone being one big family."
+    ],
+    "synonyms": [
+      "trite",
+      "stale",
+      "banal",
+      "overused"
+    ]
+  },
+  {
+    "id": "harangue",
+    "word": "harangue",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to lecture someone aggressively and at length",
+    "examples": [
+      "The commuter began to {harangue} the ticket clerk about delays and rising fares.",
+      "Parents {harangued} the council for hours over the school's planned closure."
+    ],
+    "synonyms": [
+      "lecture",
+      "berate",
+      "hector",
+      "rant at"
+    ]
+  },
+  {
+    "id": "hegemony",
+    "word": "hegemony",
+    "pos": "noun",
+    "category": "general",
+    "definition": "dominance or leadership of one state or group over others",
+    "examples": [
+      "Historians describe the century as one of British naval {hegemony}.",
+      "Tech giants now hold a {hegemony} over online advertising that regulators struggle to challenge."
+    ],
+    "synonyms": [
+      "dominance",
+      "supremacy",
+      "ascendancy",
+      "control"
+    ]
+  },
+  {
+    "id": "iconoclast",
+    "word": "iconoclast",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a person who attacks cherished beliefs or traditions",
+    "examples": [
+      "A natural {iconoclast}, she delighted in questioning everything her profession took for granted.",
+      "The young architect was an {iconoclast} who scorned every rule of classical design."
+    ],
+    "synonyms": [
+      "rebel",
+      "maverick",
+      "nonconformist",
+      "radical"
+    ]
+  },
+  {
+    "id": "ignominious",
+    "word": "ignominious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "causing public shame or humiliation",
+    "examples": [
+      "The team suffered an {ignominious} defeat, losing by fifty points to amateurs.",
+      "He made an {ignominious} exit, escorted from the building by security guards."
+    ],
+    "synonyms": [
+      "humiliating",
+      "shameful",
+      "disgraceful",
+      "undignified"
+    ]
+  },
+  {
+    "id": "impecunious",
+    "word": "impecunious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "having very little or no money",
+    "examples": [
+      "As an {impecunious} student, he survived on pasta and borrowed textbooks.",
+      "The {impecunious} young poet relied on friends to pay for his dinners."
+    ],
+    "synonyms": [
+      "penniless",
+      "poor",
+      "broke",
+      "destitute"
+    ]
+  },
+  {
+    "id": "imperious",
+    "word": "imperious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "arrogantly domineering and commanding",
+    "examples": [
+      "She dismissed the waiter with an {imperious} wave of her hand.",
+      "The director's {imperious} manner left little room for anyone else's opinion."
+    ],
+    "synonyms": [
+      "domineering",
+      "overbearing",
+      "haughty",
+      "commanding"
+    ]
+  },
+  {
+    "id": "impetuous",
+    "word": "impetuous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "acting hastily without thinking",
+    "examples": [
+      "In an {impetuous} moment, he quit his job and booked a one-way ticket.",
+      "Her {impetuous} decision to buy the house unseen later cost her dearly."
+    ],
+    "synonyms": [
+      "rash",
+      "impulsive",
+      "hasty",
+      "reckless"
+    ]
+  },
+  {
+    "id": "implacable",
+    "word": "implacable",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "impossible to calm, placate or stop; relentless",
+    "examples": [
+      "He remained an {implacable} enemy of the regime until the day he died.",
+      "Facing {implacable} opposition from residents, the developers abandoned their plan."
+    ],
+    "synonyms": [
+      "relentless",
+      "unforgiving",
+      "merciless",
+      "unyielding"
+    ]
+  },
+  {
+    "id": "impugn",
+    "word": "impugn",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to challenge the truth or honesty of a statement or person",
+    "examples": [
+      "Lawyers tried to {impugn} the witness's credibility by pointing to his earlier lies.",
+      "I would never {impugn} your motives, but I do question your methods."
+    ],
+    "synonyms": [
+      "question",
+      "challenge",
+      "discredit",
+      "attack"
+    ]
+  },
+  {
+    "id": "inchoate",
+    "word": "inchoate",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "only just begun and not yet fully formed",
+    "examples": [
+      "She had an {inchoate} sense that something was wrong, though she could not say what.",
+      "The movement was still {inchoate}, with no leaders, no manifesto and no clear goals."
+    ],
+    "synonyms": [
+      "rudimentary",
+      "undeveloped",
+      "embryonic",
+      "formless"
+    ]
+  },
+  {
+    "id": "indefatigable",
+    "word": "indefatigable",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "persistent and untiring",
+    "examples": [
+      "The {indefatigable} campaigner knocked on thousands of doors in the final week.",
+      "Despite her age, she remained an {indefatigable} walker, covering twenty miles most weekends."
+    ],
+    "synonyms": [
+      "tireless",
+      "untiring",
+      "relentless",
+      "dogged"
+    ]
+  },
+  {
+    "id": "indolent",
+    "word": "indolent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "habitually idle and averse to effort",
+    "examples": [
+      "He spent the {indolent} summer afternoons dozing in a hammock.",
+      "The {indolent} clerk let the filing pile up for weeks."
+    ],
+    "synonyms": [
+      "lazy",
+      "idle",
+      "slothful",
+      "sluggish"
+    ]
+  },
+  {
+    "id": "ineffable",
+    "word": "ineffable",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "too great or delightful to be expressed in words",
+    "examples": [
+      "She felt an {ineffable} joy as she stood at the summit at dawn.",
+      "The music had an {ineffable} quality that critics struggled to describe."
+    ],
+    "synonyms": [
+      "inexpressible",
+      "indescribable",
+      "unspeakable"
+    ]
+  },
+  {
+    "id": "ineluctable",
+    "word": "ineluctable",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "impossible to avoid or escape",
+    "examples": [
+      "Ageing is an {ineluctable} fact of life, whatever the cosmetics industry promises.",
+      "The {ineluctable} logic of the numbers forced the board to close the plant."
+    ],
+    "synonyms": [
+      "inescapable",
+      "unavoidable",
+      "inevitable"
+    ]
+  },
+  {
+    "id": "inimical",
+    "word": "inimical",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "tending to obstruct or harm; hostile",
+    "examples": [
+      "Strict secrecy is {inimical} to a free press and open government.",
+      "The harsh climate was {inimical} to farming, and the settlers soon moved on."
+    ],
+    "synonyms": [
+      "hostile",
+      "harmful",
+      "adverse",
+      "antagonistic"
+    ]
+  },
+  {
+    "id": "insipid",
+    "word": "insipid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "lacking flavour, vigour or interest",
+    "examples": [
+      "The soup was thin and {insipid}, as though someone had forgotten the seasoning.",
+      "Critics found the film's romance {insipid} and its characters instantly forgettable."
+    ],
+    "synonyms": [
+      "bland",
+      "dull",
+      "flavourless",
+      "vapid"
+    ]
+  },
+  {
+    "id": "insouciant",
+    "word": "insouciant",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "casually carefree and unconcerned",
+    "examples": [
+      "He strolled into the exam with an {insouciant} air, whistling softly.",
+      "Her {insouciant} attitude to deadlines infuriated her more anxious colleagues."
+    ],
+    "synonyms": [
+      "nonchalant",
+      "carefree",
+      "unconcerned",
+      "blithe"
+    ]
+  },
+  {
+    "id": "intransigent",
+    "word": "intransigent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "stubbornly refusing to change one's position or compromise",
+    "examples": [
+      "Both sides remained {intransigent}, and the talks collapsed after only two days.",
+      "The {intransigent} landlord refused every offer, however generous."
+    ],
+    "synonyms": [
+      "uncompromising",
+      "obstinate",
+      "stubborn",
+      "inflexible"
+    ]
+  },
+  {
+    "id": "inure",
+    "word": "inure",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to accustom someone to something unpleasant",
+    "examples": [
+      "Years in the emergency ward had {inured} her to the sight of blood.",
+      "Repeated exposure to violent news can {inure} viewers to genuine suffering."
+    ],
+    "synonyms": [
+      "harden",
+      "accustom",
+      "toughen",
+      "desensitise"
+    ]
+  },
+  {
+    "id": "invective",
+    "word": "invective",
+    "pos": "noun",
+    "category": "general",
+    "definition": "harsh, abusive language",
+    "examples": [
+      "The referee faced a torrent of {invective} from the crowd after the decision.",
+      "His letter was full of {invective} but contained no actual argument."
+    ],
+    "synonyms": [
+      "abuse",
+      "vitriol",
+      "insults"
+    ]
+  },
+  {
+    "id": "irascible",
+    "word": "irascible",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "easily angered; quick-tempered",
+    "examples": [
+      "My {irascible} uncle shouts at the television whenever the news comes on.",
+      "The {irascible} old chef would hurl a pan across the kitchen at any mistake."
+    ],
+    "synonyms": [
+      "bad-tempered",
+      "irritable",
+      "testy",
+      "short-tempered"
+    ]
+  },
+  {
+    "id": "jejune",
+    "word": "jejune",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "naive, simplistic and lacking in substance",
+    "examples": [
+      "The senator's {jejune} proposals ignored every practical difficulty of the policy.",
+      "She dismissed his poems as {jejune} attempts at profundity by an overconfident teenager."
+    ],
+    "synonyms": [
+      "naive",
+      "simplistic",
+      "childish",
+      "immature"
+    ]
+  },
+  {
+    "id": "laconic",
+    "word": "laconic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "using very few words, often to the point of seeming rude",
+    "examples": [
+      "Asked how the interview had gone, she gave a {laconic} shrug and said, \"Fine.\"",
+      "His {laconic} emails rarely ran to more than a single line."
+    ],
+    "synonyms": [
+      "terse",
+      "brief",
+      "curt",
+      "concise"
+    ]
+  },
+  {
+    "id": "languid",
+    "word": "languid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "slow, relaxed and lacking energy, often gracefully",
+    "examples": [
+      "She gave a {languid} wave from the sun lounger and did not bother to stand.",
+      "The river moved at a {languid} pace through the sleepy village."
+    ],
+    "synonyms": [
+      "unhurried",
+      "listless",
+      "leisurely",
+      "lethargic"
+    ]
+  },
+  {
+    "id": "largesse",
+    "word": "largesse",
+    "pos": "noun",
+    "category": "general",
+    "definition": "generous giving of money or gifts, especially by someone powerful",
+    "examples": [
+      "The festival depends on the {largesse} of a few wealthy local patrons.",
+      "He distributed his {largesse} among the staff each Christmas, handing out envelopes of cash."
+    ],
+    "synonyms": [
+      "generosity",
+      "bounty",
+      "charity"
+    ]
+  },
+  {
+    "id": "lassitude",
+    "word": "lassitude",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a state of physical or mental weariness and lack of energy",
+    "examples": [
+      "A strange {lassitude} came over him after the illness, and he slept all day.",
+      "The long summer heat produced a general {lassitude} across the entire office."
+    ],
+    "synonyms": [
+      "weariness",
+      "lethargy",
+      "fatigue",
+      "listlessness"
+    ]
+  },
+  {
+    "id": "loquacious",
+    "word": "loquacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "tending to talk a great deal, often fluently",
+    "examples": [
+      "After a glass of wine, the usually quiet author became surprisingly {loquacious}.",
+      "The {loquacious} guide kept up a stream of anecdotes throughout the entire tour."
+    ],
+    "synonyms": [
+      "talkative",
+      "chatty",
+      "voluble",
+      "wordy"
+    ]
+  },
+  {
+    "id": "lugubrious",
+    "word": "lugubrious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "looking or sounding mournful in an exaggerated, gloomy way",
+    "examples": [
+      "The undertaker's {lugubrious} expression made even the cheerful guests lower their voices as they entered.",
+      "He delivered the quarterly figures in a {lugubrious} drone that left the whole room depressed."
+    ],
+    "synonyms": [
+      "mournful",
+      "gloomy",
+      "doleful"
+    ]
+  },
+  {
+    "id": "magnanimous",
+    "word": "magnanimous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "generously forgiving towards a rival or someone less powerful",
+    "examples": [
+      "After winning the final, she was {magnanimous} in victory and praised her opponent's courage.",
+      "It was {magnanimous} of him to share the credit with the colleague who had tried to undermine him."
+    ],
+    "synonyms": [
+      "generous",
+      "big-hearted",
+      "forgiving"
+    ]
+  },
+  {
+    "id": "malign",
+    "word": "malign",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to say unfairly harmful things about someone",
+    "examples": [
+      "The newspaper was accused of trying to {malign} the minister with unsubstantiated rumours about his finances.",
+      "Critics often {malign} the poet as a recluse, though friends remember him as sociable."
+    ],
+    "synonyms": [
+      "slander",
+      "smear",
+      "defame"
+    ]
+  },
+  {
+    "id": "maudlin",
+    "word": "maudlin",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "tearfully and self-pityingly sentimental, often because of drink",
+    "examples": [
+      "By midnight he had grown {maudlin}, weeping over the friends he had lost touch with.",
+      "The film's {maudlin} ending, all violins and tearful farewells, left most of the audience cold."
+    ],
+    "synonyms": [
+      "mawkish",
+      "tearful",
+      "sentimental"
+    ]
+  },
+  {
+    "id": "mendacious",
+    "word": "mendacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "habitually telling lies; untruthful",
+    "examples": [
+      "The inquiry concluded that the director's {mendacious} testimony had misled both the public and parliament.",
+      "She had learned to distrust the {mendacious} charm of salesmen who promised everything."
+    ],
+    "synonyms": [
+      "lying",
+      "dishonest",
+      "untruthful"
+    ]
+  },
+  {
+    "id": "mercurial",
+    "word": "mercurial",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "changing mood or mind quickly and unpredictably",
+    "examples": [
+      "Her {mercurial} temper meant that staff never knew whether she would greet them warmly or coldly.",
+      "The team's {mercurial} striker could score a hat-trick one week and vanish the next."
+    ],
+    "synonyms": [
+      "volatile",
+      "capricious",
+      "fickle"
+    ]
+  },
+  {
+    "id": "meretricious",
+    "word": "meretricious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "attractive in a showy way but actually cheap or worthless",
+    "examples": [
+      "The hotel's {meretricious} lobby, all gilt and fake marble, hid shabby rooms upstairs.",
+      "Critics dismissed the novel as a {meretricious} blend of borrowed ideas and empty glamour."
+    ],
+    "synonyms": [
+      "tawdry",
+      "gaudy",
+      "flashy"
+    ]
+  },
+  {
+    "id": "munificent",
+    "word": "munificent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "giving on a very generous and lavish scale",
+    "examples": [
+      "A {munificent} donor funded the new library wing and asked for no public recognition.",
+      "The prince was famed for his {munificent} gifts to artists and scholars across the kingdom."
+    ],
+    "synonyms": [
+      "lavish",
+      "bountiful",
+      "generous"
+    ]
+  },
+  {
+    "id": "nadir",
+    "word": "nadir",
+    "pos": "noun",
+    "category": "general",
+    "definition": "the lowest point of a situation or fortunes",
+    "examples": [
+      "The club's {nadir} came in 2009, when it lost every match and nearly went bankrupt.",
+      "Looking back, that bleak winter was the {nadir} of her career, after which things improved."
+    ],
+    "synonyms": [
+      "low point",
+      "rock bottom",
+      "depths"
+    ]
+  },
+  {
+    "id": "neophyte",
+    "word": "neophyte",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a person who is new to a subject or activity",
+    "examples": [
+      "As a {neophyte} in the world of finance, he asked questions that more seasoned colleagues avoided.",
+      "The climbing instructor was patient with each {neophyte} who nervously tied into the rope."
+    ],
+    "synonyms": [
+      "novice",
+      "beginner",
+      "newcomer"
+    ]
+  },
+  {
+    "id": "noisome",
+    "word": "noisome",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "having an extremely foul or offensive smell",
+    "examples": [
+      "A {noisome} stench rose from the blocked drains and drove the neighbours indoors.",
+      "They held their breath as they crossed the {noisome} marsh, where rotting weeds choked the water."
+    ],
+    "synonyms": [
+      "foul-smelling",
+      "stinking",
+      "fetid"
+    ]
+  },
+  {
+    "id": "nonplussed",
+    "word": "nonplussed",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "so surprised and confused that one does not know how to react",
+    "examples": [
+      "She stood {nonplussed} when the stranger greeted her by name and then asked to borrow money.",
+      "The lawyer was visibly {nonplussed} by the witness's sudden change of story."
+    ],
+    "synonyms": [
+      "bewildered",
+      "baffled",
+      "perplexed"
+    ]
+  },
+  {
+    "id": "obdurate",
+    "word": "obdurate",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "stubbornly refusing to change one's opinion or course of action",
+    "examples": [
+      "The union leader remained {obdurate} despite weeks of pleading from the management.",
+      "Her {obdurate} father would not attend the wedding, whatever anyone said."
+    ],
+    "synonyms": [
+      "stubborn",
+      "intransigent",
+      "unyielding"
+    ]
+  },
+  {
+    "id": "obfuscate",
+    "word": "obfuscate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to make something deliberately unclear or hard to understand",
+    "examples": [
+      "Politicians often {obfuscate} awkward questions with long answers that say very little.",
+      "The contract's small print seemed designed to {obfuscate} the true cost of the loan."
+    ],
+    "synonyms": [
+      "obscure",
+      "confuse",
+      "cloud"
+    ]
+  },
+  {
+    "id": "obsequious",
+    "word": "obsequious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "excessively eager to please or obey someone important",
+    "examples": [
+      "The {obsequious} waiter bowed repeatedly and laughed at every joke the wealthy diner made.",
+      "His {obsequious} manner towards the director contrasted sharply with how he treated juniors."
+    ],
+    "synonyms": [
+      "servile",
+      "fawning",
+      "grovelling"
+    ]
+  },
+  {
+    "id": "obstreperous",
+    "word": "obstreperous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "noisily and stubbornly difficult to control",
+    "examples": [
+      "The {obstreperous} crowd shouted down the speaker and refused to leave the hall.",
+      "A few {obstreperous} toddlers kept the nursery staff busy throughout the afternoon."
+    ],
+    "synonyms": [
+      "unruly",
+      "rowdy",
+      "boisterous"
+    ]
+  },
+  {
+    "id": "obtuse",
+    "word": "obtuse",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "slow to understand things that should be obvious",
+    "examples": [
+      "Are you being deliberately {obtuse}, or do you really not see what I am hinting at?",
+      "He was too {obtuse} to notice that the guests were desperate to leave."
+    ],
+    "synonyms": [
+      "dim",
+      "slow",
+      "thick"
+    ]
+  },
+  {
+    "id": "obviate",
+    "word": "obviate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to remove a difficulty or need so that action is unnecessary",
+    "examples": [
+      "Installing the new software should {obviate} the need for staff to enter data by hand.",
+      "A quick phone call would have {obviated} the long and costly misunderstanding."
+    ],
+    "synonyms": [
+      "preclude",
+      "avert",
+      "remove"
+    ]
+  },
+  {
+    "id": "officious",
+    "word": "officious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "annoyingly eager to give orders or interfere with minor matters",
+    "examples": [
+      "An {officious} steward stopped us at the gate and demanded to inspect our tickets twice.",
+      "She resented her {officious} neighbour, who kept leaving notes about the colour of her curtains."
+    ],
+    "synonyms": [
+      "meddlesome",
+      "bossy",
+      "interfering"
+    ]
+  },
+  {
+    "id": "opprobrium",
+    "word": "opprobrium",
+    "pos": "noun",
+    "category": "general",
+    "definition": "harsh public criticism or disgrace arising from shameful conduct",
+    "examples": [
+      "The minister's remarks drew widespread {opprobrium} from newspapers of every political persuasion.",
+      "He endured years of {opprobrium} after the scandal, and never again held public office."
+    ],
+    "synonyms": [
+      "condemnation",
+      "disgrace",
+      "censure"
+    ]
+  },
+  {
+    "id": "ostensible",
+    "word": "ostensible",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "stated or appearing to be true, but perhaps not really",
+    "examples": [
+      "The {ostensible} purpose of the visit was to inspect the school, though he had other motives.",
+      "Despite its {ostensible} neutrality, the report plainly favoured the company's own position."
+    ],
+    "synonyms": [
+      "apparent",
+      "supposed",
+      "professed"
+    ]
+  },
+  {
+    "id": "palliate",
+    "word": "palliate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to ease the severity of something without curing it",
+    "examples": [
+      "The nurses worked to {palliate} his pain in the final weeks of his illness.",
+      "Small tax cuts will only {palliate} the housing crisis, not solve it."
+    ],
+    "synonyms": [
+      "alleviate",
+      "soothe",
+      "ease"
+    ]
+  },
+  {
+    "id": "panacea",
+    "word": "panacea",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a supposed remedy that will solve all problems or cure all ills",
+    "examples": [
+      "No single policy is a {panacea} for poverty, however loudly politicians promise otherwise.",
+      "Some people treat technology as a {panacea} that will fix every flaw in education."
+    ],
+    "synonyms": [
+      "cure-all",
+      "universal remedy",
+      "elixir"
+    ]
+  },
+  {
+    "id": "paragon",
+    "word": "paragon",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a person or thing seen as a perfect example of a quality",
+    "examples": [
+      "She was held up as a {paragon} of patience, never once raising her voice at the children.",
+      "The village was a {paragon} of tidiness, with not a leaf out of place."
+    ],
+    "synonyms": [
+      "model",
+      "exemplar",
+      "epitome"
+    ]
+  },
+  {
+    "id": "parochial",
+    "word": "parochial",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "narrowly concerned with local matters and unaware of wider issues",
+    "examples": [
+      "The council's {parochial} outlook meant that regional planning was ignored in favour of petty disputes.",
+      "He found the town's {parochial} gossip suffocating after years of living abroad."
+    ],
+    "synonyms": [
+      "narrow-minded",
+      "provincial",
+      "insular"
+    ]
+  },
+  {
+    "id": "parsimonious",
+    "word": "parsimonious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "extremely unwilling to spend money or give anything away",
+    "examples": [
+      "Her {parsimonious} uncle reused tea bags and switched off every light the moment you left.",
+      "The {parsimonious} grant barely covered travel costs, let alone the researchers' salaries."
+    ],
+    "synonyms": [
+      "miserly",
+      "stingy",
+      "tight-fisted"
+    ]
+  },
+  {
+    "id": "paucity",
+    "word": "paucity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a shortage or very small amount of something",
+    "examples": [
+      "A {paucity} of evidence forced the prosecutors to drop the case.",
+      "Reviewers lamented the {paucity} of original ideas in an otherwise polished film."
+    ],
+    "synonyms": [
+      "scarcity",
+      "dearth",
+      "shortage"
+    ]
+  },
+  {
+    "id": "pejorative",
+    "word": "pejorative",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "expressing contempt or disapproval, as certain words do",
+    "examples": [
+      "Once a neutral term, the word has taken on a {pejorative} tone in everyday speech.",
+      "He objected to the {pejorative} label, which suggested his work was merely amateurish."
+    ],
+    "synonyms": [
+      "derogatory",
+      "disparaging",
+      "insulting"
+    ]
+  },
+  {
+    "id": "pellucid",
+    "word": "pellucid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "transparently clear, whether of water or of writing",
+    "examples": [
+      "Divers marvelled at the {pellucid} water, which let them see the seabed forty metres below.",
+      "Her {pellucid} prose made even the most tangled legal arguments easy to follow."
+    ],
+    "synonyms": [
+      "clear",
+      "limpid",
+      "lucid"
+    ]
+  },
+  {
+    "id": "penchant",
+    "word": "penchant",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a strong and habitual liking for something",
+    "examples": [
+      "He has a {penchant} for loud waistcoats and collecting antique clocks.",
+      "Her {penchant} for gossip made her popular at parties but unreliable with secrets."
+    ],
+    "synonyms": [
+      "fondness",
+      "liking",
+      "taste"
+    ]
+  },
+  {
+    "id": "penurious",
+    "word": "penurious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "extremely poor, or extremely unwilling to spend",
+    "examples": [
+      "The {penurious} student lived on pasta and tea for most of the term.",
+      "Her {penurious} landlord refused to repair the boiler, even in the depths of winter."
+    ],
+    "synonyms": [
+      "destitute",
+      "impoverished",
+      "stingy"
+    ]
+  },
+  {
+    "id": "perfidious",
+    "word": "perfidious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "deceitful and disloyal, betraying trust",
+    "examples": [
+      "The {perfidious} adviser sold the king's secrets to his enemies for a handful of gold.",
+      "She never forgave her {perfidious} friend, who had spread her confidences around the office."
+    ],
+    "synonyms": [
+      "treacherous",
+      "disloyal",
+      "faithless"
+    ]
+  },
+  {
+    "id": "perfunctory",
+    "word": "perfunctory",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "done quickly and without real care or interest",
+    "examples": [
+      "The inspector gave the kitchen only a {perfunctory} glance before signing the certificate.",
+      "He offered a {perfunctory} apology and went straight back to his phone."
+    ],
+    "synonyms": [
+      "cursory",
+      "half-hearted",
+      "token"
+    ]
+  },
+  {
+    "id": "pernicious",
+    "word": "pernicious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "causing serious harm in a gradual, subtle way",
+    "examples": [
+      "The {pernicious} influence of rumour slowly eroded trust between the two departments.",
+      "Doctors warned of the {pernicious} effects of long-term sleep deprivation on health."
+    ],
+    "synonyms": [
+      "harmful",
+      "insidious",
+      "damaging"
+    ]
+  },
+  {
+    "id": "perspicacious",
+    "word": "perspicacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "quick to notice and understand things that are not obvious",
+    "examples": [
+      "A {perspicacious} editor, she spotted the flaw in the plot on the very first page.",
+      "The {perspicacious} investor sold her shares months before the market collapsed."
+    ],
+    "synonyms": [
+      "shrewd",
+      "astute",
+      "discerning"
+    ]
+  },
+  {
+    "id": "pertinacious",
+    "word": "pertinacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "holding firmly and stubbornly to a purpose or opinion",
+    "examples": [
+      "The {pertinacious} reporter kept ringing the minister's office until someone finally answered.",
+      "Her {pertinacious} campaigning eventually forced the council to reopen the library."
+    ],
+    "synonyms": [
+      "tenacious",
+      "persistent",
+      "dogged"
+    ]
+  },
+  {
+    "id": "phlegmatic",
+    "word": "phlegmatic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "calm and not easily excited or upset",
+    "examples": [
+      "The {phlegmatic} pilot calmly announced the delay as though it were routine.",
+      "Unlike her anxious brother, she was {phlegmatic} about the exam results."
+    ],
+    "synonyms": [
+      "calm",
+      "unflappable",
+      "stoical"
+    ]
+  },
+  {
+    "id": "platitude",
+    "word": "platitude",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a dull, overused remark presented as if it were wise",
+    "examples": [
+      "Instead of real help, he offered only the {platitude} that everything happens for a reason.",
+      "The speech was a string of {platitudes} about hard work and teamwork."
+    ],
+    "synonyms": [
+      "cliché",
+      "truism",
+      "banality"
+    ]
+  },
+  {
+    "id": "polemic",
+    "word": "polemic",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a forceful written or spoken attack on a belief or policy",
+    "examples": [
+      "His book is less a balanced study than a furious {polemic} against the education system.",
+      "She published a {polemic} condemning the government's handling of the housing market."
+    ],
+    "synonyms": [
+      "diatribe",
+      "tirade",
+      "invective"
+    ]
+  },
+  {
+    "id": "portentous",
+    "word": "portentous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "warning of something momentous, or solemn in a self-important way",
+    "examples": [
+      "Dark clouds and a sudden silence gave the afternoon a {portentous} feeling.",
+      "The newsreader's {portentous} tone made a minor traffic report sound like a national crisis."
+    ],
+    "synonyms": [
+      "ominous",
+      "foreboding",
+      "pompous"
+    ]
+  },
+  {
+    "id": "precipitate",
+    "word": "precipitate",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "done suddenly and rashly, without enough thought",
+    "examples": [
+      "Selling the house was a {precipitate} decision that she came to regret.",
+      "Critics called the minister's {precipitate} announcement reckless, as the data was not yet complete."
+    ],
+    "synonyms": [
+      "hasty",
+      "rash",
+      "impetuous"
+    ]
+  },
+  {
+    "id": "prescient",
+    "word": "prescient",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "having knowledge of events before they happen",
+    "examples": [
+      "Her {prescient} warning about the housing bubble was ignored until prices collapsed.",
+      "The novel now seems {prescient}, describing smartphones decades before they existed."
+    ],
+    "synonyms": [
+      "farsighted",
+      "prophetic",
+      "clairvoyant"
+    ]
+  },
+  {
+    "id": "prevaricate",
+    "word": "prevaricate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to avoid giving a direct or truthful answer",
+    "examples": [
+      "The spokesman continued to {prevaricate} when asked whether the factory would close.",
+      "Stop trying to {prevaricate} and tell me exactly what happened last night."
+    ],
+    "synonyms": [
+      "equivocate",
+      "hedge",
+      "dodge"
+    ]
+  },
+  {
+    "id": "probity",
+    "word": "probity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "strong moral principles, especially complete honesty",
+    "examples": [
+      "The judge was admired for her {probity}, refusing every gift offered to her.",
+      "Voters demanded financial {probity} from anyone seeking public office."
+    ],
+    "synonyms": [
+      "integrity",
+      "honesty",
+      "rectitude"
+    ]
+  },
+  {
+    "id": "proclivity",
+    "word": "proclivity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "a natural tendency to behave in a particular way",
+    "examples": [
+      "He had a {proclivity} for arriving late and then blaming the trains.",
+      "Her {proclivity} for risk made her an ideal explorer but a poor accountant."
+    ],
+    "synonyms": [
+      "inclination",
+      "propensity",
+      "leaning"
+    ]
+  },
+  {
+    "id": "prodigal",
+    "word": "prodigal",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "spending money recklessly and wastefully",
+    "examples": [
+      "The {prodigal} heir burned through his inheritance within two years of his father's death.",
+      "Critics accused the council of {prodigal} spending on vanity projects while services declined."
+    ],
+    "synonyms": [
+      "wasteful",
+      "spendthrift",
+      "extravagant"
+    ]
+  },
+  {
+    "id": "profligate",
+    "word": "profligate",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "recklessly extravagant, or openly immoral in behaviour",
+    "examples": [
+      "The {profligate} duke gambled away the family's land over a single winter.",
+      "Voters punished the {profligate} government for squandering public money on prestige projects."
+    ],
+    "synonyms": [
+      "wasteful",
+      "dissolute",
+      "reckless"
+    ]
+  },
+  {
+    "id": "prolix",
+    "word": "prolix",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "using too many words, so as to be tedious",
+    "examples": [
+      "The report was so {prolix} that its single useful recommendation hid on page ninety.",
+      "His {prolix} speeches made the audience check their watches long before he finished."
+    ],
+    "synonyms": [
+      "long-winded",
+      "verbose",
+      "wordy"
+    ]
+  },
+  {
+    "id": "propitious",
+    "word": "propitious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "giving a good chance of success; favourable",
+    "examples": [
+      "With clear skies and a light breeze, it was a {propitious} day to set sail.",
+      "Investors waited for a more {propitious} moment before launching the new product."
+    ],
+    "synonyms": [
+      "favourable",
+      "auspicious",
+      "promising"
+    ]
+  },
+  {
+    "id": "prosaic",
+    "word": "prosaic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "dull and ordinary, lacking imagination or poetry",
+    "examples": [
+      "The truth was far more {prosaic} than the rumours: the shop had simply run out of stock.",
+      "She turned the {prosaic} details of commuting into a surprisingly moving essay."
+    ],
+    "synonyms": [
+      "mundane",
+      "dull",
+      "humdrum"
+    ]
+  },
+  {
+    "id": "proscribe",
+    "word": "proscribe",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to forbid something officially or by law",
+    "examples": [
+      "The new regulations {proscribe} the use of mobile phones during examinations.",
+      "Under the old regime, the authorities would {proscribe} any book they considered subversive."
+    ],
+    "synonyms": [
+      "ban",
+      "prohibit",
+      "outlaw"
+    ]
+  },
+  {
+    "id": "puerile",
+    "word": "puerile",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "silly and childish, especially in an adult",
+    "examples": [
+      "The senator's {puerile} insults embarrassed even his own supporters during the debate.",
+      "I tired of the film's {puerile} humour, which rarely rose above jokes about bodily noises."
+    ],
+    "synonyms": [
+      "childish",
+      "immature",
+      "silly"
+    ]
+  },
+  {
+    "id": "pugnacious",
+    "word": "pugnacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "eager to argue or fight at the slightest provocation",
+    "examples": [
+      "The {pugnacious} little terrier challenged every dog in the park to a scrap.",
+      "Her {pugnacious} style in meetings meant that colleagues dreaded disagreeing with her."
+    ],
+    "synonyms": [
+      "belligerent",
+      "combative",
+      "aggressive"
+    ]
+  },
+  {
+    "id": "punctilious",
+    "word": "punctilious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "showing great attention to correct detail and proper conduct",
+    "examples": [
+      "The {punctilious} clerk checked every figure twice before filing the accounts.",
+      "He was {punctilious} about etiquette, always laying out the correct cutlery for each course."
+    ],
+    "synonyms": [
+      "meticulous",
+      "scrupulous",
+      "conscientious"
+    ]
+  },
+  {
+    "id": "pusillanimous",
+    "word": "pusillanimous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "lacking courage; timid and faint-hearted",
+    "examples": [
+      "The {pusillanimous} committee shied away from taking any decision that might upset donors.",
+      "Critics condemned the {pusillanimous} response of leaders who feared to confront the dictator."
+    ],
+    "synonyms": [
+      "cowardly",
+      "timid",
+      "spineless"
+    ]
+  },
+  {
+    "id": "querulous",
+    "word": "querulous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "complaining in a whining, peevish way",
+    "examples": [
+      "The {querulous} old man phoned the council every morning to grumble about the bins.",
+      "She answered in a {querulous} voice, as though everyone had conspired to inconvenience her."
+    ],
+    "synonyms": [
+      "whining",
+      "petulant",
+      "grumbling"
+    ]
+  },
+  {
+    "id": "quiescent",
+    "word": "quiescent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "temporarily inactive, still or dormant",
+    "examples": [
+      "The volcano had lain {quiescent} for centuries, and the villagers had forgotten its danger.",
+      "After weeks of protests, the city fell {quiescent} while negotiations continued."
+    ],
+    "synonyms": [
+      "dormant",
+      "inactive",
+      "still"
+    ]
+  },
+  {
+    "id": "quixotic",
+    "word": "quixotic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "idealistic to an unrealistic and impractical degree",
+    "examples": [
+      "His {quixotic} plan to feed the whole town from one allotment was admired but doomed.",
+      "Many dismissed the campaign as a {quixotic} attempt to reverse centuries of tradition."
+    ],
+    "synonyms": [
+      "idealistic",
+      "impractical",
+      "romantic"
+    ]
+  },
+  {
+    "id": "quotidian",
+    "word": "quotidian",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "ordinary and happening every day",
+    "examples": [
+      "She found poetry in the {quotidian} details of life: the kettle, the bus, the rain.",
+      "After the adventure of travel, he struggled to return to {quotidian} routines at the office."
+    ],
+    "synonyms": [
+      "everyday",
+      "daily",
+      "commonplace"
+    ]
+  },
+  {
+    "id": "rancour",
+    "word": "rancour",
+    "pos": "noun",
+    "category": "general",
+    "definition": "long-lasting, bitter resentment",
+    "examples": [
+      "Years after the dispute, the brothers still spoke to each other with undisguised {rancour}.",
+      "The debate was conducted without {rancour}, and both sides shook hands afterwards."
+    ],
+    "synonyms": [
+      "bitterness",
+      "resentment",
+      "spite"
+    ]
+  },
+  {
+    "id": "rapacious",
+    "word": "rapacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "aggressively greedy, seizing whatever one can",
+    "examples": [
+      "The {rapacious} landlord raised the rent again the moment the tenants improved the flat.",
+      "Critics portrayed the firm as a {rapacious} predator, devouring smaller rivals one by one."
+    ],
+    "synonyms": [
+      "greedy",
+      "grasping",
+      "predatory"
+    ]
+  },
+  {
+    "id": "recalcitrant",
+    "word": "recalcitrant",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "stubbornly resisting authority or refusing to obey",
+    "examples": [
+      "The teacher struggled to control the {recalcitrant} class, who ignored every instruction.",
+      "Ministers threatened to cut funding to any {recalcitrant} council that defied the new rules."
+    ],
+    "synonyms": [
+      "defiant",
+      "unruly",
+      "uncooperative"
+    ]
+  },
+  {
+    "id": "recondite",
+    "word": "recondite",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "little known and difficult for ordinary people to understand",
+    "examples": [
+      "His lecture on {recondite} medieval trade law baffled everyone except a few specialists.",
+      "She enjoyed {recondite} puzzles that required knowledge few other people had bothered to acquire."
+    ],
+    "synonyms": [
+      "obscure",
+      "esoteric",
+      "arcane"
+    ]
+  },
+  {
+    "id": "redolent",
+    "word": "redolent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "strongly suggesting or recalling something, often through smell",
+    "examples": [
+      "The old study was {redolent} of pipe smoke and leather-bound books.",
+      "The song was {redolent} of long summer evenings, and it made her homesick."
+    ],
+    "synonyms": [
+      "evocative",
+      "reminiscent",
+      "fragrant"
+    ]
+  },
+  {
+    "id": "refractory",
+    "word": "refractory",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "stubbornly resistant to control, treatment or discipline",
+    "examples": [
+      "The {refractory} mule refused to climb the path however hard the farmer pulled.",
+      "Doctors turned to stronger drugs for the {refractory} infection that ignored ordinary antibiotics."
+    ],
+    "synonyms": [
+      "unmanageable",
+      "stubborn",
+      "obstinate"
+    ]
+  },
+  {
+    "id": "repudiate",
+    "word": "repudiate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to reject something firmly as untrue or unacceptable",
+    "examples": [
+      "The president moved quickly to {repudiate} the claims made in the leaked memo.",
+      "She chose to {repudiate} her family's politics and left home at eighteen."
+    ],
+    "synonyms": [
+      "reject",
+      "disown",
+      "deny"
+    ]
+  },
+  {
+    "id": "sagacious",
+    "word": "sagacious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "showing keen judgement and wisdom from experience",
+    "examples": [
+      "The {sagacious} old judge listened to both sides before offering a calm, fair ruling.",
+      "Her {sagacious} advice saved the company from an expensive and ill-judged merger."
+    ],
+    "synonyms": [
+      "wise",
+      "shrewd",
+      "judicious"
+    ]
+  },
+  {
+    "id": "salubrious",
+    "word": "salubrious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "good for health; pleasant and respectable",
+    "examples": [
+      "Doctors recommended the {salubrious} mountain air for patients recovering from lung disease.",
+      "They were not a {salubrious} crowd, and she hurried past the bar with her head down."
+    ],
+    "synonyms": [
+      "healthy",
+      "wholesome",
+      "pleasant"
+    ]
+  },
+  {
+    "id": "sanguine",
+    "word": "sanguine",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "cheerfully optimistic, especially in a difficult situation",
+    "examples": [
+      "Despite the poor figures, the chairman remained {sanguine} about the company's prospects.",
+      "She was {sanguine} about the operation, certain that she would be walking again soon."
+    ],
+    "synonyms": [
+      "optimistic",
+      "hopeful",
+      "upbeat"
+    ]
+  },
+  {
+    "id": "sardonic",
+    "word": "sardonic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "mocking in a bitter, scornful way",
+    "examples": [
+      "He answered the manager's pep talk with a {sardonic} smile and a raised eyebrow.",
+      "Her {sardonic} wit made her columns entertaining, though not always kind."
+    ],
+    "synonyms": [
+      "mocking",
+      "cynical",
+      "scornful"
+    ]
+  },
+  {
+    "id": "sedulous",
+    "word": "sedulous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "working with steady, careful and persistent effort",
+    "examples": [
+      "The {sedulous} archivist spent years cataloguing the letters, one fragile page at a time.",
+      "Through {sedulous} practice, the young pianist mastered even the hardest passages."
+    ],
+    "synonyms": [
+      "diligent",
+      "industrious",
+      "assiduous"
+    ]
+  },
+  {
+    "id": "soporific",
+    "word": "soporific",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "tending to make people sleepy",
+    "examples": [
+      "The {soporific} hum of the engine sent half the passengers to sleep within minutes.",
+      "His lecture was so {soporific} that several students quietly nodded off in the back row."
+    ],
+    "synonyms": [
+      "sleep-inducing",
+      "drowsy",
+      "sedative"
+    ]
+  },
+  {
+    "id": "specious",
+    "word": "specious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "seeming sound or true but actually false or misleading",
+    "examples": [
+      "The lawyer's {specious} argument sounded convincing until the judge checked the dates.",
+      "Do not be fooled by such {specious} reasoning, which hides a basic flaw."
+    ],
+    "synonyms": [
+      "misleading",
+      "fallacious",
+      "plausible-sounding"
+    ]
+  },
+  {
+    "id": "spurious",
+    "word": "spurious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "not genuine; based on false or faulty reasoning",
+    "examples": [
+      "The company made {spurious} claims about the health benefits of its sugary drink.",
+      "Experts rejected the {spurious} link between the two events as pure coincidence."
+    ],
+    "synonyms": [
+      "false",
+      "bogus",
+      "fake"
+    ]
+  },
+  {
+    "id": "stolid",
+    "word": "stolid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "calm, dependable and showing little emotion or excitement",
+    "examples": [
+      "The {stolid} farmer received news of the flood with a slow nod and a cup of tea.",
+      "Her {stolid} husband never reacted to her dramatic announcements, which infuriated her."
+    ],
+    "synonyms": [
+      "impassive",
+      "unemotional",
+      "placid"
+    ]
+  },
+  {
+    "id": "supercilious",
+    "word": "supercilious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "behaving as though better than others and looking down on them",
+    "examples": [
+      "The {supercilious} shop assistant eyed our clothes and then ignored us entirely.",
+      "He gave a {supercilious} sniff and remarked that the wine was not to his taste."
+    ],
+    "synonyms": [
+      "haughty",
+      "condescending",
+      "disdainful"
+    ]
+  },
+  {
+    "id": "surreptitious",
+    "word": "surreptitious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "done secretly to avoid being noticed or disapproved of",
+    "examples": [
+      "She took a {surreptitious} glance at her phone beneath the table during the meeting.",
+      "The boys made a {surreptitious} exit through the kitchen while the teacher was distracted."
+    ],
+    "synonyms": [
+      "secret",
+      "furtive",
+      "stealthy"
+    ]
+  },
+  {
+    "id": "sycophantic",
+    "word": "sycophantic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "flattering powerful people to win their favour",
+    "examples": [
+      "The chairman was surrounded by {sycophantic} aides who laughed at every one of his jokes.",
+      "The {sycophantic} review praised the author's every word and ignored the book's obvious flaws."
+    ],
+    "synonyms": [
+      "fawning",
+      "obsequious",
+      "servile"
+    ]
+  },
+  {
+    "id": "taciturn",
+    "word": "taciturn",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "habitually silent and reluctant to speak",
+    "examples": [
+      "The {taciturn} fisherman answered our questions with a nod or a single grunt.",
+      "Her {taciturn} father rarely said more than a few words at dinner."
+    ],
+    "synonyms": [
+      "reserved",
+      "uncommunicative",
+      "tight-lipped"
+    ]
+  },
+  {
+    "id": "tantamount",
+    "word": "tantamount",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "equivalent in effect to something bad or serious",
+    "examples": [
+      "Resigning now would be {tantamount} to admitting that the whole project had been a failure.",
+      "To ignore the warning was {tantamount} to inviting disaster."
+    ],
+    "synonyms": [
+      "equivalent",
+      "equal",
+      "as good as"
+    ]
+  },
+  {
+    "id": "temerity",
+    "word": "temerity",
+    "pos": "noun",
+    "category": "general",
+    "definition": "reckless boldness that shows a lack of respect",
+    "examples": [
+      "He had the {temerity} to ask for a pay rise on his first day.",
+      "Nobody could believe her {temerity} in contradicting the headmaster in front of the whole school."
+    ],
+    "synonyms": [
+      "audacity",
+      "nerve",
+      "cheek"
+    ]
+  },
+  {
+    "id": "tendentious",
+    "word": "tendentious",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "promoting a particular, usually controversial, point of view in a biased way",
+    "examples": [
+      "Historians criticised the documentary as a {tendentious} account that ignored evidence against its thesis.",
+      "The {tendentious} article was less a news report than an argument dressed as fact."
+    ],
+    "synonyms": [
+      "biased",
+      "partisan",
+      "slanted"
+    ]
+  },
+  {
+    "id": "torpid",
+    "word": "torpid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "mentally or physically sluggish and inactive",
+    "examples": [
+      "After the huge lunch the guests lay {torpid} on the lawn, barely able to speak.",
+      "The lizards were {torpid} in the cold morning, only stirring when the sun warmed the rocks."
+    ],
+    "synonyms": [
+      "sluggish",
+      "lethargic",
+      "inert"
+    ]
+  },
+  {
+    "id": "tractable",
+    "word": "tractable",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "easy to manage, control or influence",
+    "examples": [
+      "The horse was {tractable} and followed the child without needing a rope.",
+      "Once broken into smaller parts, the {tractable} problem was solved in a single afternoon."
+    ],
+    "synonyms": [
+      "docile",
+      "manageable",
+      "compliant"
+    ]
+  },
+  {
+    "id": "truculent",
+    "word": "truculent",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "eager to argue or fight; aggressively defiant",
+    "examples": [
+      "The {truculent} teenager slammed the door and refused to answer any questions.",
+      "A {truculent} reply from the minister only inflamed an already hostile press."
+    ],
+    "synonyms": [
+      "belligerent",
+      "defiant",
+      "hostile"
+    ]
+  },
+  {
+    "id": "turgid",
+    "word": "turgid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "swollen, or tediously pompous and overblown in style",
+    "examples": [
+      "Wading through the professor's {turgid} prose took the students most of the weekend.",
+      "After the rains, the {turgid} river rose above its banks and flooded the fields."
+    ],
+    "synonyms": [
+      "bombastic",
+      "swollen",
+      "pompous"
+    ]
+  },
+  {
+    "id": "turpitude",
+    "word": "turpitude",
+    "pos": "noun",
+    "category": "general",
+    "definition": "shameful and depraved moral wickedness",
+    "examples": [
+      "The judge condemned the fraudster's moral {turpitude} and sentenced him to six years.",
+      "Visas can be refused to applicants convicted of crimes involving {turpitude}."
+    ],
+    "synonyms": [
+      "depravity",
+      "wickedness",
+      "vileness"
+    ]
+  },
+  {
+    "id": "umbrage",
+    "word": "umbrage",
+    "pos": "noun",
+    "category": "general",
+    "definition": "offence or annoyance caused by a perceived slight",
+    "examples": [
+      "She took {umbrage} at the suggestion that she had copied her colleague's work.",
+      "The chef took great {umbrage} when a diner asked for ketchup with his steak."
+    ],
+    "synonyms": [
+      "offence",
+      "resentment",
+      "pique"
+    ]
+  },
+  {
+    "id": "unctuous",
+    "word": "unctuous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "excessively and insincerely flattering or ingratiating",
+    "examples": [
+      "The {unctuous} salesman kept complimenting our taste while steering us towards the dearest sofa.",
+      "His {unctuous} smile made her suspect he was about to ask for a favour."
+    ],
+    "synonyms": [
+      "oily",
+      "smarmy",
+      "slimy"
+    ]
+  },
+  {
+    "id": "urbane",
+    "word": "urbane",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "smoothly polite, refined and at ease in company",
+    "examples": [
+      "The {urbane} ambassador charmed every guest at the reception with effortless conversation.",
+      "He was an {urbane} host who always knew the right wine and the right anecdote."
+    ],
+    "synonyms": [
+      "suave",
+      "sophisticated",
+      "polished"
+    ]
+  },
+  {
+    "id": "vacillate",
+    "word": "vacillate",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to keep changing one's mind and be unable to decide",
+    "examples": [
+      "She continued to {vacillate} between the two job offers until both deadlines had passed.",
+      "Voters grew impatient as the leader would {vacillate} over every tough decision."
+    ],
+    "synonyms": [
+      "waver",
+      "dither",
+      "hesitate"
+    ]
+  },
+  {
+    "id": "vapid",
+    "word": "vapid",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "dull and uninteresting, lacking liveliness or substance",
+    "examples": [
+      "The talk show's {vapid} chatter about celebrity diets left her longing for real conversation.",
+      "He found the film's {vapid} dialogue so tedious that he left halfway through."
+    ],
+    "synonyms": [
+      "insipid",
+      "bland",
+      "lifeless"
+    ]
+  },
+  {
+    "id": "venal",
+    "word": "venal",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "open to bribery and willing to act dishonestly for money",
+    "examples": [
+      "The {venal} official approved the licence only after receiving a thick envelope.",
+      "Reformers tried to clean up a police force long known to be {venal}."
+    ],
+    "synonyms": [
+      "corrupt",
+      "bribable",
+      "mercenary"
+    ]
+  },
+  {
+    "id": "vicissitude",
+    "word": "vicissitude",
+    "pos": "noun",
+    "category": "general",
+    "definition": "an unwelcome change of circumstances or fortune",
+    "examples": [
+      "Through every {vicissitude} of her long career, she kept her sense of humour.",
+      "The family endured the {vicissitudes} of war, exile and poverty before finally settling."
+    ],
+    "synonyms": [
+      "upheaval",
+      "reversal",
+      "twist of fate"
+    ]
+  },
+  {
+    "id": "vilify",
+    "word": "vilify",
+    "pos": "verb",
+    "category": "general",
+    "definition": "to speak or write about someone in an abusively critical way",
+    "examples": [
+      "The tabloids were quick to {vilify} the manager after the team's third defeat.",
+      "It is easy to {vilify} a rival, but harder to answer their arguments."
+    ],
+    "synonyms": [
+      "denigrate",
+      "slander",
+      "demonise"
+    ]
+  },
+  {
+    "id": "vitriolic",
+    "word": "vitriolic",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "filled with bitter, savage and hateful criticism",
+    "examples": [
+      "The critic's {vitriolic} review called the play a monstrous waste of everyone's evening.",
+      "He sent a {vitriolic} email to his landlord that he later regretted."
+    ],
+    "synonyms": [
+      "venomous",
+      "scathing",
+      "caustic"
+    ]
+  },
+  {
+    "id": "vociferous",
+    "word": "vociferous",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "expressing opinions loudly and forcefully",
+    "examples": [
+      "The plan met {vociferous} opposition from residents who packed the town hall.",
+      "She was a {vociferous} campaigner for cycle lanes, writing to the council every week."
+    ],
+    "synonyms": [
+      "loud",
+      "vehement",
+      "clamorous"
+    ]
+  },
+  {
+    "id": "voluble",
+    "word": "voluble",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "talking easily, fluently and at great length",
+    "examples": [
+      "The {voluble} taxi driver offered his views on politics, football and the weather within minutes.",
+      "After a glass of wine, the usually shy guest became surprisingly {voluble}."
+    ],
+    "synonyms": [
+      "talkative",
+      "garrulous",
+      "chatty"
+    ]
+  },
+  {
+    "id": "wanton",
+    "word": "wanton",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "cruel or destructive, done deliberately and without any reason",
+    "examples": [
+      "Police condemned the {wanton} vandalism that left the park's benches smashed and burnt.",
+      "The soldiers' {wanton} destruction of the village shocked even their own officers."
+    ],
+    "synonyms": [
+      "senseless",
+      "gratuitous",
+      "malicious"
+    ]
+  },
+  {
+    "id": "winsome",
+    "word": "winsome",
+    "pos": "adjective",
+    "category": "general",
+    "definition": "attractive and charming in an innocent, endearing way",
+    "examples": [
+      "The child's {winsome} smile won over even the sternest of the teachers.",
+      "She had a {winsome} manner that made strangers eager to help her."
+    ],
+    "synonyms": [
+      "charming",
+      "engaging",
+      "endearing"
+    ]
+  }
+]
