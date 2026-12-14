@@ -35,8 +35,17 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/store.js` | The only file that reads or writes saved progress. Also export and import. |
 | `js/ui/dom.js` | Helper for creating page elements. |
 | `js/ui/tex.js` | Draws maths with KaTeX, loaded on first use. |
+| `js/ui/chips.js` | A row of choices where one is selected (radio buttons styled as chips). |
+| `js/ui/keypad.js` | On-screen number pad, so the phone keyboard never covers the question. |
+| `js/ui/linechart.js` | Progress chart drawn as SVG: a dot per result, a line for the rolling average. |
 | `js/home/home.js` | Home screen with the four tiles. |
 | `js/settings/backup.js` | Backup screen: export and import. |
+| `js/maths/questions.js` | Makes mental maths questions for every mode and difficulty. |
+| `js/maths/scores.js` | Saved rounds, personal best, rolling average. |
+| `js/maths/setup.js` | Choose mode, difficulty and round length. |
+| `js/maths/game.js` | The timed round. |
+| `js/maths/stats.js` | Stats screen: best, recent average, chart, tables. |
+| `css/maths.css` | Styles used only by mental maths. |
 | `vendor/katex/` | A copy of the KaTeX library, so maths works offline. |
 | `icons/` | App icon. |
 | `tests/` | Automated checks for the logic. |

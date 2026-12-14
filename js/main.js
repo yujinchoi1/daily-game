@@ -4,6 +4,9 @@ import { startRouter } from './router.js';
 import { el, page } from './ui/dom.js';
 import { homeScreen } from './home/home.js';
 import { backupScreen } from './settings/backup.js';
+import { mathsSetupScreen } from './maths/setup.js';
+import { mathsGameScreen } from './maths/game.js';
+import { mathsStatsScreen } from './maths/stats.js';
 
 // Temporary screen for modes that are not built yet.
 function comingSoon(title) {
@@ -20,7 +23,9 @@ function comingSoon(title) {
 const routes = {
   '/': homeScreen,
   '/backup': backupScreen,
-  '/maths': comingSoon('Mental maths'),
+  '/maths': mathsSetupScreen,
+  '/maths/play': mathsGameScreen,
+  '/maths/stats': mathsStatsScreen,
   '/vocab': comingSoon('Vocabulary'),
   '/calculus': comingSoon('Calculus'),
   '/sudoku': comingSoon('Sudoku'),

@@ -2,6 +2,7 @@
 
 import { el } from '../ui/dom.js';
 import { isPersistent } from '../store.js';
+import { loadMaths } from '../maths/scores.js';
 
 // The sudoku tile's symbol: a 3x3 grid with some squares filled in.
 function miniGrid() {
@@ -19,11 +20,20 @@ const MODES = [
   { id: 'sudoku',   title: 'Sudoku',       glyph: null,   note: 'Graded puzzles with hints' },
 ];
 
+/** Once a mode has been used, its tile shows a line of progress instead of the description. */
+function progressNote(modeId) {
+  if (modeId === 'maths') {
+    const count = loadMaths().rounds.length;
+    if (count) return `${count} ${count === 1 ? 'round' : 'rounds'} played`;
+  }
+  return null;
+}
+
 function tile(mode) {
   return el('a', { class: 'tile', href: `#/${mode.id}`, 'data-mode': mode.id },
     el('span', { class: 'tile-glyph', 'aria-hidden': 'true' }, mode.glyph ?? miniGrid()),
     el('span', { class: 'tile-title' }, mode.title),
-    el('span', { class: 'tile-note' }, mode.note),
+    el('span', { class: 'tile-note' }, progressNote(mode.id) ?? mode.note),
   );
 }
 
