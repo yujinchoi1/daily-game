@@ -16,8 +16,8 @@ const tile = (label, value, detail) => el('div', { class: 'stat' },
 // What each level covers, shown under the chips.
 const LEVEL_NOTES = {
   easy: 'Easy: power rule, basic trig, exponentials and logs.',
-  medium: 'Medium: chain, product and quotient rules; reverse chain rule.',
-  hard: 'Hard: integration by parts, substitution, partial fractions, inverse trig.',
+  medium: 'Medium: chain, product and quotient rules; reverse chain rule; integrals of the form f′(x)/f(x).',
+  hard: 'Hard: integration by parts (sometimes twice), substitution, partial fractions, inverse trig.',
 };
 
 export function calculusStartScreen({ outlet }) {

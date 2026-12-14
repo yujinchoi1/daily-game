@@ -5,7 +5,9 @@
 import { el, page } from '../ui/dom.js';
 import { chipGroup } from '../ui/chips.js';
 import { lineChart } from '../ui/linechart.js';
+import { resetSection } from '../ui/reset.js';
 import {
+  clearRounds,
   loadMaths, summarise, roundsFor, groupOf, groupKey, groupText,
   rollingAverage, recentTrend, bestScore, WINDOW,
 } from './scores.js';
@@ -180,5 +182,14 @@ export function mathsStatsScreen({ outlet }) {
       rangeChips.element,
     ),
     results,
+    resetSection({
+      what: 'every saved mental maths round, for all modes and settings,',
+      keeps: 'Your chosen modes and difficulty stay.',
+      onReset() {
+        clearRounds();
+        outlet.replaceChildren();
+        mathsStatsScreen({ outlet });   // draw the screen again, now empty
+      },
+    }),
   ));
 }

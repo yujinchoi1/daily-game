@@ -262,6 +262,11 @@ function mulTex(e) {
   if (size.d !== 1 && e.factors.length === 1 && rank(e.factors[0]) === 0) {
     return `${sign}\\frac{${size.n === 1 ? '' : size.n}${rest}}{${size.d}}`;
   }
+  // Likewise a fraction times a sum: (x + 2)/2 rather than (1/2)(x + 2).
+  if (size.d !== 1 && e.factors.length === 1 && e.factors[0].type === 'add') {
+    const top = size.n === 1 ? tex(e.factors[0]) : `${size.n}${rest}`;
+    return `${sign}\\frac{${top}}{${size.d}}`;
+  }
   // "3 · 2^x" needs a dot; "3x" does not.
   const joiner = /^\d/.test(rest) ? ' \\cdot ' : '';
   return `${sign}${numTex(size)}${joiner}${rest}`;

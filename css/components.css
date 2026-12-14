@@ -389,3 +389,20 @@ details > summary {
 .option-wrong { border-color: var(--bad); }
 .option-right::after { content: "  ✓"; color: var(--good); }
 .option-wrong::after { content: "  ✗"; color: var(--bad); }
+
+/* ---------- A bar fixed to the bottom of the screen, holding the main button ---------- */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* env(safe-area-inset-bottom) keeps the button above the phone's home indicator */
+  padding: 10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.action-bar-inner { max-width: 528px; margin: 0 auto; }
+/* Pages with such a bar leave room at the bottom, so the bar never covers the last lines */
+.page.has-action-bar { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+/* When something is scrolled into view, stop short of the bar */
+.has-action-bar .notice { scroll-margin-bottom: 96px; }

@@ -44,6 +44,11 @@ export function recordAnswer(question, ok, now = new Date()) {
   save('calculus', data);
 }
 
+/** Delete every saved answer. The settings are kept. */
+export function clearAnswers() {
+  save('calculus', { ...loadCalculus(), answers: [] });
+}
+
 // ---------- working things out ----------
 
 const percent = (part, whole) => (whole ? Math.round((part / whole) * 100) : null);

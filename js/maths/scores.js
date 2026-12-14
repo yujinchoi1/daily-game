@@ -81,6 +81,11 @@ export function addRound(settings, score, now = new Date()) {
   return round;
 }
 
+/** Delete every saved round. The settings are kept. */
+export function clearRounds() {
+  save('maths', { ...loadMaths(), rounds: [] });
+}
+
 // ---------- grouping ----------
 
 /**

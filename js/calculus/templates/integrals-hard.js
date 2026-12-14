@@ -1,8 +1,10 @@
-// Integral templates, hard level: integration by parts, substitution,
+// Integral templates, hard level: integration by parts, harder substitutions,
 // partial fractions and inverse trig.
 // How templates work is explained in index.js.
 
 import { x, add, sub, neg, mul, div, pow, frac, sin, cos, tan, sec, exp, ln, lnabs, arcsin, arctan, sqrt, tex } from '../expr.js';
+
+const cf = (p, q) => { const f = frac(p, q); return f.n === 1 && f.d === 1 ? '' : tex(f); };
 
 export default [
   {
@@ -247,35 +249,6 @@ export default [
     },
   },
 
-  // ∫ x / (x² + a) dx
-  {
-    id: 'i-sub-x-over-quadratic',
-    kind: 'integral',
-    level: 'hard',
-    topic: 'i-substitution',
-    build(r) {
-      const a = r.int(1, 9);
-      const u = add(pow(x, 2), a);
-      const answer = mul(frac(1, 2), ln(u));
-      return {
-        f: div(x, u),
-        answer,
-        wrong: [
-          { expr: ln(u), mistake: `The factor $\\frac{1}{2}$ is missing: $\\frac{du}{dx} = 2x$, so $x\\,dx = \\frac{du}{2}$.` },
-          { expr: mul(2, ln(u)), mistake: 'Since $x\\,dx = \\frac{du}{2}$, the factor is $\\frac{1}{2}$, not $2$.' },
-          { expr: mul(frac(1, 2), ln(x)), mistake: `The logarithm must be of the whole denominator $${tex(u)}$, not just of $x$.` },
-          { expr: mul(frac(1, 2), ln(pow(x, 2))), mistake: `The constant $${a}$ was dropped. The logarithm is of the whole denominator $${tex(u)}$.` },
-          { expr: mul(frac(1, 2), pow(x, 2), ln(u)), mistake: 'A quotient cannot be integrated factor by factor. Use the substitution $u = ' + tex(u) + '$.' },
-        ],
-        steps: [
-          `Let $u = ${tex(u)}$, so $\\frac{du}{dx} = 2x$ and $x\\,dx = \\frac{du}{2}$.`,
-          '$\\int \\frac{1}{u}\\,\\frac{du}{2} = \\frac{1}{2}\\ln|u|$, and $u > 0$ here.',
-          `$= ${tex(answer)} + C$`,
-        ],
-      };
-    },
-  },
-
   // ∫ (ln x)^n / x dx
   {
     id: 'i-sub-ln-power-over-x',
@@ -297,34 +270,6 @@ export default [
         steps: [
           'Let $u = \\ln x$, so $\\frac{du}{dx} = \\frac{1}{x}$ and $\\frac{1}{x}\\,dx = du$.',
           `$\\int u^{${n}}\\,du = \\frac{u^{${n + 1}}}{${n + 1}}$`,
-          `$= ${tex(answer)} + C$`,
-        ],
-      };
-    },
-  },
-
-  // ∫ e^x / (e^x + a) dx
-  {
-    id: 'i-sub-exp-over-exp-plus',
-    kind: 'integral',
-    level: 'hard',
-    topic: 'i-substitution',
-    build(r) {
-      const a = r.int(1, 9);
-      const u = add(exp(x), a);
-      const answer = ln(u);
-      return {
-        f: div(exp(x), u),
-        answer,
-        wrong: [
-          { expr: ln(add(x, a)), mistake: `The logarithm must be of the whole denominator $${tex(u)}$, with $e^{x}$ kept.` },
-          { expr: mul(exp(x), ln(u)), mistake: 'A quotient cannot be integrated factor by factor. Use the substitution $u = ' + tex(u) + '$.' },
-          { expr: mul(frac(1, a), ln(u)), mistake: `No factor of $\\frac{1}{${a}}$ appears: $\\frac{du}{dx} = e^{x}$ exactly cancels the numerator.` },
-          { expr: div(mul(a, exp(x)), pow(u, 2)), mistake: 'That is the derivative. Use the substitution $u = ' + tex(u) + '$ and integrate $\\frac{1}{u}$.' },
-        ],
-        steps: [
-          `Let $u = ${tex(u)}$, so $\\frac{du}{dx} = e^{x}$ and $e^{x}\\,dx = du$.`,
-          '$\\int \\frac{1}{u}\\,du = \\ln|u|$, and $u > 0$ here.',
           `$= ${tex(answer)} + C$`,
         ],
       };
@@ -512,6 +457,270 @@ export default [
         steps: [
           `Write $1 + ${a * a}x^{2} = 1 + (${tex(ax)})^{2}$ and let $u = ${tex(ax)}$, so $dx = \\frac{du}{${a}}$.`,
           `$\\int \\frac{1}{1+u^{2}}\\,\\frac{du}{${a}} = \\frac{1}{${a}}\\arctan(u)$`,
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ x √(x + a) dx
+  {
+    id: 'i-sub-x-sqrt-linear',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-substitution',
+    build(r) {
+      const a = r.int(1, 6);
+      const u = add(x, a);
+      const h = frac(1, 2);
+      const t = frac(3, 2);
+      const q = frac(5, 2);
+      const t1 = mul(frac(2, 5), pow(u, q));
+      const t2 = mul(frac(2 * a, 3), pow(u, t));
+      const answer = sub(t1, t2);
+      return {
+        f: mul(x, pow(u, h)),
+        answer,
+        wrong: [
+          { expr: add(t1, t2), mistake: `Sign error: $x = u - ${a}$, so the second term is $-${a}u^{\\frac{1}{2}}$ and is subtracted.` },
+          { expr: sub(t1, mul(frac(2, 3), pow(u, t))), mistake: `The factor $${a}$ from $x = u - ${a}$ is missing from the second term.` },
+          { expr: mul(frac(2, 3), x, pow(u, t)), mistake: `The $x$ cannot be left outside. Write $x = u - ${a}$ and integrate each term in $u$.` },
+          { expr: sub(mul(frac(2, 3), pow(u, q)), mul(frac(2 * a, 5), pow(u, t))), mistake: 'Each term is divided by its own new power: $\\frac{5}{2}$ for $u^{\\frac{5}{2}}$ and $\\frac{3}{2}$ for $u^{\\frac{3}{2}}$.' },
+          { expr: t1, mistake: `Only the first term: $x = u - ${a}$ gives two terms, and the second has been left out.` },
+        ],
+        steps: [
+          `Let $u = ${tex(u)}$, so $x = u - ${a}$ and $dx = du$.`,
+          `$\\int (u - ${a})u^{\\frac{1}{2}}\\,du = \\int \\left(u^{\\frac{3}{2}} - ${a}u^{\\frac{1}{2}}\\right)du$`,
+          `$= \\frac{2}{5}u^{\\frac{5}{2}} - ${tex(frac(2 * a, 3))}u^{\\frac{3}{2}}$`,
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ x³ e^(a x²) dx
+  {
+    id: 'i-sub-x3-exp-square',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-substitution',
+    build(r) {
+      const a = r.int(2, 5);
+      const e = exp(mul(a, pow(x, 2)));
+      const bracket = sub(mul(a, pow(x, 2)), 1);
+      const answer = mul(frac(1, 2 * a * a), bracket, e);
+      return {
+        f: mul(pow(x, 3), e),
+        answer,
+        wrong: [
+          { expr: mul(bracket, e), mistake: `The factor $\\frac{1}{${2 * a * a}}$ is missing: $x^{2} = \\frac{u}{${a}}$ and $x\\,dx = \\frac{du}{${2 * a}}$.` },
+          { expr: mul(frac(1, 2 * a * a), add(mul(a, pow(x, 2)), 1), e), mistake: 'Sign error: $\\int ue^{u}\\,du = ue^{u} - e^{u} = (u - 1)e^{u}$.' },
+          { expr: mul(frac(1, 2 * a), bracket, e), mistake: `Both $x^{2} = \\frac{u}{${a}}$ and $x\\,dx = \\frac{du}{${2 * a}}$ contribute, giving $\\frac{1}{${2 * a * a}}$, not $\\frac{1}{${2 * a}}$.` },
+          { expr: mul(frac(1, 2 * a * a), sub(pow(x, 2), 1), e), mistake: `The substitution $u = ${tex(mul(a, pow(x, 2)))}$ was not put back: the bracket is $u - 1 = ${tex(bracket)}$.` },
+          { expr: mul(frac(1, 8 * a), pow(x, 4), e), mistake: 'A product cannot be integrated one factor at a time. Substitute $u = ' + tex(mul(a, pow(x, 2))) + '$ and use integration by parts.' },
+        ],
+        steps: [
+          `Let $u = ${tex(mul(a, pow(x, 2)))}$, so $x\\,dx = \\frac{du}{${2 * a}}$ and $x^{2} = \\frac{u}{${a}}$. Then $x^{3}\\,dx = x^{2}\\cdot x\\,dx = \\frac{u}{${a * 2 * a}}\\,du$.`,
+          `$\\int x^{3}e^{${tex(mul(a, pow(x, 2)))}}\\,dx = \\frac{1}{${2 * a * a}}\\int ue^{u}\\,du$`,
+          'By parts, $\\int ue^{u}\\,du = ue^{u} - e^{u} = (u - 1)e^{u}$.',
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ e^(ax) sin(bx) dx
+  {
+    id: 'i-parts-exp-sin',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-parts',
+    build(r) {
+      const a = r.int(1, 4);
+      const b = r.int(1, 4);
+      const e = exp(mul(a, x));
+      const s = sin(mul(b, x));
+      const c = cos(mul(b, x));
+      const s2 = a * a + b * b;
+      const d = a * a - b * b || a * b;
+      const answer = mul(frac(1, s2), e, sub(mul(a, s), mul(b, c)));
+      return {
+        f: mul(e, s),
+        answer,
+        wrong: [
+          { expr: mul(frac(1, s2), e, add(mul(a, s), mul(b, c))), mistake: 'Sign error: the second round of parts has the sign of $-\\int \\ldots\\cos$, which gives $a\\sin(bx) - b\\cos(bx)$.' },
+          { expr: mul(frac(1, a * b), e, sub(mul(a, s), mul(b, c))), mistake: `Moving $I$ across gives $(1 + \\frac{${b * b}}{${a * a}})I$, so the divisor is $${a}^{2} + ${b}^{2} = ${s2}$, not $${a}\\cdot${b}$.` },
+          { expr: mul(frac(1, d), e, sub(mul(a, s), mul(b, c))), mistake: `The divisor is $a^{2} + b^{2} = ${s2}$, a sum and not a difference.` },
+          { expr: mul(frac(1, s2), e, sub(mul(b, s), mul(a, c))), mistake: `The coefficients are swapped: the sine keeps $a = ${a}$ and the cosine has $b = ${b}$.` },
+          { expr: mul(frac(-1, a * b), e, c), mistake: 'A product cannot be integrated one factor at a time. Use integration by parts, twice.' },
+          { expr: mul(frac(1, a), e, s), mistake: 'Only the first term of the first round of parts: the remaining integral has been left out.' },
+        ],
+        steps: [
+          `Let $I = \\int e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))})\\,dx$. By parts with $u = \\sin(${tex(mul(b, x))})$: $I = ${cf(1, a)}e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))}) - ${cf(b, a)}\\int e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))})\\,dx$.`,
+          `By parts again with $u = \\cos(${tex(mul(b, x))})$: $\\int e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))})\\,dx = ${cf(1, a)}e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))}) + ${cf(b, a)}I$.`,
+          `Substituting: $I = ${cf(1, a)}e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))}) - ${cf(b, a * a)}e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))}) - ${cf(b * b, a * a)}I$. Multiply by $${a * a}$ and collect: $${s2}I = e^{${tex(mul(a, x))}}\\left(${tex(sub(mul(a, s), mul(b, c)))}\\right)$.`,
+          `$I = ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ e^(ax) cos(bx) dx
+  {
+    id: 'i-parts-exp-cos',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-parts',
+    build(r) {
+      const a = r.int(1, 4);
+      const b = r.int(1, 4);
+      const e = exp(mul(a, x));
+      const s = sin(mul(b, x));
+      const c = cos(mul(b, x));
+      const s2 = a * a + b * b;
+      const d = a * a - b * b || a * b;
+      const answer = mul(frac(1, s2), e, add(mul(a, c), mul(b, s)));
+      return {
+        f: mul(e, c),
+        answer,
+        wrong: [
+          { expr: mul(frac(1, s2), e, sub(mul(a, c), mul(b, s))), mistake: 'Sign error: the first round gives $+\\frac{b}{a}\\int e^{ax}\\sin(bx)\\,dx$ and the result is $a\\cos(bx) + b\\sin(bx)$.' },
+          { expr: mul(frac(1, a * b), e, add(mul(a, c), mul(b, s))), mistake: `Moving $J$ across gives $(1 + \\frac{${b * b}}{${a * a}})J$, so the divisor is $${a}^{2} + ${b}^{2} = ${s2}$, not $${a}\\cdot${b}$.` },
+          { expr: mul(frac(1, d), e, add(mul(a, c), mul(b, s))), mistake: `The divisor is $a^{2} + b^{2} = ${s2}$, a sum and not a difference.` },
+          { expr: mul(frac(1, s2), e, add(mul(b, c), mul(a, s))), mistake: `The coefficients are swapped: the cosine keeps $a = ${a}$ and the sine has $b = ${b}$.` },
+          { expr: mul(frac(1, a * b), e, s), mistake: 'A product cannot be integrated one factor at a time. Use integration by parts, twice.' },
+          { expr: mul(frac(1, a), e, c), mistake: 'Only the first term of the first round of parts: the remaining integral has been left out.' },
+        ],
+        steps: [
+          `Let $J = \\int e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))})\\,dx$. By parts with $u = \\cos(${tex(mul(b, x))})$: $J = ${cf(1, a)}e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))}) + ${cf(b, a)}\\int e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))})\\,dx$.`,
+          `By parts again with $u = \\sin(${tex(mul(b, x))})$: $\\int e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))})\\,dx = ${cf(1, a)}e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))}) - ${cf(b, a)}J$.`,
+          `Substituting: $J = ${cf(1, a)}e^{${tex(mul(a, x))}}\\cos(${tex(mul(b, x))}) + ${cf(b, a * a)}e^{${tex(mul(a, x))}}\\sin(${tex(mul(b, x))}) - ${cf(b * b, a * a)}J$. Multiply by $${a * a}$ and collect: $${s2}J = e^{${tex(mul(a, x))}}\\left(${tex(add(mul(a, c), mul(b, s)))}\\right)$.`,
+          `$J = ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ x² e^(ax) dx
+  {
+    id: 'i-parts-x2-exp',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-parts',
+    build(r) {
+      const a = r.int(2, 5);
+      const e = exp(mul(a, x));
+      const answer = mul(e, add(mul(frac(1, a), pow(x, 2)), mul(frac(-2, a * a), x), frac(2, a ** 3)));
+      const alt = (p1, p2) => mul(e, add(mul(frac(1, a), pow(x, 2)), mul(p1, x), p2));
+      return {
+        f: mul(pow(x, 2), e),
+        answer,
+        wrong: [
+          { expr: alt(frac(2, a * a), frac(2, a ** 3)), mistake: 'The signs alternate: each round of parts subtracts the next integral, so the terms go $+,\\ -,\\ +$.' },
+          { expr: alt(frac(-2, a * a), 0), mistake: 'The second round of parts leaves a last term $+\\frac{2}{a^{3}}e^{ax}$, which has been dropped.' },
+          { expr: alt(frac(-2, a), frac(2, a)), mistake: `Each round of parts brings another factor of $\\frac{1}{${a}}$: the terms have $\\frac{1}{${a}}$, $\\frac{1}{${a * a}}$ and $\\frac{1}{${a ** 3}}$.` },
+          { expr: alt(frac(-1, a * a), frac(1, a ** 3)), mistake: 'The derivative of $x^{2}$ is $2x$, so the factor $2$ appears in the second term and again in the third.' },
+          { expr: mul(frac(1, 3 * a), pow(x, 3), e), mistake: 'A product cannot be integrated one factor at a time. Use integration by parts, twice.' },
+        ],
+        steps: [
+          `By parts with $u = x^{2}$ and $\\frac{dv}{dx} = e^{${tex(mul(a, x))}}$: $\\int x^{2}e^{${tex(mul(a, x))}}\\,dx = \\frac{x^{2}}{${a}}e^{${tex(mul(a, x))}} - \\frac{2}{${a}}\\int xe^{${tex(mul(a, x))}}\\,dx$.`,
+          `Again with $u = x$: $\\int xe^{${tex(mul(a, x))}}\\,dx = \\frac{x}{${a}}e^{${tex(mul(a, x))}} - \\frac{1}{${a * a}}e^{${tex(mul(a, x))}}$.`,
+          `Substituting: $\\frac{x^{2}}{${a}}e^{${tex(mul(a, x))}} - \\frac{2x}{${a * a}}e^{${tex(mul(a, x))}} + \\frac{2}{${a ** 3}}e^{${tex(mul(a, x))}}$.`,
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ arctan(ax) dx
+  {
+    id: 'i-parts-arctan',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-parts',
+    build(r) {
+      const a = r.int(2, 5);
+      const A = arctan(mul(a, x));
+      const L = ln(add(1, mul(a * a, pow(x, 2))));
+      const answer = sub(mul(x, A), mul(frac(1, 2 * a), L));
+      return {
+        f: A,
+        answer,
+        wrong: [
+          { expr: add(mul(x, A), mul(frac(1, 2 * a), L)), mistake: 'Sign error: the remaining integral is subtracted in integration by parts.' },
+          { expr: sub(mul(x, A), L), mistake: `The remaining integral $\\int \\frac{${a}x}{1+${a * a}x^{2}}\\,dx$ gives $\\frac{1}{${2 * a}}\\ln(1+${a * a}x^{2})$; the factor $\\frac{1}{${2 * a}}$ is missing.` },
+          { expr: sub(mul(x, A), mul(frac(1, 2), L)), mistake: `The numerator is $${a}x$, and $\\frac{d}{dx}(1+${a * a}x^{2}) = ${2 * a}x$, so the factor is $\\frac{1}{${2 * a}}$, not $\\frac{1}{2}$.` },
+          { expr: sub(mul(x, A), mul(frac(1, a), L)), mistake: `The factor is $\\frac{1}{${2 * a}}$: the derivative of $1+${a * a}x^{2}$ is $${2 * a}x$, not $${a}x$.` },
+          { expr: mul(x, A), mistake: 'Only the first term of integration by parts: the remaining integral has been left out.' },
+        ],
+        steps: [
+          `Integrate by parts with $u = \\arctan(${tex(mul(a, x))})$ and $\\frac{dv}{dx} = 1$, so $\\frac{du}{dx} = \\frac{${a}}{1+${a * a}x^{2}}$ and $v = x$.`,
+          `$\\int \\arctan(${tex(mul(a, x))})\\,dx = x\\arctan(${tex(mul(a, x))}) - \\int \\frac{${a}x}{1+${a * a}x^{2}}\\,dx$`,
+          `For the remaining integral let $w = 1 + ${a * a}x^{2}$, so $x\\,dx = \\frac{dw}{${2 * a * a}}$ and it equals $\\frac{${a}}{${2 * a * a}}\\ln w = \\frac{1}{${2 * a}}\\ln w$.`,
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ 1 / (x² + 2bx + c) dx, completing the square
+  {
+    id: 'i-invtrig-complete-square',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-inverse-trig',
+    build(r) {
+      const b = r.nonZero(-4, 4);
+      const k = r.int(2, 4);
+      const c = b * b + k * k;
+      const den = add(pow(x, 2), mul(2 * b, x), c);
+      const shifted = add(x, b);
+      const answer = mul(frac(1, k), arctan(div(shifted, k)));
+      return {
+        f: div(1, den),
+        answer,
+        wrong: [
+          { expr: arctan(div(shifted, k)), mistake: `The factor $\\frac{1}{${k}}$ is missing: $\\int \\frac{1}{u^{2}+${k}^{2}}\\,du = \\frac{1}{${k}}\\arctan\\frac{u}{${k}}$.` },
+          { expr: mul(frac(1, k), arctan(div(x, k))), mistake: `The shift was dropped: after completing the square the argument is $\\frac{${tex(shifted)}}{${k}}$.` },
+          { expr: mul(frac(1, k), arctan(shifted)), mistake: `The argument must be divided by $${k}$: it is $\\frac{${tex(shifted)}}{${k}}$.` },
+          { expr: mul(frac(1, k), arctan(div(add(x, -b), k))), mistake: `Sign error in the shift: $x^{2}+${tex(mul(2 * b, x))}$ completes to $(${tex(shifted)})^{2}$.` },
+          { expr: mul(frac(1, k * k), arctan(div(shifted, k))), mistake: `The factor is $\\frac{1}{${k}}$, not $\\frac{1}{${k * k}}$.` },
+        ],
+        steps: [
+          `Complete the square: $${tex(den)} = (${tex(shifted)})^{2} + ${c - b * b}$, since $${c} - ${b * b} = ${k * k} = ${k}^{2}$.`,
+          `Let $u = ${tex(shifted)}$, so $du = dx$ and the integral is $\\int \\frac{1}{u^{2}+${k}^{2}}\\,du$.`,
+          `$= \\frac{1}{${k}}\\arctan\\frac{u}{${k}}$`,
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ x² / (x² + a²) dx
+  {
+    id: 'i-invtrig-improper',
+    kind: 'integral',
+    level: 'hard',
+    topic: 'i-inverse-trig',
+    build(r) {
+      const a = r.int(2, 6);
+      const den = add(pow(x, 2), a * a);
+      const A = arctan(div(x, a));
+      const answer = sub(x, mul(a, A));
+      return {
+        f: div(pow(x, 2), den),
+        answer,
+        wrong: [
+          { expr: add(x, mul(a, A)), mistake: `Sign error: $\\frac{x^{2}}{x^{2}+${a * a}} = 1 - \\frac{${a * a}}{x^{2}+${a * a}}$, so the arctangent part is subtracted.` },
+          { expr: sub(x, mul(frac(1, a), A)), mistake: `The arctangent part is $${a * a}\\cdot\\frac{1}{${a}}\\arctan\\frac{x}{${a}} = ${a}\\arctan\\frac{x}{${a}}$, not divided by $${a}$.` },
+          { expr: sub(x, mul(a * a, A)), mistake: `The $${a * a}$ is divided by $${a}$ in the integral of $\\frac{1}{x^{2}+${a * a}}$, leaving $${a}$.` },
+          { expr: sub(x, mul(a, arctan(x))), mistake: `The argument must be $\\frac{x}{${a}}$, not $x$.` },
+          { expr: div(pow(x, 3), add(pow(x, 3), mul(3 * a * a, x))), mistake: 'A quotient cannot be integrated by integrating the top and the bottom separately. Divide first.' },
+        ],
+        steps: [
+          `The top has the same degree as the bottom, so divide first: $\\frac{x^{2}}{x^{2}+${a * a}} = 1 - \\frac{${a * a}}{x^{2}+${a * a}}$.`,
+          `$\\int \\left(1 - \\frac{${a * a}}{x^{2}+${a * a}}\\right)dx = x - ${a * a}\\int \\frac{1}{x^{2}+${a * a}}\\,dx$`,
+          `Use $\\int \\frac{1}{x^{2}+${a}^{2}}\\,dx = \\frac{1}{${a}}\\arctan\\frac{x}{${a}}$, so the second term is $${a}\\arctan\\frac{x}{${a}}$.`,
           `$= ${tex(answer)} + C$`,
         ],
       };

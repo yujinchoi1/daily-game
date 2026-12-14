@@ -39,3 +39,6 @@
 .solution-topic { color: var(--muted); font-size: 0.875rem; }
 
 .tally { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Full-size fractions need more room between the lines of a solution */
+.solution p, .study .notice span { line-height: 1.9; }

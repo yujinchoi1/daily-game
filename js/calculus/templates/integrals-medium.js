@@ -1,4 +1,5 @@
-// Integral templates, medium level: the reverse chain rule.
+// Integral templates, medium level: the reverse chain rule and
+// simple substitutions of the form f'(x)/f(x).
 // How templates work is explained in index.js.
 
 import { x, add, sub, neg, mul, div, pow, frac, sin, cos, tan, sec, csc, cot, exp, ln, lnabs, sqrt, tex } from '../expr.js';
@@ -274,6 +275,63 @@ export default [
           'Integrate term by term, dividing each by the derivative of its inside.',
           `$\\int \\sin(${tex(mul(a, x))})\\,dx = ${tex(mul(frac(-1, a), cos(mul(a, x))))}$ and $\\int e^{${tex(mul(b, x))}}\\,dx = ${tex(mul(frac(1, b), exp(mul(b, x))))}$.`,
           `$\\int \\left(${tex(f)}\\right)\\,dx = ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ x / (x² + a) dx
+  {
+    id: 'i-sub-x-over-quadratic',
+    kind: 'integral',
+    level: 'medium',
+    topic: 'i-substitution',
+    build(r) {
+      const a = r.int(1, 9);
+      const u = add(pow(x, 2), a);
+      const answer = mul(frac(1, 2), ln(u));
+      return {
+        f: div(x, u),
+        answer,
+        wrong: [
+          { expr: ln(u), mistake: `The factor $\\frac{1}{2}$ is missing: $\\frac{du}{dx} = 2x$, so $x\\,dx = \\frac{du}{2}$.` },
+          { expr: mul(2, ln(u)), mistake: 'Since $x\\,dx = \\frac{du}{2}$, the factor is $\\frac{1}{2}$, not $2$.' },
+          { expr: mul(frac(1, 2), ln(x)), mistake: `The logarithm must be of the whole denominator $${tex(u)}$, not just of $x$.` },
+          { expr: mul(frac(1, 2), ln(pow(x, 2))), mistake: `The constant $${a}$ was dropped. The logarithm is of the whole denominator $${tex(u)}$.` },
+          { expr: mul(frac(1, 2), pow(x, 2), ln(u)), mistake: 'A quotient cannot be integrated factor by factor. Use the substitution $u = ' + tex(u) + '$.' },
+        ],
+        steps: [
+          `Let $u = ${tex(u)}$, so $\\frac{du}{dx} = 2x$ and $x\\,dx = \\frac{du}{2}$.`,
+          '$\\int \\frac{1}{u}\\,\\frac{du}{2} = \\frac{1}{2}\\ln|u|$, and $u > 0$ here.',
+          `$= ${tex(answer)} + C$`,
+        ],
+      };
+    },
+  },
+
+  // ∫ e^x / (e^x + a) dx
+  {
+    id: 'i-sub-exp-over-exp-plus',
+    kind: 'integral',
+    level: 'medium',
+    topic: 'i-substitution',
+    build(r) {
+      const a = r.int(1, 9);
+      const u = add(exp(x), a);
+      const answer = ln(u);
+      return {
+        f: div(exp(x), u),
+        answer,
+        wrong: [
+          { expr: ln(add(x, a)), mistake: `The logarithm must be of the whole denominator $${tex(u)}$, with $e^{x}$ kept.` },
+          { expr: mul(exp(x), ln(u)), mistake: 'A quotient cannot be integrated factor by factor. Use the substitution $u = ' + tex(u) + '$.' },
+          { expr: mul(frac(1, a), ln(u)), mistake: `No factor of $\\frac{1}{${a}}$ appears: $\\frac{du}{dx} = e^{x}$ exactly cancels the numerator.` },
+          { expr: div(mul(a, exp(x)), pow(u, 2)), mistake: 'That is the derivative. Use the substitution $u = ' + tex(u) + '$ and integrate $\\frac{1}{u}$.' },
+        ],
+        steps: [
+          `Let $u = ${tex(u)}$, so $\\frac{du}{dx} = e^{x}$ and $e^{x}\\,dx = du$.`,
+          '$\\int \\frac{1}{u}\\,du = \\ln|u|$, and $u > 0$ here.',
+          `$= ${tex(answer)} + C$`,
         ],
       };
     },

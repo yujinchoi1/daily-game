@@ -3,7 +3,8 @@
 import { el, page } from '../ui/dom.js';
 import { lineChart } from '../ui/linechart.js';
 import { TOPICS, KINDS, topicName } from './generator.js';
-import { loadCalculus, topicTable, accuracySeries, overall, RECENT } from './progress.js';
+import { resetSection } from '../ui/reset.js';
+import { loadCalculus, clearAnswers, topicTable, accuracySeries, overall, RECENT } from './progress.js';
 
 const shortDay = (day) => {
   const [y, m, d] = day.split('-').map(Number);
@@ -153,5 +154,14 @@ export function calculusStatsScreen({ outlet }) {
   outlet.append(page(header,
     el('div', { class: 'field' }, el('label', { for: 'calc-stats-topic' }, 'Topic'), picker),
     results,
+    resetSection({
+      what: 'every saved calculus answer',
+      keeps: 'Your chosen question kinds and levels stay.',
+      onReset() {
+        clearAnswers();
+        outlet.replaceChildren();
+        calculusStatsScreen({ outlet });   // draw the screen again, now empty
+      },
+    }),
   ));
 }

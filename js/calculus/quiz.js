@@ -13,8 +13,16 @@ export function calculusQuizScreen({ outlet }) {
   const tallyText = el('span', { class: 'tally' });
   const stage = el('main', { class: 'content study' }, el('p', { class: 'muted' }, 'Loading…'));
 
+  // The Next button lives in a bar fixed to the bottom of the screen, so it is always
+  // in reach however long the worked solution is. It is hidden until a question is answered.
+  const nextButton = el('button', {
+    class: 'btn btn-primary btn-block', type: 'button', onclick: () => nextQuestion(),
+  }, 'Next question');
+  const nextBar = el('div', { class: 'action-bar', hidden: true },
+    el('div', { class: 'action-bar-inner' }, nextButton));
+
   outlet.append(
-    el('div', { class: 'page' },
+    el('div', { class: 'page has-action-bar' },
       el('header', { class: 'topbar' },
         el('a', { class: 'topbar-link topbar-start', href: '#/calculus' }, '‹ End'),
         el('h1', {}, 'Calculus'),
@@ -22,6 +30,7 @@ export function calculusQuizScreen({ outlet }) {
       ),
       stage,
     ),
+    nextBar,
   );
 
   let alive = true;
@@ -37,6 +46,7 @@ export function calculusQuizScreen({ outlet }) {
   }
 
   function nextQuestion() {
+    nextBar.hidden = true;
     const question = randomQuestion(ALL_TEMPLATES, settings);
     if (!question) {
       onKey = null;
@@ -77,21 +87,21 @@ export function calculusQuizScreen({ outlet }) {
       const sentence = el('span', {});
       const verdict = el('p', { class: `notice ${chosen.correct ? 'notice-good' : 'notice-bad'}` }, sentence);
       if (chosen.correct) sentence.textContent = 'Correct.';
-      else renderMixed(sentence, chosen.mistake);
+      else renderMixed(sentence, chosen.mistake, { fullSize: true });
 
-      // The worked solution, one line per step.
+      // The worked solution, one line per step, with fractions drawn at full size.
       const solution = el('div', { class: 'solution' },
         el('h2', {}, 'Worked solution'),
         question.steps.map((step) => {
           const line = el('p', {});
-          renderMixed(line, step);
+          renderMixed(line, step, { fullSize: true });
           return line;
         }),
         el('p', { class: 'solution-topic' }, `Topic: ${kindName(question.kind)}, ${topicName(question.topic).toLowerCase()}`),
       );
 
-      const nextButton = el('button', { class: 'btn btn-primary btn-block', type: 'button', onclick: nextQuestion }, 'Next question');
-      after.replaceChildren(verdict, solution, nextButton);
+      after.replaceChildren(verdict, solution);
+      nextBar.hidden = false;
       verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       onKey = (event) => {
         if (event.key === 'Enter' || event.key === 'ArrowRight') nextQuestion();

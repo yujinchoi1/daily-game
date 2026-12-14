@@ -4,7 +4,8 @@ import { el, page } from '../ui/dom.js';
 import { lineChart } from '../ui/linechart.js';
 import { loadBank, deckName } from './decks.js';
 import { dayString } from './srs.js';
-import { loadVocab, vocabStats, MATURE_DAYS } from './progress.js';
+import { resetSection } from '../ui/reset.js';
+import { loadVocab, saveVocab, resetProgress, vocabStats, MATURE_DAYS } from './progress.js';
 
 const WINDOW = 5;   // days averaged by the line on the chart
 
@@ -107,6 +108,17 @@ export function vocabStatsScreen({ outlet }) {
         ),
       ));
     }
+
+    sections.push(resetSection({
+      what: 'your vocabulary progress (every word learned, its review schedule and your accuracy history)',
+      keeps: 'Words you added yourself and your settings stay.',
+      onReset() {
+        resetProgress(state);
+        saveVocab(state);
+        outlet.replaceChildren();
+        vocabStatsScreen({ outlet });   // draw the screen again, now empty
+      },
+    }));
 
     body.replaceChildren(...sections);
   }, () => {

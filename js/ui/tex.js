@@ -52,7 +52,10 @@ export async function renderTex(target, latex, { display = false } = {}) {
  *   renderMixed(node, 'Use the chain rule with $u = 2x$.')
  * The parts between $ signs are drawn by KaTeX; the rest stays ordinary text.
  */
-export async function renderMixed(target, text) {
+export async function renderMixed(target, text, { fullSize = false } = {}) {
+  // fullSize draws fractions and sums at their full height (LaTeX's \displaystyle)
+  // while keeping the maths in line with the words.
+  const prefix = fullSize ? '\\displaystyle ' : '';
   const parts = text.split('$');
   // Show the plain text straight away, then swap in the drawn maths once KaTeX is ready.
   target.textContent = parts.join('');
@@ -61,7 +64,7 @@ export async function renderMixed(target, text) {
     target.replaceChildren(...parts.map((part, i) => {
       if (i % 2 === 0) return document.createTextNode(part);
       const span = document.createElement('span');
-      katex.render(part, span, { throwOnError: false });
+      katex.render(prefix + part, span, { throwOnError: false });
       return span;
     }));
   } catch {

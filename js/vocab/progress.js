@@ -139,6 +139,12 @@ export function recordReview(state, id, quality, today) {
   state.cards[id] = review(state.cards[id], quality, today);
 }
 
+/** Forget all learning progress and history. Your own words and your settings are kept. */
+export function resetProgress(state) {
+  state.cards = {};
+  state.days = {};
+}
+
 /** Remove one of your own words, together with its progress. */
 export function removeCustomWord(state, id) {
   state.custom = state.custom.filter((word) => word.id !== id);
