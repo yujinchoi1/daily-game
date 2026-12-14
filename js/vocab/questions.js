@@ -79,9 +79,20 @@ export function splitExample(example) {
   return { before: match[1], marked: match[2], after: match[3] };
 }
 
-/** Which question types a word supports. The gap type needs an example sentence. */
+/**
+ * The example sentences that can be used for a fill-the-gap question: only those where the
+ * word appears exactly as it is shown in the options. A sentence with "blandishments" is
+ * left out, because the option "blandishment" would not fit its gap.
+ */
+export function gapExamples(word) {
+  return word.examples.filter(
+    (example) => splitExample(example).marked.toLowerCase() === word.word.toLowerCase(),
+  );
+}
+
+/** Which question types a word supports. The gap type needs a usable example sentence. */
 export function typesFor(word) {
-  return word.examples.length ? ['definition', 'word', 'gap'] : ['definition', 'word'];
+  return gapExamples(word).length ? ['definition', 'word', 'gap'] : ['definition', 'word'];
 }
 
 /**
@@ -103,7 +114,7 @@ export function makeQuestion(word, words, type, rng = Math.random) {
   if (type === 'word') {
     return { ...question, title: 'Which word means this?', definition: word.definition, pos: word.pos };
   }
-  const { before, after } = splitExample(pick(rng, word.examples));
+  const { before, after } = splitExample(pick(rng, gapExamples(word)));
   return { ...question, title: 'Which word fits the gap?', sentence: `${before}${BLANK}${after}` };
 }
 

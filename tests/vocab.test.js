@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 
 import { GRADE, dayString, addDays, learnCard, knownCard, review, isDue } from '../js/vocab/srs.js';
 import {
-  BLANK, related, pickDistractors, makeQuestion, makeRandomQuestion, typesFor, splitExample,
+  BLANK, related, pickDistractors, makeQuestion, makeRandomQuestion, typesFor, splitExample, gapExamples,
 } from '../js/vocab/questions.js';
 import { markWord, buildCustomWord } from '../js/vocab/decks.js';
 import {
@@ -132,6 +132,33 @@ test('the correct option is not always in the same place', () => {
     positions.add(makeRandomQuestion(byId('laconic'), WORDS, rng).options.findIndex((o) => o.correct));
   }
   assert.equal(positions.size, 4);
+});
+
+test('fill-the-gap only uses sentences where the word is in its base form', () => {
+  const rng = seededRng(21);
+  // "blandishment" appears only as "blandishments" in its examples, so it gets no gap question.
+  const plural = byId('blandishment');
+  assert.deepEqual(gapExamples(plural), []);
+  assert.deepEqual(typesFor(plural), ['definition', 'word']);
+  for (let i = 0; i < 30; i++) assert.notEqual(makeRandomQuestion(plural, WORDS, rng).type, 'gap');
+
+  // "demur" has one base-form sentence and one with "demurred": only the first may be used.
+  const mixed = { ...byId('laconic'), id: 'demur', word: 'demur', examples: ['He {demurred} politely.', 'Few would {demur} at that.'] };
+  assert.deepEqual(gapExamples(mixed), ['Few would {demur} at that.']);
+  for (let i = 0; i < 30; i++) {
+    assert.equal(makeQuestion(mixed, WORDS, 'gap', rng).sentence, `Few would ${BLANK} at that.`);
+  }
+
+  // Across the whole bank: whenever a gap question is made, the answer fits the gap exactly.
+  for (const word of WORDS) {
+    if (!typesFor(word).includes('gap')) continue;
+    for (let i = 0; i < 4; i++) {
+      const q = makeQuestion(word, WORDS, 'gap', rng);
+      const filled = q.sentence.replace(BLANK, word.word).toLowerCase();
+      const originals = word.examples.map((e) => e.replace(/[{}]/g, '').toLowerCase());
+      assert.ok(originals.includes(filled), `${word.word}: "${q.sentence}"`);
+    }
+  }
 });
 
 test('splitExample finds the marked word', () => {
