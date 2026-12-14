@@ -5,14 +5,19 @@
 //   {
 //     settings: { modes, level, seconds, customSeconds, custom },   the last settings used
 //     rounds:   [{ t, modes, level, seconds, ranges, score, skips }]   every finished round, oldest first
+//     skipped:  { 'mul:12,19': { mode, parts, count, right, last } }   every question ever skipped
 //   }
 // "t" is the date and time as text, e.g. "2026-12-14T09:30:00.000Z".
 // "ranges" holds the custom number ranges that were used (null for Easy, Medium, Hard).
 // "skips" is how many questions were skipped in that round.
+// In "skipped", each entry is one question: "count" is how often it was skipped, "right" how
+// often it has been answered correctly since first being skipped, "last" when it was last skipped.
+// Only the mode and numbers are saved; the wording and answer are rebuilt when needed.
 
 import { load, save } from '../store.js';
 import {
   PRESETS, FOUR_OPERATIONS, cleanModes, cleanRanges, relevantRanges, modesText, levelName, rangesText,
+  buildQuestion, questionKey, isValidQuestion,
 } from './questions.js';
 
 /** The rolling average looks at this many rounds. */
@@ -48,11 +53,28 @@ function upgradeRound(round) {
   return { ...rest, modes: modesFromOld(round), ranges: round.ranges ?? null, skips: round.skips ?? 0 };
 }
 
+/** Keep only well-formed entries of the saved skipped-question list. */
+function upgradeSkipped(saved) {
+  const skipped = {};
+  for (const entry of Object.values(saved ?? {})) {
+    if (!entry || !isValidQuestion(entry.mode, entry.parts)) continue;
+    skipped[questionKey(entry.mode, entry.parts)] = {
+      mode: entry.mode,
+      parts: entry.parts,
+      count: entry.count ?? 1,
+      right: entry.right ?? 0,
+      last: entry.last ?? null,
+    };
+  }
+  return skipped;
+}
+
 export function loadMaths() {
   const saved = load('maths', {}) ?? {};
   return {
     settings: upgradeSettings(saved.settings),
     rounds: Array.isArray(saved.rounds) ? saved.rounds.map(upgradeRound) : [],
+    skipped: upgradeSkipped(saved.skipped),
   };
 }
 
@@ -83,9 +105,54 @@ export function addRound(settings, score, skips = 0, now = new Date()) {
   return round;
 }
 
-/** Delete every saved round. The settings are kept. */
+/** Delete every saved round and the list of skipped questions. The settings are kept. */
 export function clearRounds() {
-  save('maths', { ...loadMaths(), rounds: [] });
+  save('maths', { ...loadMaths(), rounds: [], skipped: {} });
+}
+
+// ---------- skipped questions ----------
+
+/**
+ * Update the list of skipped questions after a round.
+ *   skippedNow: the questions skipped in the round (each has mode and parts)
+ *   solvedNow:  the questions answered correctly in the round
+ * A skipped question is added, or its count goes up. A correct answer to a question
+ * that is already on the list counts towards its "right" total.
+ */
+export function recordSkipProgress(skippedNow, solvedNow, now = new Date()) {
+  const data = loadMaths();
+  for (const { mode, parts } of skippedNow) {
+    const key = questionKey(mode, parts);
+    data.skipped[key] ??= { mode, parts, count: 0, right: 0, last: null };
+    data.skipped[key].count += 1;
+    data.skipped[key].last = now.toISOString();
+  }
+  for (const { mode, parts } of solvedNow) {
+    const entry = data.skipped[questionKey(mode, parts)];
+    if (entry) entry.right += 1;
+  }
+  save('maths', data);
+}
+
+/**
+ * The skipped questions as a list, most-skipped first (ties: most recently skipped first).
+ * Each: { key, mode, parts, text, answer, note, count, right, last }
+ */
+export function skipList(skipped) {
+  return Object.entries(skipped)
+    .map(([key, entry]) => ({ key, ...buildQuestion(entry.mode, entry.parts), ...entry }))
+    .sort((a, b) => b.count - a.count || (a.last < b.last ? 1 : -1));
+}
+
+/**
+ * The skipped questions as input for a practice round: [{ mode, parts, weight }].
+ * A question skipped more often than it has since been answered gets a bigger weight,
+ * so it comes up more; one that has been answered as often as skipped still appears now and then.
+ */
+export function practicePool(skipped) {
+  return Object.values(skipped).map(({ mode, parts, count, right }) => ({
+    mode, parts, weight: 1 + 2 * Math.max(0, count - right),
+  }));
 }
 
 // ---------- grouping ----------

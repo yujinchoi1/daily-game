@@ -59,8 +59,8 @@ This runs every file in `tests/` with Node's built-in test runner. Nothing needs
 | `js/ui/linechart.js` | Progress chart drawn as SVG: a dot per result, a line for the rolling average. |
 | `js/home/home.js` | Home screen with the four tiles. |
 | `js/settings/backup.js` | Backup screen: export and import. |
-| `js/maths/questions.js` | Makes mental maths questions for every mode and difficulty. |
-| `js/maths/scores.js` | Saved rounds, personal best, rolling average. |
+| `js/maths/questions.js` | Makes mental maths questions for every mode and difficulty, and practice questions from skipped ones. |
+| `js/maths/scores.js` | Saved rounds, personal best, rolling average, and the list of skipped questions. |
 | `js/maths/setup.js` | Choose mode, difficulty and round length. |
 | `js/maths/game.js` | The timed round. |
 | `js/maths/stats.js` | Stats screen: best, recent average, chart, tables. |

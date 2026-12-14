@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { setBackend, memoryBackend, load } from '../js/store.js';
-import { loadMaths, addRound, saveSettings, clearRounds, DEFAULT_SETTINGS } from '../js/maths/scores.js';
+import { loadMaths, addRound, saveSettings, clearRounds, recordSkipProgress, DEFAULT_SETTINGS } from '../js/maths/scores.js';
+import { buildQuestion } from '../js/maths/questions.js';
 import { loadVocab, saveVocab, recordIntroduced, recordAnswer, resetProgress } from '../js/vocab/progress.js';
 import { loadCalculus, recordAnswer as recordCalculus, clearAnswers, saveSettings as saveCalculusSettings } from '../js/calculus/progress.js';
 
@@ -16,6 +17,7 @@ function fillEverything() {
   saveSettings({ ...DEFAULT_SETTINGS, modes: ['mul', 'div'], level: 'hard' });
   addRound(loadMaths().settings, 12);
   addRound(loadMaths().settings, 15);
+  recordSkipProgress([buildQuestion('mul', [19, 12])], []);
 
   const vocab = loadVocab();
   vocab.settings = { categories: ['business'], newPerDay: 20 };
@@ -28,11 +30,12 @@ function fillEverything() {
   recordCalculus({ templateId: 't', topic: 'i-parts', kind: 'integral', level: 'hard' }, true);
 }
 
-test('resetting maths deletes the rounds and keeps the settings', () => {
+test('resetting maths deletes the rounds and skipped questions and keeps the settings', () => {
   fillEverything();
   clearRounds();
   const maths = loadMaths();
   assert.deepEqual(maths.rounds, []);
+  assert.deepEqual(maths.skipped, {}, 'the list of skipped questions is cleared too');
   assert.deepEqual(maths.settings.modes, ['mul', 'div']);
   assert.equal(maths.settings.level, 'hard');
   // The other modes are untouched.

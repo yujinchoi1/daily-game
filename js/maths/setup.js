@@ -20,7 +20,8 @@ const RANGE_LABELS = {
 };
 
 export function mathsSetupScreen({ outlet }) {
-  const { settings, rounds } = loadMaths();
+  const { settings, rounds, skipped } = loadMaths();
+  const skipCount = Object.keys(skipped).length;   // different questions skipped so far
   let lengthChoice = [60, 120].includes(settings.seconds) ? String(settings.seconds) : 'custom';
   let boxesShown = null;   // which set of custom controls is on screen
 
@@ -183,6 +184,21 @@ export function mathsSetupScreen({ outlet }) {
     go('/maths/play');
   }
 
+  // ----- practising skipped questions -----
+  // A practice round ignores the modes and difficulty above: it asks the questions you
+  // have skipped before, mixed with similar ones. It does use the round length.
+  function startPractice() {
+    saveSettings(settings);
+    go('/maths/play?practice=1');
+  }
+  const practiceButton = el('button', {
+    class: 'btn btn-block', type: 'button', disabled: skipCount === 0, onclick: startPractice,
+  }, 'Practise my skips');
+  const practiceNote = el('p', { class: 'muted small' }, skipCount
+    ? `A round made from the ${skipCount} ${skipCount === 1 ? 'question' : 'questions'} you have skipped, mixed with similar ones. `
+      + 'It uses the round length above and is not added to your scores.'
+    : 'Questions you skip during a round are remembered. Once you have skipped some, you can practise them here.');
+
   refresh();
 
   outlet.append(
@@ -195,6 +211,7 @@ export function mathsSetupScreen({ outlet }) {
       el('div', { class: 'stack' }, levelChips.element, examples, customBox),
       el('div', { class: 'stack' }, lengthChips.element, secondsRow),
       el('div', { class: 'stack' }, startButton, bestLine),
+      el('div', { class: 'stack' }, practiceButton, practiceNote),
     ),
   );
 }

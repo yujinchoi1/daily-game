@@ -1,11 +1,19 @@
 // game.js: one timed round of mental maths.
 // The next question appears the moment the typed answer is right; there is no Enter key.
+//
+// There are two kinds of round. A normal round asks questions from the chosen modes and
+// its score is saved. A practice round (address ends in ?practice=1) asks the questions
+// you have skipped before, mixed with similar ones; its score is not saved.
 
 import { el } from '../ui/dom.js';
 import { keypad } from '../ui/keypad.js';
 import { go } from '../router.js';
-import { makeQuestion, isCorrect, modesText, levelName } from './questions.js';
-import { loadMaths, addRound, roundsFor, judgeScore, groupOf } from './scores.js';
+import {
+  makeQuestion, makePracticeQuestion, questionKey, isCorrect, modesText, levelName,
+} from './questions.js';
+import {
+  loadMaths, addRound, roundsFor, judgeScore, groupOf, recordSkipProgress, practicePool,
+} from './scores.js';
 
 const COUNTDOWN_FROM = 3;       // "3, 2, 1" before the clock starts
 const COUNTDOWN_STEP_MS = 700;
@@ -28,9 +36,11 @@ function questionNode(question) {
   );
 }
 
-export function mathsGameScreen({ outlet }) {
-  const { settings } = loadMaths();
-  if (!settings.modes.length) {   // nothing selected: go back and choose
+export function mathsGameScreen({ outlet, params }) {
+  const { settings, skipped: skippedBefore } = loadMaths();
+  const practice = params.practice === '1';
+  // Nothing to ask (no modes chosen, or nothing skipped yet): go back to the setup screen.
+  if (practice ? !Object.keys(skippedBefore).length : !settings.modes.length) {
     go('/maths');
     return undefined;
   }
@@ -40,7 +50,10 @@ export function mathsGameScreen({ outlet }) {
   // phase is 'reveal': the clock keeps running but typing is ignored.
   let phase = 'countdown';
   let score = 0;
-  let skipped = [];          // the questions skipped this round: [{ text, answer, note }]
+  let skipped = [];          // the questions skipped this round
+  let solved = [];           // questions from the skipped list answered correctly this round
+  let onSkipList = new Set(); // names of the questions on the skipped list (see questionKey)
+  let pool = [];             // practice rounds: the questions to draw from
   let revealTimer = null;
   let typed = '';
   let question = null;
@@ -82,7 +95,9 @@ export function mathsGameScreen({ outlet }) {
   }
 
   function nextQuestion() {
-    question = makeQuestion(settings, Math.random, question?.text);
+    question = practice
+      ? makePracticeQuestion(pool, Math.random, question?.text)
+      : makeQuestion(settings, Math.random, question?.text);
     typed = '';
     questionText.replaceChildren(questionNode(question));
     noteText.textContent = question.note ?? '';
@@ -97,7 +112,8 @@ export function mathsGameScreen({ outlet }) {
   function skip() {
     if (phase !== 'playing') return;
     phase = 'reveal';
-    skipped.push({ text: question.text, answer: question.answer, note: question.note });
+    skipped.push(question);
+    onSkipList.add(questionKey(question.mode, question.parts));
     typed = '';
     answerText.textContent = String(question.answer);
     answerText.classList.remove('empty');
@@ -117,6 +133,11 @@ export function mathsGameScreen({ outlet }) {
     phase = 'countdown';
     score = 0;
     skipped = [];
+    solved = [];
+    // Read the skipped list afresh: the last round may have added to it.
+    const saved = loadMaths().skipped;
+    onSkipList = new Set(Object.keys(saved));
+    pool = practicePool(saved);
     typed = '';
     question = null;
     showScore();
@@ -174,12 +195,20 @@ export function mathsGameScreen({ outlet }) {
     skipButton.hidden = true;
     stage.classList.add('is-done');   // the summary may be long, so the stage can scroll
 
-    // Compare with earlier rounds at exactly the same settings, then save this one.
-    const earlier = roundsFor(loadMaths().rounds, groupOf(settings));
-    const { kind, previousBest } = judgeScore(earlier, score);
-    addRound(settings, score, skipped.length);
+    // A normal round is compared with earlier rounds at exactly the same settings, then
+    // saved. A practice round is not: its questions change, so its scores cannot be compared.
+    let kind = 'practice';
+    let previousBest = null;
+    if (!practice) {
+      const earlier = roundsFor(loadMaths().rounds, groupOf(settings));
+      ({ kind, previousBest } = judgeScore(earlier, score));
+      addRound(settings, score, skipped.length);
+    }
+    // Either way, remember what was skipped, and which skipped questions were answered this time.
+    recordSkipProgress(skipped, solved);
 
     const messages = {
+      practice: el('p', { class: 'notice' }, 'Practice rounds are not added to your scores.'),
       first: el('p', { class: 'notice' }, 'First round at these settings. This is the score to beat.'),
       best: el('p', { class: 'notice notice-good' },
         el('span', {}, el('strong', {}, 'New personal best! '), `Your previous best was ${previousBest}.`)),
@@ -187,13 +216,15 @@ export function mathsGameScreen({ outlet }) {
       below: el('p', { class: 'notice' }, `Your personal best is ${previousBest}.`),
     };
 
-    const againButton = el('button', { class: 'btn btn-primary', type: 'button', onclick: playAgain }, 'Play again');
+    const againButton = el('button', { class: 'btn btn-primary', type: 'button', onclick: playAgain },
+      practice ? 'Practise again' : 'Play again');
     stage.replaceChildren(
       el('div', { class: 'result' },
         el('h2', { class: 'muted' }, 'Time is up'),
         el('p', { class: 'result-score' }, String(score)),
-        el('p', { class: 'muted small' },
-          `correct in ${settings.seconds} s · ${modesText(settings.modes)} · ${levelName(settings.level)}`),
+        el('p', { class: 'muted small' }, practice
+          ? `correct in ${settings.seconds} s · Practising your skips`
+          : `correct in ${settings.seconds} s · ${modesText(settings.modes)} · ${levelName(settings.level)}`),
         el('p', { class: 'muted small' },
           skipped.length ? `${skipped.length} skipped` : 'None skipped'),
         messages[kind],
@@ -235,6 +266,7 @@ export function mathsGameScreen({ outlet }) {
 
     if (isCorrect(typed, question.answer)) {
       score += 1;
+      if (onSkipList.has(questionKey(question.mode, question.parts))) solved.push(question);
       showScore();
       nextQuestion();
     } else {

@@ -7,7 +7,7 @@ import { chipGroup } from '../ui/chips.js';
 import { lineChart } from '../ui/linechart.js';
 import { resetSection } from '../ui/reset.js';
 import {
-  clearRounds, skipStats,
+  clearRounds, skipStats, skipList,
   loadMaths, summarise, roundsFor, groupOf, groupKey, groupText,
   rollingAverage, recentTrend, bestScore, WINDOW,
 } from './scores.js';
@@ -37,8 +37,38 @@ function changeLine(change) {
     `${up ? '▲ +' : '▼ −'}${oneDecimal(Math.abs(rounded))} vs previous ${WINDOW}`);
 }
 
+const SKIPS_SHOWN = 10;
+
+/**
+ * The questions skipped most often, across all settings. "Right since" counts the times
+ * a question has been answered correctly after first being skipped, in any round.
+ */
+function skippedSection(skipped) {
+  const list = skipList(skipped);
+  if (!list.length) return null;
+  const shown = list.slice(0, SKIPS_SHOWN);
+  return el('section', { class: 'card' },
+    el('h2', {}, 'Questions you skip most'),
+    el('table', { class: 'table' },
+      el('thead', {}, el('tr', {},
+        el('th', {}, 'Question'), el('th', { class: 'right' }, 'Skipped'), el('th', { class: 'right' }, 'Right since'))),
+      el('tbody', {}, shown.map((item) => el('tr', {},
+        el('td', {}, item.text, el('span', { class: 'muted' }, ` = ${item.answer}`)),
+        el('td', { class: 'right num' }, `${item.count}×`),
+        el('td', { class: 'right num' }, `${item.right}×`),
+      ))),
+    ),
+    el('p', { class: 'muted small' },
+      list.length > shown.length
+        ? `The ${shown.length} most skipped of ${list.length} different questions, from all settings.`
+        : `${list.length} different ${list.length === 1 ? 'question' : 'questions'} skipped so far, from all settings.`),
+    el('div', { class: 'btn-row' },
+      el('a', { class: 'btn', href: '#/maths/play?practice=1' }, 'Practise my skips')),
+  );
+}
+
 export function mathsStatsScreen({ outlet }) {
-  const { rounds, settings } = loadMaths();
+  const { rounds, settings, skipped } = loadMaths();
   const header = { title: 'Maths stats', back: { href: '#/maths', label: 'Maths' } };
 
   if (!rounds.length) {
@@ -188,8 +218,9 @@ export function mathsStatsScreen({ outlet }) {
       rangeChips.element,
     ),
     results,
+    skippedSection(skipped),
     resetSection({
-      what: 'every saved mental maths round, for all modes and settings,',
+      what: 'every saved mental maths round, for all modes and settings, and your list of skipped questions',
       keeps: 'Your chosen modes and difficulty stay.',
       onReset() {
         clearRounds();

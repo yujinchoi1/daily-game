@@ -2,8 +2,9 @@
 // so the tests can run it in Node.
 //
 // A question looks like:
-//   { text: '47 + 38', answer: 85 }
-//   { text: '3/8', answer: 0.375, fraction: { top: 3, bottom: 8 }, note: 'as a decimal' }
+//   { mode: 'add', parts: [47, 38], text: '47 + 38', answer: 85 }
+//   { mode: 'fraction', parts: [3, 8], text: '3/8', answer: 0.375,
+//     fraction: { top: 3, bottom: 8 }, note: 'as a decimal' }
 
 export const MODES = [
   { id: 'add',      name: 'Addition' },
@@ -159,60 +160,86 @@ function terminates(bottom) {
   return n === 1;
 }
 
-// ---------- one maker per mode ----------
+// ---------- building a question from its numbers ----------
+// A question is fully described by its mode and its numbers ("parts"):
+//   add      [a, b]         a + b
+//   sub      [a, b]         (a + b) − a      an addition run backwards, so never negative
+//   mul      [a, b]         a × b
+//   div      [a, b]         (a × b) ÷ a      a multiplication run backwards, so always whole
+//   square   [n]            n²
+//   percent  [p, amount]    p% of amount
+//   fraction [top, bottom]  top/bottom as a decimal
+// Saving just the mode and parts is enough to bring a question back later, which is how
+// skipped questions are remembered.
+
+/** Build the question for a mode and its numbers. */
+export function buildQuestion(mode, parts) {
+  const [a, b] = parts;
+  const question = { mode, parts };
+  switch (mode) {
+    case 'add': return { ...question, text: `${a} + ${b}`, answer: a + b };
+    case 'sub': return { ...question, text: `${a + b} − ${a}`, answer: b };
+    case 'mul': return { ...question, text: `${a} × ${b}`, answer: a * b };
+    case 'div': return { ...question, text: `${a * b} ÷ ${a}`, answer: b };
+    case 'square': return { ...question, text: `${a}²`, answer: a * a };
+    case 'percent': return { ...question, text: `${a}% of ${b}`, answer: tidy((a * b) / 100) };
+    case 'fraction': {
+      const exact = terminates(b);
+      return {
+        ...question,
+        text: `${a}/${b}`,
+        fraction: { top: a, bottom: b },
+        answer: exact ? tidy(a / b, 6) : tidy(a / b, 3),
+        note: exact ? 'as a decimal' : 'as a decimal, to 3 d.p.',
+      };
+    }
+    default: throw new Error(`Unknown mode: ${mode}`);
+  }
+}
+
+/** Is this a mode and a set of numbers that buildQuestion can use? (Guards saved data.) */
+export function isValidQuestion(mode, parts) {
+  const wanted = { add: 2, sub: 2, mul: 2, div: 2, square: 1, percent: 2, fraction: 2 }[mode];
+  return Boolean(wanted) && Array.isArray(parts) && parts.length === wanted
+    && parts.every((n) => Number.isFinite(n) && n >= 0)
+    && !(mode === 'div' && parts[0] === 0) && !(mode === 'fraction' && parts[1] === 0);
+}
+
+/**
+ * A name for a question that is the same however it is written:
+ * 19 × 12 and 12 × 19 are one question, and so are 7 + 5 and 5 + 7.
+ */
+export function questionKey(mode, parts) {
+  const ordered = mode === 'add' || mode === 'mul' ? [...parts].sort((x, y) => x - y) : parts;
+  return `${mode}:${ordered.join(',')}`;
+}
+
+// ---------- choosing the numbers at random: one chooser per mode ----------
 // Each takes: rng, the number ranges, and the preset used for percentages and fractions.
 
-const makers = {
-  add(rng, r) {
-    const a = randInt(rng, r.add.min, r.add.max);
-    const b = randInt(rng, r.add.min, r.add.max);
-    return { text: `${a} + ${b}`, answer: a + b };
-  },
-
-  // An addition run backwards, so the answer is never negative.
-  sub(rng, r) {
-    const a = randInt(rng, r.add.min, r.add.max);
-    const b = randInt(rng, r.add.min, r.add.max);
-    return { text: `${a + b} − ${a}`, answer: b };
-  },
+const choosers = {
+  add: (rng, r) => [randInt(rng, r.add.min, r.add.max), randInt(rng, r.add.min, r.add.max)],
+  sub: (rng, r) => [randInt(rng, r.add.min, r.add.max), randInt(rng, r.add.min, r.add.max)],
 
   mul(rng, r) {
     const a = randInt(rng, r.mulA.min, r.mulA.max);
     const b = randInt(rng, r.mulB.min, r.mulB.max);
-    const [first, second] = rng() < 0.5 ? [a, b] : [b, a];   // show either order
-    return { text: `${first} × ${second}`, answer: a * b };
+    return rng() < 0.5 ? [a, b] : [b, a];   // show either order
   },
 
-  // A multiplication run backwards, so the answer is always a whole number.
-  div(rng, r) {
-    const a = randInt(rng, r.mulA.min, r.mulA.max);
-    const b = randInt(rng, r.mulB.min, r.mulB.max);
-    return { text: `${a * b} ÷ ${a}`, answer: b };
-  },
-
-  square(rng, r) {
-    const n = randInt(rng, r.square.min, r.square.max);
-    return { text: `${n}²`, answer: n * n };
-  },
+  div: (rng, r) => [randInt(rng, r.mulA.min, r.mulA.max), randInt(rng, r.mulB.min, r.mulB.max)],
+  square: (rng, r) => [randInt(rng, r.square.min, r.square.max)],
 
   percent(rng, r, preset) {
     const { percents, baseMax } = PERCENTS[preset];
-    const percent = pick(rng, percents);
-    const base = 20 * randInt(rng, 1, baseMax / 20);
-    return { text: `${percent}% of ${base}`, answer: tidy((percent * base) / 100) };
+    return [pick(rng, percents), 20 * randInt(rng, 1, baseMax / 20)];
   },
 
   fraction(rng, r, preset) {
     const bottom = pick(rng, DENOMINATORS[preset]);
     let top;
     do { top = randInt(rng, 1, bottom - 1); } while (gcd(top, bottom) !== 1);   // lowest terms only
-    const exact = terminates(bottom);
-    return {
-      text: `${top}/${bottom}`,
-      fraction: { top, bottom },
-      answer: exact ? tidy(top / bottom, 6) : tidy(top / bottom, 3),
-      note: exact ? 'as a decimal' : 'as a decimal, to 3 d.p.',
-    };
+    return [top, bottom];
   },
 };
 
@@ -225,7 +252,70 @@ export function makeQuestionOf(mode, settings, rng = Math.random) {
   const isPreset = Boolean(PRESETS[level]);
   const ranges = isPreset ? PRESETS[level] : cleanRanges(custom);
   const preset = isPreset ? level : ranges.preset;
-  return makers[mode](rng, ranges, preset);
+  return buildQuestion(mode, choosers[mode](rng, ranges, preset));
+}
+
+// ---------- practising skipped questions ----------
+
+/**
+ * A question close to a given one: the same kind, with nearby numbers.
+ * For 19 × 12 this gives the likes of 18 × 13, 19 × 14 or 21 × 12.
+ */
+export function similarQuestion(mode, parts, rng = Math.random) {
+  // Move a number up or down by 1 or 2, never below `least`.
+  const nudge = (n, least = 2) => Math.max(least, n + pick(rng, [-2, -1, 1, 2]));
+
+  switch (mode) {
+    case 'add': case 'sub': case 'mul': case 'div': {
+      const change = pick(rng, ['first', 'second', 'both']);
+      return buildQuestion(mode, [
+        change === 'second' ? parts[0] : nudge(parts[0]),
+        change === 'first' ? parts[1] : nudge(parts[1]),
+      ]);
+    }
+    case 'square':
+      return buildQuestion(mode, [nudge(parts[0])]);
+    case 'percent': {
+      const [percent, amount] = parts;
+      // Either the same percentage of a nearby amount (amounts go in steps of 20,
+      // which keeps the answers tidy) ...
+      if (rng() < 0.5) {
+        return buildQuestion(mode, [percent, Math.max(20, amount + 20 * pick(rng, [-2, -1, 1, 2]))]);
+      }
+      // ... or the next percentage up or down in the same difficulty's list.
+      const list = Object.values(PERCENTS).map((p) => p.percents).find((l) => l.includes(percent)) ?? [percent];
+      const at = Math.min(list.length - 1, Math.max(0, list.indexOf(percent) + pick(rng, [-1, 1])));
+      return buildQuestion(mode, [list[at], amount]);
+    }
+    case 'fraction': {
+      // Another fraction with the same bottom number.
+      const bottom = parts[1];
+      const tops = [];
+      for (let top = 1; top < bottom; top++) if (gcd(top, bottom) === 1 && top !== parts[0]) tops.push(top);
+      return buildQuestion(mode, [tops.length ? pick(rng, tops) : parts[0], bottom]);
+    }
+    default: throw new Error(`Unknown mode: ${mode}`);
+  }
+}
+
+/**
+ * The next question of a "Practise my skips" round.
+ * skips: [{ mode, parts, weight }], the questions skipped before; a bigger weight comes up more often.
+ * About half the questions are the skipped ones themselves, the rest are similar ones.
+ */
+export function makePracticeQuestion(skips, rng = Math.random, previousText = null) {
+  const total = skips.reduce((sum, item) => sum + item.weight, 0);
+  let question;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    // Choose one skipped question, in proportion to its weight.
+    let target = rng() * total;
+    const source = skips.find((item) => (target -= item.weight) < 0) ?? skips.at(-1);
+    question = rng() < 0.5
+      ? buildQuestion(source.mode, source.parts)
+      : similarQuestion(source.mode, source.parts, rng);
+    if (question.text !== previousText) break;
+  }
+  return question;
 }
 
 /**

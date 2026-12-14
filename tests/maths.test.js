@@ -5,11 +5,13 @@ import assert from 'node:assert/strict';
 
 import {
   MODES, PRESETS, FOUR_OPERATIONS, makeQuestion, makeQuestionOf, isCorrect,
+  buildQuestion, similarQuestion, makePracticeQuestion, questionKey, isValidQuestion,
   cleanRanges, cleanModes, modesText, relevantRanges, rangesText,
 } from '../js/maths/questions.js';
 import {
   rollingAverage, recentTrend, bestScore, judgeScore, summarise, roundsFor,
   loadMaths, addRound, saveSettings, groupOf, groupKey, groupText, skipStats, DEFAULT_SETTINGS,
+  recordSkipProgress, skipList, practicePool, clearRounds,
 } from '../js/maths/scores.js';
 import { setBackend, memoryBackend, save } from '../js/store.js';
 
@@ -217,7 +219,7 @@ test('judgeScore recognises a first round, a new best, an equal best and a lower
 
 test('rounds are grouped by the exact mix of modes, difficulty and length', () => {
   setBackend(memoryBackend());
-  assert.deepEqual(loadMaths(), { settings: DEFAULT_SETTINGS, rounds: [] });
+  assert.deepEqual(loadMaths(), { settings: DEFAULT_SETTINGS, rounds: [], skipped: {} });
 
   const base = { ...DEFAULT_SETTINGS, level: 'medium', seconds: 60 };
   const addOnly = { ...base, modes: ['add'] };
@@ -320,4 +322,146 @@ test('an empty mode selection is remembered rather than replaced', () => {
   setBackend(memoryBackend());
   saveSettings({ ...DEFAULT_SETTINGS, modes: [] });
   assert.deepEqual(loadMaths().settings.modes, []);
+});
+
+// ---------- skipped questions and practice rounds ----------
+
+test('a question can be rebuilt exactly from its mode and numbers', () => {
+  const rng = seededRng(31);
+  for (const mode of MODES) {
+    for (const level of PRESET_LEVELS) {
+      for (let i = 0; i < 200; i++) {
+        const q = makeQuestionOf(mode.id, { level }, rng);
+        assert.equal(q.mode, mode.id);
+        assert.ok(isValidQuestion(q.mode, q.parts));
+        // What is saved (mode and parts) is enough to get the same question back.
+        assert.deepEqual(buildQuestion(q.mode, JSON.parse(JSON.stringify(q.parts))), q);
+      }
+    }
+  }
+  assert.deepEqual(buildQuestion('mul', [19, 12]), { mode: 'mul', parts: [19, 12], text: '19 × 12', answer: 228 });
+  assert.deepEqual(buildQuestion('sub', [12, 19]), { mode: 'sub', parts: [12, 19], text: '31 − 12', answer: 19 });
+  assert.equal(questionKey('mul', [19, 12]), questionKey('mul', [12, 19]), '19 × 12 and 12 × 19 are one question');
+  assert.notEqual(questionKey('div', [19, 12]), questionKey('div', [12, 19]), '228 ÷ 19 and 228 ÷ 12 are not');
+  assert.ok(!isValidQuestion('mixed', [1, 2]) && !isValidQuestion('add', [1]) && !isValidQuestion('div', [0, 5]));
+});
+
+test('similar questions are the same kind with nearby numbers, and always correct', () => {
+  const rng = seededRng(32);
+  const seen = new Set();
+  for (let i = 0; i < 300; i++) {
+    const q = similarQuestion('mul', [19, 12], rng);
+    const [a, b] = q.parts;
+    assert.equal(q.mode, 'mul');
+    assert.ok(Math.abs(a - 19) <= 2 && Math.abs(b - 12) <= 2, q.text);
+    assert.notEqual(q.text, '19 × 12', 'a similar question is never the original');
+    assert.equal(q.answer, a * b);
+    seen.add(q.text);
+  }
+  // The neighbours named in the request all come up.
+  for (const text of ['18 × 13', '19 × 14', '21 × 12']) assert.ok(seen.has(text), `${text} never appeared`);
+
+  // Every mode: the right kind, a correct and typeable answer, numbers that stay sensible.
+  for (const mode of MODES) {
+    for (const level of PRESET_LEVELS) {
+      for (let i = 0; i < 300; i++) {
+        const original = makeQuestionOf(mode.id, { level }, rng);
+        const q = similarQuestion(original.mode, original.parts, rng);
+        const where = `${original.text} -> ${q.text}`;
+        const { mode: seenMode, expected } = readQuestion(q);
+        assert.equal(seenMode, mode.id, where);
+        const tolerance = q.note?.includes('3 d.p.') ? 0.0005 + 1e-9 : 1e-9;
+        assert.ok(Math.abs(q.answer - expected) <= tolerance, where);
+        assert.ok(q.answer >= 0 && decimalPlaces(q.answer) <= 4, where);
+        assert.ok(isCorrect(String(q.answer), q.answer), where);
+        if (['add', 'sub', 'mul', 'div', 'square'].includes(mode.id)) assert.ok(Number.isInteger(q.answer), where);
+        if (mode.id === 'percent') assert.ok(decimalPlaces(q.answer) <= 1 && q.parts[1] % 20 === 0, where);
+        if (mode.id === 'fraction') {
+          assert.equal(q.parts[1], original.parts[1], 'same bottom number');
+          assert.ok(q.answer > 0 && q.answer < 1, where);
+        }
+      }
+    }
+  }
+});
+
+test('a practice round asks the skipped questions and their neighbours, and nothing else', () => {
+  const rng = seededRng(33);
+  const pool = [
+    { mode: 'mul', parts: [19, 12], weight: 5 },
+    { mode: 'fraction', parts: [5, 6], weight: 1 },
+  ];
+  let exactMul = 0;
+  let nearMul = 0;
+  let fractions = 0;
+  let previous = null;
+  for (let i = 0; i < 600; i++) {
+    const q = makePracticeQuestion(pool, rng, previous);
+    assert.notEqual(q.text, previous, 'never the same question twice in a row');
+    previous = q.text;
+    if (q.mode === 'fraction') {
+      fractions += 1;
+      assert.equal(q.parts[1], 6, 'fractions stay sixths');
+    } else {
+      assert.equal(q.mode, 'mul');
+      assert.ok(Math.abs(q.parts[0] - 19) <= 2 && Math.abs(q.parts[1] - 12) <= 2, q.text);
+      if (q.text === '19 × 12') exactMul += 1; else nearMul += 1;
+    }
+  }
+  assert.ok(exactMul > 100 && nearMul > 100, `skipped itself ${exactMul}, similar ${nearMul}`);
+  assert.ok(fractions > 30 && fractions < 250, `the heavier question comes up more: ${fractions} fractions of 600`);
+
+  // A single skipped question is enough for a varied round.
+  const one = [{ mode: 'square', parts: [17], weight: 1 }];
+  const texts = new Set();
+  for (let i = 0; i < 100; i++) texts.add(makePracticeQuestion(one, rng).text);
+  assert.deepEqual([...texts].sort(), ['15²', '16²', '17²', '18²', '19²']);
+});
+
+test('skipped questions are remembered, counted, and marked when later answered', () => {
+  setBackend(memoryBackend());
+  const mul = buildQuestion('mul', [19, 12]);
+  const sameOtherWay = buildQuestion('mul', [12, 19]);
+  const frac = buildQuestion('fraction', [5, 6]);
+  const neverSkipped = buildQuestion('add', [3, 4]);
+
+  recordSkipProgress([mul, frac], [], new Date('2026-12-10T10:00:00Z'));
+  recordSkipProgress([sameOtherWay], [], new Date('2026-12-11T10:00:00Z'));          // counts with 19 × 12
+  recordSkipProgress([], [mul, neverSkipped], new Date('2026-12-12T10:00:00Z'));     // answered this time
+
+  const { skipped } = loadMaths();
+  assert.deepEqual(Object.keys(skipped).sort(), ['fraction:5,6', 'mul:12,19']);
+  assert.deepEqual(skipped['mul:12,19'], { mode: 'mul', parts: [19, 12], count: 2, right: 1, last: '2026-12-11T10:00:00.000Z' });
+
+  const list = skipList(skipped);
+  assert.deepEqual(list.map((item) => [item.text, item.answer, item.count, item.right]),
+    [['19 × 12', 228, 2, 1], ['5/6', 0.833, 1, 0]], 'most skipped first');
+
+  // Practice favours what is still being skipped more than answered.
+  assert.deepEqual(practicePool(skipped), [
+    { mode: 'mul', parts: [19, 12], weight: 3 },
+    { mode: 'fraction', parts: [5, 6], weight: 3 },
+  ]);
+  recordSkipProgress([], [frac]);
+  assert.equal(practicePool(loadMaths().skipped)[1].weight, 1, 'answered as often as skipped: still included, less often');
+
+  // Saving settings or a round keeps the list; Reset stats clears it.
+  saveSettings({ ...DEFAULT_SETTINGS, modes: ['mul'] });
+  addRound({ ...DEFAULT_SETTINGS, modes: ['mul'] }, 20, 1);
+  assert.equal(Object.keys(loadMaths().skipped).length, 2);
+  clearRounds();
+  assert.deepEqual(loadMaths().skipped, {});
+  assert.deepEqual(loadMaths().rounds, []);
+  assert.deepEqual(loadMaths().settings.modes, ['mul']);
+});
+
+test('a damaged skipped list in saved data is tidied when loaded', () => {
+  setBackend(memoryBackend());
+  save('maths', { skipped: {
+    good: { mode: 'square', parts: [17], count: 2 },
+    badMode: { mode: 'mixed', parts: [1, 2], count: 1 },
+    badParts: { mode: 'add', parts: ['x'], count: 1 },
+    empty: null,
+  } });
+  assert.deepEqual(loadMaths().skipped, { 'square:17': { mode: 'square', parts: [17], count: 2, right: 0, last: null } });
 });
